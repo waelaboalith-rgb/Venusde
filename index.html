@@ -3,1274 +3,870 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#d4af37" />
-  <title>Venus Dental Arts | مختبر أسنان فينوس</title>
-  <link rel="manifest" href="./manifest.json" />
+  <title>Dental Art | Lab Workflow</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #090b0f;
-      --surface: #11151c;
-      --surface-2: #181e28;
-      --line: #252e3d;
-      --text: #f3f6fa;
-      --muted: #98a2b3;
-      --gold: #d4af37;
-      --gold-dim: rgba(212, 175, 55, 0.14);
-      --ok: #2ea043;
-      --warn: #d29922;
-      --err: #f85149;
+      --bg: #0c1210;
+      --surface: #141e1a;
+      --surface-2: #1b2823;
+      --text: #f3f6f4;
+      --muted: #9fb0a8;
+      --border: rgba(255, 255, 255, 0.12);
+      --green: #16a34a;
+      --green-2: #22c55e;
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.16);
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+    body[data-theme="light"] {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-2: #eef3f0;
+      --text: #131c18;
+      --muted: #52635b;
+      --border: rgba(19, 28, 24, 0.14);
+      --green: #15803d;
+      --green-2: #16a34a;
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.1);
+      --green-soft: rgba(21, 128, 61, 0.12);
+      --shadow: 0 10px 24px rgba(19, 28, 24, 0.08);
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
       padding: 16px;
-      line-height: 1.5;
     }
 
-    .app {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
+    .hidden { display: none !important; }
 
-    .lock-screen {
-      max-width: 460px;
-      margin: 40px auto;
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    .card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .lock-screen.hidden {
-      display: none;
-    }
-
-    .main-app.hidden {
-      display: none;
-    }
-
-    .lock-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .lock-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
 
-    .lock-field {
-      margin-bottom: 12px;
-    }
-
-    .lock-field label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
-
-    .lock-field input, .lock-field select {
-      width: 100%;
-    }
-
-    .lock-err {
-      color: #ff9b96;
-      background: rgba(248, 81, 73, 0.14);
-      border: 1px solid rgba(248, 81, 73, 0.4);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .lock-err.show {
-      display: block;
-    }
-
     .topbar {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      border-top: 4px solid var(--green);
+      border-bottom: 2px solid var(--red);
     }
 
-    .brand-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .brand-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge-net {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
+    .brand h1 { font-size: 1.35rem; color: var(--green-2); display: inline-flex; align-items: center; gap: 8px; }
+    .brand .tag {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red);
+      font-size: 0.75rem;
+      padding: 2px 8px;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
       font-weight: 700;
     }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .offline .dot {
-      background: var(--err);
-    }
-
-    button, select, input, textarea {
-      background: var(--surface-2);
+    button, input, select, textarea {
+      font: inherit;
       color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 9px 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+
+    button { cursor: pointer; font-weight: 600; transition: 0.15s ease; }
+    button:hover { filter: brightness(1.08); }
+
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-outline { background: transparent; }
+
+    .login-box {
+      max-width: 440px;
+      margin: 40px auto;
+      border-top: 4px solid var(--red);
+      border-bottom: 3px solid var(--green);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.88rem; margin-bottom: 5px; color: var(--muted); font-weight: 600; }
+    .field input, .field select, .field textarea { width: 100%; }
+
+    .error-msg {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 8px 12px;
+      border-radius: 10px;
       font-size: 0.88rem;
-      outline: none;
-    }
-
-    button {
-      cursor: pointer;
-      font-weight: 700;
-      transition: 0.15s ease;
-    }
-
-    button:hover, input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #090b0f;
-      border-color: var(--gold);
-    }
-
-    .btn-gold:hover {
-      opacity: 0.92;
-    }
-
-    .session-bar {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .toast {
-      background: rgba(212, 175, 55, 0.13);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #ffe082;
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .toast.show {
-      display: block;
-    }
-
-    .urgent-alert-box {
-      background: rgba(248, 81, 73, 0.14);
-      border: 1px solid rgba(248, 81, 73, 0.55);
-      color: #ffb4b0;
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .urgent-alert-box.show {
-      display: block;
-    }
-
-    .urgent-alert-title {
-      font-weight: 800;
-      color: #ff8b85;
-      margin-bottom: 6px;
-      font-size: 0.94rem;
-    }
-
-    .evening-reminder {
-      background: rgba(210, 153, 34, 0.14);
-      border: 1px solid rgba(210, 153, 34, 0.5);
-      color: #ffd670;
-      border-radius: 12px;
-      padding: 11px 15px;
-      font-size: 0.86rem;
-      margin-bottom: 14px;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .evening-reminder.show {
-      display: flex;
-    }
-
-    .quick-add {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-
-    .quick-add.hidden {
-      display: none;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .search-row {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 820px) {
-      .search-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-      gap: 12px;
-    }
-
-    .case-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 14px 16px;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .case-card.urgent-due {
-      border-color: var(--err);
-      box-shadow: 0 0 0 1px rgba(248, 81, 73, 0.35);
-    }
-
-    .case-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .case-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .serial {
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 0.96rem;
-    }
-
-    .pill-stage {
-      background: var(--gold-dim);
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .pill-urgent {
-      background: rgba(248, 81, 73, 0.18);
-      color: #ff9b96;
-      border: 1px solid rgba(248, 81, 73, 0.5);
-      border-radius: 999px;
-      padding: 3px 9px;
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
-
-    .details {
-      font-size: 0.86rem;
-      color: var(--muted);
       margin-bottom: 10px;
     }
 
-    .details strong {
-      color: var(--text);
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .card-actions select {
-      flex: 1;
-      padding: 7px 9px;
-      font-size: 0.82rem;
-    }
-
-    .hint {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .errors-section {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .errors-section.hidden {
-      display: none;
-    }
-
-    .errors-head {
+    .reminder-banner {
+      background: var(--red-soft);
+      border: 1px solid var(--red);
+      border-right: 5px solid var(--red);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .error-form {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .error-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 10px;
     }
+    html[dir="ltr"] .reminder-banner { border-right: 1px solid var(--red); border-left: 5px solid var(--red); }
 
-    .error-card {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 12px 14px;
-    }
-
-    .error-tag {
-      display: inline-block;
-      background: rgba(248, 81, 73, 0.14);
-      color: #ff9b96;
-      border: 1px solid rgba(248, 81, 73, 0.35);
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .prevention-box {
-      margin-top: 8px;
-      padding: 8px 10px;
-      background: rgba(46, 160, 67, 0.1);
-      border-right: 3px solid var(--ok);
-      border-radius: 8px;
-      font-size: 0.82rem;
-      color: #d8f5df;
-    }
-
-    details.pwd-box {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 14px 16px;
-    }
-
-    details.pwd-box.hidden {
-      display: none;
-    }
-
-    details.pwd-box summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--gold);
-      font-size: 0.92rem;
-    }
-
-    .pwd-grid {
+    .grid-form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
     }
+
+    .section-title {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title span.accent { color: var(--green-2); font-weight: 800; }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-row input { flex: 1; min-width: 220px; }
+
+    .cases-list { display: grid; gap: 12px; }
+
+    .case-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .case-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .case-id { font-weight: 800; color: var(--green-2); font-size: 1rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-normal { background: var(--green-soft); color: var(--green-2); border: 1px solid var(--green); }
+    .badge-urgent { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+
+    .case-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    .case-meta strong { color: var(--muted); font-weight: 600; }
+
+    .stages-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .stage-btn {
+      font-size: 0.78rem;
+      padding: 7px 6px;
+      border-radius: 8px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .stage-btn.done {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green-2);
+    }
+    .stage-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .error-log-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    html[dir="ltr"] .error-log-item { border-right: 1px solid var(--border); border-left: 4px solid var(--red); }
   </style>
 </head>
-<body>
-  <!-- شاشة الدخول بكلمة سر حسب الدور -->
-  <div id="lockScreen" class="lock-screen">
-    <div class="lock-title" id="lockTitle">Venus Dental Arts | دخول المختبر</div>
-    <div class="lock-sub" id="lockSub">اختر دورك وأدخل كلمة السر الخاصة بالدور للدخول إلى النظام</div>
-
-    <div class="lock-field">
-      <label id="lblSelectRole">الدور الوظيفي</label>
-      <select id="loginRoleSelect">
-        <option value="admin">أدمن (Admin)</option>
-        <option value="staff">موظف عام (Staff)</option>
-        <option value="designer">ديزاين (Design)</option>
-      </select>
-    </div>
-
-    <div class="lock-field" id="loginDesignerWrap" style="display:none;">
-      <label id="lblDesignerName">اسم المصمم (اختياري لتصفية حالاتك)</label>
-      <input id="loginDesignerInput" type="text" placeholder="مثال: CAD / Design..." />
-    </div>
-
-    <div class="lock-field">
-      <label id="lblPassword">كلمة السر</label>
-      <input id="loginPasswordInput" type="password" placeholder="أدخل كلمة السر..." />
-    </div>
-
-    <div id="loginErrorBox" class="lock-err"></div>
-
-    <button id="loginSubmitBtn" class="btn-gold" style="width: 100%; padding: 11px;">دخول</button>
-
-    <div class="hint" id="defaultPwdHint" style="margin-top: 12px; line-height: 1.6;">
-      كلمات السر الافتراضية (يمكنك تغييرها من قسم إعدادات كلمات السر داخل حساب الأدمن):<br/>
-      • أدمن (Admin): <strong>admin123</strong><br/>
-      • موظف عام (Staff): <strong>staff123</strong><br/>
-      • ديزاين (Design): <strong>design123</strong>
-    </div>
-  </div>
-
-  <!-- التطبيق الرئيسي بعد تسجيل الدخول -->
-  <div id="mainApp" class="app main-app hidden">
-    <header class="topbar">
-      <div>
-        <div class="brand-title" id="tTitle">Venus Dental Arts | مختبر أسنان فينوس</div>
-        <div class="brand-sub" id="tSub">متابعة المراحل التسع، تنبيه المستعجل، وسجل الأخطاء (10:00 مساءً)</div>
-      </div>
-      <div class="controls">
-        <div id="netBadge" class="badge-net">
-          <span class="dot"></span>
-          <span id="netLabel">متصل</span>
-        </div>
-        <button id="refreshBtn" class="btn-gold">تحديث الكل</button>
-        <button id="jumpErrorsBtn">سجل الأخطاء (10 مساءً)</button>
-        <button id="backupBtn">نسخة احتياطية</button>
-        <button id="langToggle">EN / عربي</button>
-        <button id="logoutBtn">خروج</button>
-      </div>
-    </header>
-
-    <section class="session-bar">
-      <div>
-        <strong style="color: var(--gold);" id="currentRoleBadge">الدور الحالي: أدمن (Admin)</strong>
-        <span class="hint" id="sessionDesignerText" style="margin-right: 8px;"></span>
-      </div>
-      <div class="share-strip">
-        <input id="designerFilterInput" type="text" placeholder="اسم المصمم (لنسخة الديزاين)..." style="width: 210px;" />
-      </div>
-    </section>
-
-    <div id="urgentAlertBox" class="urgent-alert-box">
-      <div class="urgent-alert-title" id="urgentAlertTitle">تنبيه شغل مستعجل (باقي ساعتان أو أقل على التسليم):</div>
-      <div id="urgentAlertItems" style="font-size:0.86rem;"></div>
-    </div>
-
-    <div id="eveningReminder" class="evening-reminder">
-      <span id="eveningReminderText">تنبيه الساعة 10:00 مساءً: وقت مراجعة وتسجيل أخطاء المختبر اليومية وكيفية تجنبها.</span>
-      <button id="openErrorsFromBanner" class="btn-gold">فتح سجل الأخطاء</button>
-    </div>
-
-    <div id="toast" class="toast"></div>
-
-    <section id="quickAddSection" class="quick-add">
-      <strong style="color: var(--gold); font-size: 0.95rem;" id="tAddCase">إضافة حالة جديدة</strong>
-      <div class="quick-grid">
-        <input id="inSerial" type="text" placeholder="رقم الحالة (VDA-105)" />
-        <input id="inDoctor" type="text" placeholder="اسم الطبيب..." />
-        <input id="inPatient" type="text" placeholder="اسم المريض..." />
-        <input id="inDesigner" type="text" placeholder="المصمم (CAD / Design)..." />
-        <select id="inStage"></select>
-        <select id="inUrgent">
-          <option value="normal">عادي (Normal)</option>
-          <option value="urgent">مستعجل (Urgent)</option>
-        </select>
-        <input id="inDueTime" type="datetime-local" title="موعد التسليم (للتنبيه قبل ساعتين)" />
-        <button id="saveCaseBtn" class="btn-gold">حفظ الحالة</button>
-      </div>
-    </section>
-
-    <section class="search-row">
-      <input id="searchBox" type="text" placeholder="ابحث باسم الطبيب، رقم الحالة، المريض، أو المصمم..." />
-      <select id="stageFilter"></select>
-      <select id="doctorQuickFilter">
-        <option value="ALL">كل الأطباء</option>
-      </select>
-      <select id="urgentFilter">
-        <option value="ALL">كل الحالات (عادي ومستعجل)</option>
-        <option value="URGENT_ONLY">المستعجل فقط</option>
-      </select>
-    </section>
-
-    <section id="casesContainer" class="cases-grid"></section>
-
-    <section id="errorsSection" class="errors-section">
-      <div class="errors-head">
+<body data-theme="dark">
+  <div class="container">
+    <!-- شريط علوي عام -->
+    <div class="card topbar">
+      <div class="brand">
         <div>
-          <strong style="color: var(--gold); font-size: 1rem;" id="tErrorsTitle">سجل أخطاء المختبر اليومية (تنبيه الساعة 10:00 مساءً)</strong>
-          <div class="hint" id="tErrorsSub">مراجعة يومية في تمام الساعة 10:00 مساءً لتسجيل الخطأ وربطه بالحالة وطريقة تفاديه</div>
+          <h1 id="appTitle">Dental Art</h1>
+          <span class="tag" id="roleBadge"></span>
         </div>
-        <select id="errorAreaFilter">
-          <option value="ALL">كل الأقسام الفنية</option>
-          <option value="CAD / Design">CAD / Design</option>
-          <option value="Ceramic / Layering">Ceramic / Layering</option>
-          <option value="3D Print / Model">3D Print / Model</option>
-          <option value="Milling / Furnace">Milling / Furnace</option>
-          <option value="Implants / Fit">Implants / Fit</option>
-        </select>
+        <p id="appSubtitle">نظام إدارة حالات المختبر والأخطاء اليومية</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn-outline" id="themeBtn">☀️ / 🌙</button>
+        <button type="button" class="btn-outline" id="langBtn">EN / عربي</button>
+        <button type="button" class="btn-red hidden" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div class="card login-box" id="loginScreen">
+      <div class="section-title">
+        <span class="accent" id="loginTitle">تسجيل الدخول</span>
+      </div>
+      <div class="error-msg hidden" id="loginError"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="roleSelect" id="lblRole">اختر الصفة / الدور</label>
+          <select id="roleSelect">
+            <option value="admin" id="optAdmin">أدمن (Admin)</option>
+            <option value="staff" id="optStaff">موظف بالمختبر (Staff)</option>
+            <option value="designer" id="optDesigner">ديزاين (Designer)</option>
+          </select>
+        </div>
+
+        <div class="field hidden" id="designerNameWrap">
+          <label for="designerNameInput" id="lblDesignerName">اسم المصمم</label>
+          <input type="text" id="designerNameInput" placeholder="مثال: أحمد" />
+        </div>
+
+        <div class="field">
+          <label for="passwordInput" id="lblPassword">كلمة السر</label>
+          <input type="password" id="passwordInput" required />
+        </div>
+
+        <button type="submit" class="btn-green" style="width: 100%;" id="loginSubmitBtn">دخول</button>
+      </form>
+    </div>
+
+    <!-- التطبيق الرئيسي بعد الدخول -->
+    <div class="hidden" id="mainApp">
+      <!-- تذكير الساعة 10 مساءً بسجل الأخطاء اليومية -->
+      <div class="reminder-banner hidden" id="tenPmBanner">
+        <div>
+          <strong style="color: var(--red);" id="reminderTitle">⏰ تنبيه الساعة 10:00 مساءً: سجل أخطاء المختبر اليومية</strong>
+          <p style="font-size: 0.85rem; color: var(--muted);" id="reminderDesc">لا تنسَ تسجيل أي خطأ حصل اليوم وربطه برقم الحالة.</p>
+        </div>
+        <button type="button" class="btn-red" id="goErrorsBtn">تسجيل خطأ الآن</button>
       </div>
 
-      <div class="error-form">
-        <input id="errCaseRef" type="text" placeholder="رقم الحالة أو الطبيب (مثال: VDA-102)..." />
-        <select id="errArea">
-          <option value="CAD / Design">CAD / Design</option>
-          <option value="Ceramic / Layering">Ceramic / Layering</option>
-          <option value="3D Print / Model">3D Print / Model</option>
-          <option value="Milling / Furnace">Milling / Furnace</option>
-          <option value="Implants / Fit">Implants / Fit</option>
-        </select>
-        <input id="errDesc" type="text" placeholder="وصف الخطأ الذي حدث..." />
-        <input id="errFix" type="text" placeholder="طريقة تجنبه في الحالات القادمة..." />
-        <button id="saveErrorBtn" class="btn-gold">إضافة للسجل</button>
+      <!-- إضافة حالة جديدة -->
+      <div class="card">
+        <div class="section-title">
+          <span class="accent" id="addCaseTitle">إضافة حالة جديدة</span>
+        </div>
+        <form id="caseForm">
+          <div class="grid-form">
+            <div class="field">
+              <label for="caseCode" id="lblCaseCode">رقم الحالة</label>
+              <input type="text" id="caseCode" placeholder="DA-101" required />
+            </div>
+            <div class="field">
+              <label for="doctorName" id="lblDoctorName">اسم الدكتور</label>
+              <input type="text" id="doctorName" required />
+            </div>
+            <div class="field">
+              <label for="doctorPhone" id="lblDoctorPhone">رقم الدكتور</label>
+              <input type="tel" id="doctorPhone" required />
+            </div>
+            <div class="field">
+              <label for="patientName" id="lblPatientName">اسم المريض</label>
+              <input type="text" id="patientName" required />
+            </div>
+            <div class="field">
+              <label for="workType" id="lblWorkType">نوع الشغل</label>
+              <input type="text" id="workType" placeholder="Zirconia / E.max / Crown" required />
+            </div>
+            <div class="field">
+              <label for="designerAssign" id="lblDesignerAssign">المصمم</label>
+              <input type="text" id="designerAssign" required />
+            </div>
+            <div class="field">
+              <label for="stageSelect" id="lblStage">المرحلة الحالية</label>
+              <select id="stageSelect"></select>
+            </div>
+            <div class="field">
+              <label for="caseDate" id="lblDate">التاريخ</label>
+              <input type="date" id="caseDate" required />
+            </div>
+            <div class="field">
+              <label for="prioritySelect" id="lblPriority">الأولوية</label>
+              <select id="prioritySelect">
+                <option value="normal" id="optNormal">عادي</option>
+                <option value="urgent" id="optUrgent">مستعجل</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-green" id="saveCaseBtn">حفظ الحالة</button>
+        </form>
       </div>
 
-      <div id="errorList" class="error-list"></div>
-    </section>
-
-    <details id="pwdBox" class="pwd-box">
-      <summary id="tPwdSummary">إدارة كلمات السر لكل دور (أدمن / موظف عام / ديزاين)</summary>
-      <p class="hint" id="tPwdHint">
-        يمكنك تخصيص كلمة سر لكل دور هنا (تُحفظ على متصفحك/جهازك).
-      </p>
-      <div class="pwd-grid">
-        <input id="cfgPwdAdmin" type="text" placeholder="كلمة سر الأدمن..." />
-        <input id="cfgPwdStaff" type="text" placeholder="كلمة سر الموظف العام..." />
-        <input id="cfgPwdDesigner" type="text" placeholder="كلمة سر الديزاين..." />
-        <button id="savePwdsBtn" class="btn-gold">حفظ كلمات السر</button>
+      <!-- البحث وعرض الحالات مع الشريط التفاعلي -->
+      <div class="card">
+        <div class="section-title">
+          <span class="accent" id="casesListTitle">الحالات ومتابعة المراحل</span>
+          <span id="casesCount" style="font-size: 0.85rem; color: var(--muted);"></span>
+        </div>
+        <div class="search-row">
+          <input type="search" id="searchInput" placeholder="ابحث باسم الدكتور أو اسم المريض أو رقم الحالة..." />
+        </div>
+        <div class="cases-list" id="casesContainer"></div>
       </div>
-    </details>
+
+      <!-- سجل أخطاء المختبر اليومية -->
+      <div class="card" id="errorsSection">
+        <div class="section-title">
+          <span class="accent" style="color: var(--red);" id="errorsTitle">سجل أخطاء المختبر اليومية (10:00 مساءً)</span>
+        </div>
+        <form id="errorForm">
+          <div class="grid-form">
+            <div class="field">
+              <label for="errCaseId" id="lblErrCaseId">رقم الحالة المرتبطة</label>
+              <input type="text" id="errCaseId" placeholder="DA-101" required />
+            </div>
+            <div class="field">
+              <label for="errDesc" id="lblErrDesc">وصف الخطأ</label>
+              <input type="text" id="errDesc" required />
+            </div>
+            <div class="field">
+              <label for="errFix" id="lblErrFix">طريقة تفاديه</label>
+              <input type="text" id="errFix" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-red" id="addErrorBtn">إضافة إلى سجل الأخطاء</button>
+        </form>
+        <div id="errorsList"></div>
+      </div>
+
+      <!-- قسم إدارة كلمات السر: يظهر للأدمن فقط -->
+      <div class="card hidden" id="adminPasswordSection">
+        <div class="section-title">
+          <span class="accent" id="pwdSectionTitle">إدارة كلمات السر (للأدمن فقط)</span>
+        </div>
+        <form id="passwordForm">
+          <div class="grid-form">
+            <div class="field">
+              <label for="pwdAdminInput" id="lblPwdAdmin">كلمة سر الأدمن</label>
+              <input type="text" id="pwdAdminInput" required />
+            </div>
+            <div class="field">
+              <label for="pwdStaffInput" id="lblPwdStaff">كلمة سر الموظف</label>
+              <input type="text" id="pwdStaffInput" required />
+            </div>
+            <div class="field">
+              <label for="pwdDesignerInput" id="lblPwdDesigner">كلمة سر الديزاين</label>
+              <input type="text" id="pwdDesignerInput" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-green" id="savePwdBtn">حفظ كلمات السر</button>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script>
     const STAGES = [
-      { id: 1, ar: "1. استلام القياس", en: "1. Impression Received" },
-      { id: 2, ar: "2. موديل / طباعة 3D", en: "2. Model / 3D Print" },
-      { id: 3, ar: "3. تصميم CAD", en: "3. CAD Design" },
-      { id: 4, ar: "4. خراطة / تحضير", en: "4. Milling / Prep" },
-      { id: 5, ar: "5. تلبيد / صب", en: "5. Sintering / Casting" },
-      { id: 6, ar: "6. طبقات السيراميك", en: "6. Ceramic Layering" },
-      { id: 7, ar: "7. تلميع / Glaze", en: "7. Polishing / Glaze" },
-      { id: 8, ar: "8. مراقبة الجودة", en: "8. Quality Check" },
-      { id: 9, ar: "9. جاهز للتسليم", en: "9. Ready for Delivery" }
+      { id: "received", ar: "استلام", en: "Received" },
+      { id: "impression", ar: "قياس", en: "Impression" },
+      { id: "print_model", ar: "موديل طباعة", en: "Print Model" },
+      { id: "try_in", ar: "تلبسين", en: "Try-in" },
+      { id: "cad_cam", ar: "تصميم كاد كام", en: "CAD/CAM Design" },
+      { id: "milling", ar: "خراطة", en: "Milling" },
+      { id: "ceramic_layering", ar: "طبقات السيراميك", en: "Ceramic Layering" },
+      { id: "delivery", ar: "تسليم", en: "Delivery" }
     ];
 
-    const STORAGE_CASES = "vda_cases_auth_v1";
-    const STORAGE_ERRORS = "vda_errors_auth_v1";
-    const STORAGE_PWDS = "vda_pwds_auth_v1";
-    const SESSION_ROLE = "vda_active_role_v1";
-
-    const DEFAULT_PWDS = {
-      admin: "admin123",
-      staff: "staff123",
-      designer: "design123"
+    const I18N = {
+      ar: {
+        appSubtitle: "نظام إدارة حالات المختبر والأخطاء اليومية",
+        loginTitle: "تسجيل الدخول",
+        lblRole: "اختر الصفة / الدور",
+        optAdmin: "أدمن (Admin)",
+        optStaff: "موظف بالمختبر (Staff)",
+        optDesigner: "ديزاين (Designer)",
+        lblDesignerName: "اسم المصمم",
+        designerPlaceholder: "اكتب اسمك كما يُسجَّل على الحالات",
+        lblPassword: "كلمة السر",
+        loginSubmitBtn: "دخول",
+        logoutBtn: "خروج",
+        invalidLogin: "بيانات الدخول غير صحيحة أو اسم المصمم مطلوب.",
+        reminderTitle: "⏰ تنبيه الساعة 10:00 مساءً: سجل أخطاء المختبر اليومية",
+        reminderDesc: "حان وقت مراجعة اليوم وتسجيل أي خطأ وربطه برقم الحالة.",
+        goErrorsBtn: "تسجيل خطأ الآن",
+        addCaseTitle: "إضافة حالة جديدة",
+        lblCaseCode: "رقم الحالة",
+        lblDoctorName: "اسم الدكتور",
+        lblDoctorPhone: "رقم الدكتور",
+        lblPatientName: "اسم المريض",
+        lblWorkType: "نوع الشغل",
+        lblDesignerAssign: "المصمم",
+        lblStage: "المرحلة الحالية",
+        lblDate: "التاريخ",
+        lblPriority: "الأولوية",
+        optNormal: "عادي",
+        optUrgent: "مستعجل",
+        saveCaseBtn: "حفظ الحالة",
+        casesListTitle: "الحالات ومتابعة المراحل",
+        searchPlaceholder: "ابحث باسم الدكتور أو اسم المريض أو رقم الحالة...",
+        errorsTitle: "سجل أخطاء المختبر اليومية (10:00 مساءً)",
+        lblErrCaseId: "رقم الحالة المرتبطة",
+        lblErrDesc: "وصف الخطأ",
+        lblErrFix: "طريقة تفاديه",
+        addErrorBtn: "إضافة إلى سجل الأخطاء",
+        pwdSectionTitle: "إدارة كلمات السر (للأدمن فقط)",
+        lblPwdAdmin: "كلمة سر الأدمن",
+        lblPwdStaff: "كلمة سر الموظف",
+        lblPwdDesigner: "كلمة سر الديزاين",
+        savePwdBtn: "حفظ كلمات السر",
+        pwdSaved: "تم تحديث كلمات السر بنجاح.",
+        noCases: "لا توجد حالات مطابقة للعرض.",
+        doctor: "الدكتور",
+        phone: "الهاتف",
+        patient: "المريض",
+        work: "الشغل",
+        designer: "المصمم",
+        date: "التاريخ",
+        urgent: "مستعجل",
+        normal: "عادي",
+        errorCase: "رقم الحالة",
+        errorFix: "التفادي",
+        roleNames: { admin: "Admin", staff: "Staff", designer: "Designer" }
+      },
+      en: {
+        appSubtitle: "Lab Cases & Daily Error Log System",
+        loginTitle: "Sign In",
+        lblRole: "Select Role",
+        optAdmin: "Admin",
+        optStaff: "Lab Staff",
+        optDesigner: "Designer",
+        lblDesignerName: "Designer Name",
+        designerPlaceholder: "Enter your exact designer name",
+        lblPassword: "Password",
+        loginSubmitBtn: "Sign In",
+        logoutBtn: "Logout",
+        invalidLogin: "Invalid credentials or missing designer name.",
+        reminderTitle: "⏰ 10:00 PM Reminder: Daily Lab Error Log",
+        reminderDesc: "Review today's work and log any error linked to its case number.",
+        goErrorsBtn: "Log Error Now",
+        addCaseTitle: "Add New Case",
+        lblCaseCode: "Case Number",
+        lblDoctorName: "Doctor Name",
+        lblDoctorPhone: "Doctor Phone",
+        lblPatientName: "Patient Name",
+        lblWorkType: "Work Type",
+        lblDesignerAssign: "Designer",
+        lblStage: "Current Stage",
+        lblDate: "Date",
+        lblPriority: "Priority",
+        optNormal: "Normal",
+        optUrgent: "Urgent",
+        saveCaseBtn: "Save Case",
+        casesListTitle: "Cases & Interactive Stage Tracker",
+        searchPlaceholder: "Search by doctor name, patient name, or case number...",
+        errorsTitle: "Daily Lab Error Log (10:00 PM)",
+        lblErrCaseId: "Linked Case Number",
+        lblErrDesc: "Error Description",
+        lblErrFix: "How to Avoid",
+        addErrorBtn: "Add to Error Log",
+        pwdSectionTitle: "Password Management (Admin Only)",
+        lblPwdAdmin: "Admin Password",
+        lblPwdStaff: "Staff Password",
+        lblPwdDesigner: "Designer Password",
+        savePwdBtn: "Save Passwords",
+        pwdSaved: "Passwords updated successfully.",
+        noCases: "No matching cases to display.",
+        doctor: "Doctor",
+        phone: "Phone",
+        patient: "Patient",
+        work: "Work",
+        designer: "Designer",
+        date: "Date",
+        urgent: "Urgent",
+        normal: "Normal",
+        errorCase: "Case #",
+        errorFix: "Prevention",
+        roleNames: { admin: "Admin", staff: "Staff", designer: "Designer" }
+      }
     };
 
-    let lang = "ar";
-    let role = null;
-    let passwords = { ...DEFAULT_PWDS };
-    let cases = [];
-    let errorsLog = [];
+    const STORAGE_KEYS = {
+      theme: "da_theme_v1",
+      lang: "da_lang_v1",
+      passwords: "da_passwords_v1",
+      cases: "da_cases_v1",
+      errors: "da_errors_v1",
+      session: "da_session_v1"
+    };
 
-    const $ = (id) => document.getElementById(id);
+    const DEFAULT_PASSWORDS = {
+      admin: "DA-Admin#2026",
+      staff: "DA-Staff#2026",
+      designer: "DA-Design#2026"
+    };
 
-    function loadPasswords() {
-      try {
-        const raw = localStorage.getItem(STORAGE_PWDS);
-        if (raw) {
-          passwords = { ...DEFAULT_PWDS, ...JSON.parse(raw) };
-        }
-      } catch {}
-      $("cfgPwdAdmin").value = passwords.admin;
-      $("cfgPwdStaff").value = passwords.staff;
-      $("cfgPwdDesigner").value = passwords.designer;
-    }
+    let state = {
+      theme: localStorage.getItem(STORAGE_KEYS.theme) || "dark",
+      lang: localStorage.getItem(STORAGE_KEYS.lang) || "ar",
+      passwords: JSON.parse(localStorage.getItem(STORAGE_KEYS.passwords) || "null") || { ...DEFAULT_PASSWORDS },
+      cases: JSON.parse(localStorage.getItem(STORAGE_KEYS.cases) || "[]"),
+      errors: JSON.parse(localStorage.getItem(STORAGE_KEYS.errors) || "[]"),
+      session: JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null")
+    };
 
-    function savePasswords() {
-      const a = $("cfgPwdAdmin").value.trim() || DEFAULT_PWDS.admin;
-      const s = $("cfgPwdStaff").value.trim() || DEFAULT_PWDS.staff;
-      const d = $("cfgPwdDesigner").value.trim() || DEFAULT_PWDS.designer;
-      passwords = { admin: a, staff: s, designer: d };
-      localStorage.setItem(STORAGE_PWDS, JSON.stringify(passwords));
-      showToast(
-        lang === "ar"
-          ? "تم تحديث كلمات السر للأدوار الثلاثة بنجاح."
-          : "Role passwords updated successfully."
-      );
-    }
-
-    function showToast(msg) {
-      const box = $("toast");
-      box.textContent = msg;
-      box.classList.add("show");
-    }
-
-    function hideToast() {
-      $("toast").classList.remove("show");
-    }
-
-    function syncLockView() {
-      const unlocked = Boolean(role && ["admin", "staff", "designer"].includes(role));
-      $("lockScreen").classList.toggle("hidden", unlocked);
-      $("mainApp").classList.toggle("hidden", !unlocked);
-
-      if (unlocked) {
-        applyRoleUI();
-        evaluateUrgentAlerts();
-        renderCases();
-        renderErrors();
-      }
-    }
-
-    function handleLogin() {
-      const selectedRole = $("loginRoleSelect").value;
-      const enteredPwd = $("loginPasswordInput").value;
-      const dName = $("loginDesignerInput").value.trim();
-
-      if (!enteredPwd || enteredPwd !== passwords[selectedRole]) {
-        $("loginErrorBox").textContent =
-          lang === "ar"
-            ? "كلمة السر غير صحيحة لهذا الدور."
-            : "Incorrect password for the selected role.";
-        $("loginErrorBox").classList.add("show");
-        return;
-      }
-
-      $("loginErrorBox").classList.remove("show");
-      $("loginPasswordInput").value = "";
-      role = selectedRole;
-      sessionStorage.setItem(SESSION_ROLE, role);
-
-      if (selectedRole === "designer" && dName) {
-        $("designerFilterInput").value = dName;
-      }
-
-      syncLockView();
-    }
-
-    function handleLogout() {
-      role = null;
-      sessionStorage.removeItem(SESSION_ROLE);
-      $("loginPasswordInput").value = "";
-      $("loginErrorBox").classList.remove("show");
-      syncLockView();
-    }
-
-    function getUrgentWarningInfo(c) {
-      const isUrgent = Boolean(c.urgent);
-      if (!isUrgent || Number(c.stageId) === 9) {
-        return { isUrgent, dueSoon: false, minsLeft: null };
-      }
-      if (!c.dueAt) {
-        return { isUrgent: true, dueSoon: true, minsLeft: null };
-      }
-      const dueMs = new Date(c.dueAt).getTime();
-      if (Number.isNaN(dueMs)) {
-        return { isUrgent: true, dueSoon: true, minsLeft: null };
-      }
-      const diffMins = Math.round((dueMs - Date.now()) / 60000);
-      return {
-        isUrgent: true,
-        dueSoon: diffMins <= 120,
-        minsLeft: diffMins
-      };
-    }
-
-    function evaluateUrgentAlerts() {
-      const activeUrgent = cases
-        .map((c) => ({ c, info: getUrgentWarningInfo(c) }))
-        .filter(({ info }) => info.dueSoon);
-
-      const box = $("urgentAlertBox");
-      if (!activeUrgent.length) {
-        box.classList.remove("show");
-        return;
-      }
-
-      const lines = activeUrgent.map(({ c, info }) => {
-        if (info.minsLeft === null) {
-          return `• ${c.serial || c.id} (${c.doctor || "-"}) — مستعجل / Urgent`;
-        }
-        if (info.minsLeft < 0) {
-          return `• ${c.serial || c.id} (${c.doctor || "-"}) — متأخر عن موعد التسليم (${Math.abs(info.minsLeft)} دقيقة)`;
-        }
-        return `• ${c.serial || c.id} (${c.doctor || "-"}) — متبقي ${info.minsLeft} دقيقة على التسليم`;
-      });
-
-      $("urgentAlertItems").innerHTML = lines.join("<br/>");
-      box.classList.add("show");
-    }
-
-    function checkEveningReminder() {
-      const nowHour = new Date().getHours();
-      const show = nowHour >= 22 && role === "admin";
-      $("eveningReminder").classList.toggle("show", show);
-    }
-
-    function applyRoleUI() {
-      if (!role) return;
-
-      const roleNames = {
-        admin: lang === "ar" ? "الدور الحالي: أدمن (Admin)" : "Current Role: Admin",
-        staff: lang === "ar" ? "الدور الحالي: موظف عام (Staff)" : "Current Role: Staff",
-        designer: lang === "ar" ? "الدور الحالي: ديزاين (Design)" : "Current Role: Designer"
-      };
-      $("currentRoleBadge").textContent = roleNames[role] || "";
-
-      const canAdd = role === "admin" || role === "staff";
-      $("quickAddSection").classList.toggle("hidden", !canAdd);
-      $("errorsSection").classList.toggle("hidden", role !== "admin");
-      $("pwdBox").classList.toggle("hidden", role !== "admin");
-      $("jumpErrorsBtn").style.display = role === "admin" ? "inline-block" : "none";
-      $("designerFilterInput").style.display = role === "designer" ? "inline-block" : "none";
-
-      checkEveningReminder();
-    }
-
-    function updateNetBadge() {
-      const online = navigator.onLine;
-      $("netBadge").classList.toggle("offline", !online);
-      $("netLabel").textContent = online
-        ? (lang === "ar" ? "متصل" : "Online")
-        : (lang === "ar" ? "بدون إنترنت" : "Offline");
-
-      if (!online) {
-        showToast(
-          lang === "ar"
-            ? "الإنترنت مقطوع حالياً. عند عودة الإنترنت اكبس الحالة أو اضغط 'تحديث الكل' لسحب أحدث البيانات."
-            : "Offline right now. Once reconnected, click a case or press Refresh All to pull fresh data."
-        );
+    function persistAll() {
+      localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+      localStorage.setItem(STORAGE_KEYS.lang, state.lang);
+      localStorage.setItem(STORAGE_KEYS.passwords, JSON.stringify(state.passwords));
+      localStorage.setItem(STORAGE_KEYS.cases, JSON.stringify(state.cases));
+      localStorage.setItem(STORAGE_KEYS.errors, JSON.stringify(state.errors));
+      if (state.session) {
+        localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(state.session));
       } else {
-        hideToast();
+        localStorage.removeItem(STORAGE_KEYS.session);
       }
     }
 
-    function saveLocal(list) {
-      localStorage.setItem(STORAGE_CASES, JSON.stringify(list));
+    function t(key) {
+      return I18N[state.lang][key];
     }
 
-    function loadLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_CASES);
-        if (raw) return JSON.parse(raw);
-      } catch {}
-      const soonIso = new Date(Date.now() + 90 * 60000).toISOString();
-      return [
-        {
-          id: "VDA-101",
-          serial: "VDA-101",
-          doctor: "Dr. Janet",
-          patient: "Patient A",
-          designer: "Design CAD",
-          stageId: 3,
-          urgent: true,
-          dueAt: soonIso,
-          updatedAt: new Date().toISOString()
-        },
-        {
-          id: "VDA-102",
-          serial: "VDA-102",
-          doctor: "Dr. George",
-          patient: "Patient B",
-          designer: "Ceramic",
-          stageId: 6,
-          urgent: false,
-          dueAt: "",
-          updatedAt: new Date().toISOString()
-        }
+    function applyThemeAndLang() {
+      document.body.setAttribute("data-theme", state.theme);
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+      const ids = [
+        "appSubtitle", "loginTitle", "lblRole", "optAdmin", "optStaff", "optDesigner",
+        "lblDesignerName", "lblPassword", "loginSubmitBtn", "logoutBtn", "reminderTitle",
+        "reminderDesc", "goErrorsBtn", "addCaseTitle", "lblCaseCode", "lblDoctorName",
+        "lblDoctorPhone", "lblPatientName", "lblWorkType", "lblDesignerAssign", "lblStage",
+        "lblDate", "lblPriority", "optNormal", "optUrgent", "saveCaseBtn", "casesListTitle",
+        "errorsTitle", "lblErrCaseId", "lblErrDesc", "lblErrFix", "addErrorBtn",
+        "pwdSectionTitle", "lblPwdAdmin", "lblPwdStaff", "lblPwdDesigner", "savePwdBtn"
       ];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && I18N[state.lang][id]) el.textContent = I18N[state.lang][id];
+      });
+
+      document.getElementById("designerNameInput").placeholder = t("designerPlaceholder");
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+
+      const currentStageVal = document.getElementById("stageSelect").value;
+      const stageSelect = document.getElementById("stageSelect");
+      stageSelect.innerHTML = STAGES.map(
+        (s) => `<option value="${s.id}">${s[state.lang]}</option>`
+      ).join("");
+      if (currentStageVal) stageSelect.value = currentStageVal;
+
+      renderAuthVisibility();
+      renderCases();
+      renderErrors();
+      checkTenPmReminder();
     }
 
-    function saveErrorsLocal(list) {
-      localStorage.setItem(STORAGE_ERRORS, JSON.stringify(list));
+    function renderAuthVisibility() {
+      const isLoggedIn = Boolean(state.session && state.session.role);
+      document.getElementById("loginScreen").classList.toggle("hidden", isLoggedIn);
+      document.getElementById("mainApp").classList.toggle("hidden", !isLoggedIn);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !isLoggedIn);
+
+      const badge = document.getElementById("roleBadge");
+      const adminPwdSec = document.getElementById("adminPasswordSection");
+
+      if (!isLoggedIn) {
+        badge.textContent = "";
+        adminPwdSec.classList.add("hidden");
+        return;
+      }
+
+      const roleLabel = I18N[state.lang].roleNames[state.session.role] || state.session.role;
+      badge.textContent = state.session.role === "designer" && state.session.designerName
+        ? `${roleLabel}: ${state.session.designerName}`
+        : roleLabel;
+
+      if (state.session.role === "admin") {
+        adminPwdSec.classList.remove("hidden");
+        document.getElementById("pwdAdminInput").value = state.passwords.admin;
+        document.getElementById("pwdStaffInput").value = state.passwords.staff;
+        document.getElementById("pwdDesignerInput").value = state.passwords.designer;
+      } else {
+        adminPwdSec.classList.add("hidden");
+      }
+
+      if (state.session.role === "designer") {
+        const dInput = document.getElementById("designerAssign");
+        dInput.value = state.session.designerName;
+        dInput.readOnly = true;
+      } else {
+        document.getElementById("designerAssign").readOnly = false;
+      }
     }
 
-    function loadErrorsLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_ERRORS);
-        if (raw) return JSON.parse(raw);
-      } catch {}
-      return [
-        {
-          id: "ERR-1",
-          caseRef: "Multi-Unit Implant",
-          area: "Implants / Fit",
-          desc: "عدم تحقق سلبية التثبيت الكاملة (Passivity) قبل التثبيت النهائي.",
-          fix: "فحص الموديل والـ Verification jig والتأكد من خلو أي تلامس قسري قبل التسليم.",
-          date: new Date().toISOString().slice(0, 10)
+    function getVisibleCases() {
+      if (!state.session) return [];
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      return state.cases.filter((c) => {
+        if (state.session.role === "designer") {
+          const mine = (c.designer || "").trim().toLowerCase() === (state.session.designerName || "").trim().toLowerCase();
+          if (!mine) return false;
         }
-      ];
-    }
-
-    function pullAllCases() {
-      cases = loadLocal();
-      rebuildDoctorFilter();
-      evaluateUrgentAlerts();
-      renderCases();
-      if (navigator.onLine) {
-        showToast(
-          lang === "ar"
-            ? "تم سحب أحدث قائمة الحالات والمراحل بنجاح."
-            : "Pulled latest cases and stages."
+        if (!q) return true;
+        return (
+          (c.doctor || "").toLowerCase().includes(q) ||
+          (c.patient || "").toLowerCase().includes(q) ||
+          (c.code || "").toLowerCase().includes(q)
         );
-      }
-    }
-
-    function pullSingleCase(caseId) {
-      const latest = loadLocal();
-      const c = latest.find((item) => item.id === caseId) || cases.find((item) => item.id === caseId);
-      if (!c) return;
-      cases = cases.map((item) => (item.id === caseId ? c : item));
-      rebuildDoctorFilter();
-      evaluateUrgentAlerts();
-      renderCases();
-      const st = STAGES.find((s) => s.id === Number(c.stageId));
-      showToast(
-        lang === "ar"
-          ? `تم سحب أحدث بيانات الحالة ${c.serial} (${c.doctor}) — ${st ? st.ar : ""}`
-          : `Pulled latest data for ${c.serial} (${c.doctor}) — ${st ? st.en : ""}`
-      );
-    }
-
-    function addCase() {
-      if (role === "designer") return;
-      const serial = $("inSerial").value.trim();
-      const doctor = $("inDoctor").value.trim();
-      const patient = $("inPatient").value.trim();
-      const designer = $("inDesigner").value.trim();
-      const stageId = Number($("inStage").value);
-      const urgent = $("inUrgent").value === "urgent";
-      const dueRaw = $("inDueTime").value;
-      const dueAt = dueRaw
-        ? new Date(dueRaw).toISOString()
-        : (urgent ? new Date(Date.now() + 120 * 60000).toISOString() : "");
-
-      if (!serial || !doctor) {
-        showToast(
-          lang === "ar"
-            ? "أدخل رقم الحالة واسم الطبيب على الأقل."
-            : "Please enter at least Case Serial and Doctor."
-        );
-        return;
-      }
-
-      const item = {
-        id: serial,
-        serial,
-        doctor,
-        patient: patient || "-",
-        designer: designer || "-",
-        stageId,
-        urgent,
-        dueAt,
-        updatedAt: new Date().toISOString()
-      };
-
-      const idx = cases.findIndex((c) => c.id === item.id);
-      if (idx >= 0) cases[idx] = item;
-      else cases.unshift(item);
-
-      saveLocal(cases);
-      rebuildDoctorFilter();
-      evaluateUrgentAlerts();
-      renderCases();
-
-      $("inSerial").value = "";
-      $("inDoctor").value = "";
-      $("inPatient").value = "";
-      $("inDesigner").value = "";
-      $("inDueTime").value = "";
-      $("inUrgent").value = "normal";
-    }
-
-    function updateStage(caseId, newStageId) {
-      const updatedAt = new Date().toISOString();
-      cases = cases.map((c) =>
-        c.id === caseId ? { ...c, stageId: Number(newStageId), updatedAt } : c
-      );
-      saveLocal(cases);
-      evaluateUrgentAlerts();
-      renderCases();
-      pullSingleCase(caseId);
-    }
-
-    function addErrorEntry() {
-      if (role !== "admin") return;
-      const caseRef = $("errCaseRef").value.trim() || "General Lab";
-      const area = $("errArea").value;
-      const desc = $("errDesc").value.trim();
-      const fix = $("errFix").value.trim();
-
-      if (!desc) {
-        showToast(
-          lang === "ar"
-            ? "اكتب وصف الخطأ قبل إضافته إلى السجل."
-            : "Please enter the error description first."
-        );
-        return;
-      }
-
-      const entry = {
-        id: `ERR-${Date.now()}`,
-        caseRef,
-        area,
-        desc,
-        fix: fix || (lang === "ar" ? "مراجعة خطوة التحضير والمطابقة قبل الانتقال للمرحلة التالية." : "Verify fit and prep before advancing stage."),
-        date: new Date().toISOString().slice(0, 10)
-      };
-
-      errorsLog.unshift(entry);
-      saveErrorsLocal(errorsLog);
-      renderErrors();
-
-      $("errCaseRef").value = "";
-      $("errDesc").value = "";
-      $("errFix").value = "";
-      showToast(lang === "ar" ? "تم تسجيل الخطأ وطريقة تجنبه." : "Error and prevention logged.");
-    }
-
-    function deleteErrorEntry(id) {
-      if (role !== "admin") return;
-      errorsLog = errorsLog.filter((item) => item.id !== id);
-      saveErrorsLocal(errorsLog);
-      renderErrors();
-    }
-
-    function renderErrors() {
-      const areaFilter = $("errorAreaFilter").value;
-      const listEl = $("errorList");
-      const filtered = errorsLog.filter(
-        (item) => areaFilter === "ALL" || item.area === areaFilter
-      );
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="error-card">${lang === "ar" ? "لا توجد أخطاء مسجلة لهذا القسم." : "No errors logged for this section."}</div>`;
-        return;
-      }
-
-      listEl.innerHTML = "";
-      filtered.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "error-card";
-        card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span class="error-tag">${item.area}</span>
-            <span style="font-size:0.74rem; color:var(--muted);">${item.date}</span>
-          </div>
-          <div style="font-weight:800; color:var(--gold); font-size:0.88rem; margin-bottom:4px;">${item.caseRef}</div>
-          <div style="font-size:0.85rem;">${item.desc}</div>
-          <div class="prevention-box">
-            <strong>${lang === "ar" ? "طريقة التجنب:" : "Prevention:"}</strong> ${item.fix}
-          </div>
-          <div style="margin-top:8px; text-align:left;">
-            <button class="del-err-btn" data-id="${item.id}" style="padding:4px 9px; font-size:0.75rem;">${lang === "ar" ? "حذف" : "Delete"}</button>
-          </div>
-        `;
-        card.querySelector(".del-err-btn").addEventListener("click", () => deleteErrorEntry(item.id));
-        listEl.appendChild(card);
       });
-    }
-
-    function fillStageMenus() {
-      $("inStage").innerHTML = "";
-      $("stageFilter").innerHTML = `<option value="ALL">${lang === "ar" ? "كل المراحل" : "All Stages"}</option>`;
-
-      STAGES.forEach((s) => {
-        const label = lang === "ar" ? s.ar : s.en;
-        $("inStage").innerHTML += `<option value="${s.id}">${label}</option>`;
-        $("stageFilter").innerHTML += `<option value="${s.id}">${label}</option>`;
-      });
-    }
-
-    function rebuildDoctorFilter() {
-      const current = $("doctorQuickFilter").value;
-      const doctors = [...new Set(cases.map((c) => (c.doctor || "").trim()).filter(Boolean))];
-      $("doctorQuickFilter").innerHTML = `<option value="ALL">${lang === "ar" ? "كل الأطباء" : "All Doctors"}</option>`;
-      doctors.forEach((docName) => {
-        $("doctorQuickFilter").innerHTML += `<option value="${docName}">${docName}</option>`;
-      });
-      if (doctors.includes(current)) {
-        $("doctorQuickFilter").value = current;
-      }
-    }
-
-    function isDesignCase(c) {
-      const dText = `${c.designer || ""} ${c.stageId || ""}`.toLowerCase();
-      return dText.includes("design") || dText.includes("cad") || dText.includes("ديزاين") || Number(c.stageId) === 3;
     }
 
     function renderCases() {
-      if (!role) return;
-      const q = $("searchBox").value.trim().toLowerCase();
-      const st = $("stageFilter").value;
-      const docFilter = $("doctorQuickFilter").value;
-      const urgFilter = $("urgentFilter").value;
-      const dNameFilter = $("designerFilterInput").value.trim().toLowerCase();
+      const container = document.getElementById("casesContainer");
+      const countEl = document.getElementById("casesCount");
+      if (!container) return;
 
-      const filtered = cases.filter((c) => {
-        if (role === "designer") {
-          const matchesDesign = isDesignCase(c);
-          const matchesSpecificDesigner =
-            !dNameFilter || `${c.designer || ""}`.toLowerCase().includes(dNameFilter);
-          if (!matchesDesign || !matchesSpecificDesigner) return false;
-        }
+      const list = getVisibleCases();
+      countEl.textContent = `${list.length}`;
 
-        const urgInfo = getUrgentWarningInfo(c);
-        if (urgFilter === "URGENT_ONLY" && !urgInfo.isUrgent) return false;
-
-        const matchesStage = st === "ALL" || Number(c.stageId) === Number(st);
-        const matchesDoc = docFilter === "ALL" || (c.doctor || "").trim() === docFilter;
-        const hay = `${c.serial || ""} ${c.doctor || ""} ${c.patient || ""} ${c.designer || ""}`.toLowerCase();
-        const matchesQuery = !q || hay.includes(q);
-        return matchesStage && matchesDoc && matchesQuery;
-      });
-
-      const container = $("casesContainer");
-      if (!filtered.length) {
-        container.innerHTML = `<div class="case-card">${lang === "ar" ? "لا توجد حالات مطابقة للبحث أو الدور." : "No matching cases."}</div>`;
+      if (!list.length) {
+        container.innerHTML = `<p style="color: var(--muted);">${t("noCases")}</p>`;
         return;
       }
 
-      container.innerHTML = "";
-      filtered.forEach((c) => {
-        const stObj = STAGES.find((s) => s.id === Number(c.stageId)) || STAGES[0];
-        const stageText = lang === "ar" ? stObj.ar : stObj.en;
-        const canEditStage = role === "admin" || role === "designer";
-        const urgInfo = getUrgentWarningInfo(c);
+      container.innerHTML = list.map((c) => {
+        const activeIdx = Math.max(0, STAGES.findIndex((s) => s.id === c.stage));
+        const stagesHtml = STAGES.map((st, idx) => {
+          const cls = idx === activeIdx ? "stage-btn active" : idx < activeIdx ? "stage-btn done" : "stage-btn";
+          return `<button type="button" class="${cls}" onclick="setCaseStage('${c.id}', '${st.id}')">${idx + 1}. ${st[state.lang]}</button>`;
+        }).join("");
 
-        let dueBadgeText = "";
-        if (urgInfo.isUrgent) {
-          if (urgInfo.minsLeft !== null && urgInfo.minsLeft <= 120) {
-            dueBadgeText = lang === "ar"
-              ? `مستعجل (${urgInfo.minsLeft} د)`
-              : `Urgent (${urgInfo.minsLeft}m)`;
-          } else {
-            dueBadgeText = lang === "ar" ? "مستعجل" : "Urgent";
-          }
-        }
+        const pBadge = c.priority === "urgent"
+          ? `<span class="badge badge-urgent">${t("urgent")}</span>`
+          : `<span class="badge badge-normal">${t("normal")}</span>`;
 
-        const card = document.createElement("div");
-        card.className = `case-card ${urgInfo.dueSoon ? "urgent-due" : ""}`;
-        card.innerHTML = `
-          <div class="case-head">
-            <span class="serial">${c.serial || c.id}</span>
-            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-              ${urgInfo.isUrgent ? `<span class="pill-urgent">${dueBadgeText}</span>` : ""}
-              <span class="pill-stage">${stageText}</span>
+        return `
+          <div class="case-item">
+            <div class="case-top">
+              <span class="case-id">#${escapeHtml(c.code)}</span>
+              <div>${pBadge}</div>
             </div>
-          </div>
-          <div class="details">
-            <div><strong>${lang === "ar" ? "الطبيب:" : "Doctor:"}</strong> ${c.doctor || "-"}</div>
-            <div><strong>${lang === "ar" ? "المريض:" : "Patient:"}</strong> ${c.patient || "-"}</div>
-            <div><strong>${lang === "ar" ? "المصمم:" : "Designer:"}</strong> ${c.designer || "-"}</div>
-          </div>
-          ${
-            canEditStage
-              ? `<div class="card-actions" onclick="event.stopPropagation()">
-                  <select class="stage-changer">
-                    ${STAGES.map(
-                      (s) => `<option value="${s.id}" ${s.id === Number(c.stageId) ? "selected" : ""}>${lang === "ar" ? s.ar : s.en}</option>`
-                    ).join("")}
-                  </select>
-                </div>`
-              : ""
-          }
-          <div class="hint">
-            ${lang === "ar" ? "اكبس البطاقة لسحب أحدث بيانات هذه الحالة" : "Click card to pull latest data"}
+            <div class="case-meta">
+              <div><strong>${t("doctor")}:</strong> ${escapeHtml(c.doctor)}</div>
+              <div><strong>${t("phone")}:</strong> ${escapeHtml(c.phone)}</div>
+              <div><strong>${t("patient")}:</strong> ${escapeHtml(c.patient)}</div>
+              <div><strong>${t("work")}:</strong> ${escapeHtml(c.work)}</div>
+              <div><strong>${t("designer")}:</strong> ${escapeHtml(c.designer)}</div>
+              <div><strong>${t("date")}:</strong> ${escapeHtml(c.date)}</div>
+            </div>
+            <div class="stages-bar">${stagesHtml}</div>
           </div>
         `;
-
-        card.addEventListener("click", () => pullSingleCase(c.id));
-        const changer = card.querySelector(".stage-changer");
-        if (changer) {
-          changer.addEventListener("change", (e) => updateStage(c.id, e.target.value));
-        }
-        container.appendChild(card);
-      });
+      }).join("");
     }
 
-    function exportJson() {
-      const payload = { cases, errorsLog, exportedAt: new Date().toISOString() };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `venus-dental-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function applyLang() {
-      const ar = lang === "ar";
-      document.documentElement.lang = ar ? "ar" : "en";
-      document.documentElement.dir = ar ? "rtl" : "ltr";
-
-      $("tTitle").textContent = ar ? "Venus Dental Arts | مختبر أسنان فينوس" : "Venus Dental Arts | Lab Tracker";
-      $("tSub").textContent = ar
-        ? "متابعة المراحل التسع، تنبيه المستعجل، وسجل الأخطاء (10:00 مساءً)"
-        : "9-Stage Tracker, Urgent Alerts & 10 PM Error Log";
-      $("refreshBtn").textContent = ar ? "تحديث الكل" : "Refresh All";
-      $("jumpErrorsBtn").textContent = ar ? "سجل الأخطاء (10 مساءً)" : "Error Log (10 PM)";
-      $("backupBtn").textContent = ar ? "نسخة احتياطية" : "Backup";
-      $("logoutBtn").textContent = ar ? "خروج" : "Logout";
-      $("designerFilterInput").placeholder = ar ? "اسم المصمم (لنسخة الديزاين)..." : "Designer name filter...";
-      $("tAddCase").textContent = ar ? "إضافة حالة جديدة" : "Add New Case";
-      $("inSerial").placeholder = ar ? "رقم الحالة (VDA-105)" : "Serial (VDA-105)";
-      $("inDoctor").placeholder = ar ? "اسم الطبيب..." : "Doctor name...";
-      $("inPatient").placeholder = ar ? "اسم المريض..." : "Patient name...";
-      $("inDesigner").placeholder = ar ? "المصمم (CAD / Design)..." : "Designer...";
-      $("saveCaseBtn").textContent = ar ? "حفظ الحالة" : "Save Case";
-      $("searchBox").placeholder = ar
-        ? "ابحث باسم الطبيب، رقم الحالة، المريض، أو المصمم..."
-        : "Search doctor, serial, patient, or designer...";
-      $("tErrorsTitle").textContent = ar
-        ? "سجل أخطاء المختبر اليومية (تنبيه الساعة 10:00 مساءً)"
-        : "Daily Lab Error Log (10:00 PM Alert)";
-      $("errCaseRef").placeholder = ar ? "رقم الحالة أو الطبيب..." : "Case # or Doctor...";
-      $("errDesc").placeholder = ar ? "وصف الخطأ الذي حدث..." : "What error happened...";
-      $("errFix").placeholder = ar ? "طريقة تجنبه في الحالات القادمة..." : "How to prevent next time...";
-      $("saveErrorBtn").textContent = ar ? "إضافة للسجل" : "Log Error";
-
-      updateNetBadge();
-      fillStageMenus();
-      rebuildDoctorFilter();
-      applyRoleUI();
-      evaluateUrgentAlerts();
+    window.setCaseStage = function (caseId, stageId) {
+      const target = state.cases.find((item) => item.id === caseId);
+      if (!target) return;
+      if (state.session?.role === "designer") {
+        const mine = (target.designer || "").trim().toLowerCase() === (state.session.designerName || "").trim().toLowerCase();
+        if (!mine) return;
+      }
+      target.stage = stageId;
+      persistAll();
       renderCases();
+    };
+
+    function renderErrors() {
+      const listEl = document.getElementById("errorsList");
+      if (!listEl) return;
+      listEl.innerHTML = state.errors.map((e) => `
+        <div class="error-log-item">
+          <div><strong>${t("errorCase")}:</strong> ${escapeHtml(e.caseId)} — <span style="color: var(--muted);">${escapeHtml(e.timestamp)}</span></div>
+          <div>${escapeHtml(e.desc)}</div>
+          <div><strong>${t("errorFix")}:</strong> ${escapeHtml(e.fix)}</div>
+        </div>
+      `).join("");
+    }
+
+    function checkTenPmReminder() {
+      const banner = document.getElementById("tenPmBanner");
+      if (!state.session) {
+        banner.classList.add("hidden");
+        return;
+      }
+      const now = new Date();
+      const isAfterTenPm = now.getHours() >= 22;
+      banner.classList.toggle("hidden", !isAfterTenPm);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      persistAll();
+      applyThemeAndLang();
+    });
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      persistAll();
+      applyThemeAndLang();
+    });
+
+    document.getElementById("roleSelect").addEventListener("change", (e) => {
+      document.getElementById("designerNameWrap").classList.toggle("hidden", e.target.value !== "designer");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const role = document.getElementById("roleSelect").value;
+      const pwd = document.getElementById("passwordInput").value;
+      const designerName = document.getElementById("designerNameInput").value.trim();
+      const errBox = document.getElementById("loginError");
+
+      if (role === "designer" && !designerName) {
+        errBox.textContent = t("invalidLogin");
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (pwd !== state.passwords[role]) {
+        errBox.textContent = t("invalidLogin");
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      document.getElementById("passwordInput").value = "";
+      state.session = { role, designerName: role === "designer" ? designerName : "" };
+      persistAll();
+      applyThemeAndLang();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      state.session = null;
+      persistAll();
+      applyThemeAndLang();
+    });
+
+    document.getElementById("caseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newCase = {
+        id: String(Date.now()),
+        code: document.getElementById("caseCode").value.trim(),
+        doctor: document.getElementById("doctorName").value.trim(),
+        phone: document.getElementById("doctorPhone").value.trim(),
+        patient: document.getElementById("patientName").value.trim(),
+        work: document.getElementById("workType").value.trim(),
+        designer: state.session.role === "designer"
+          ? state.session.designerName
+          : document.getElementById("designerAssign").value.trim(),
+        stage: document.getElementById("stageSelect").value,
+        date: document.getElementById("caseDate").value,
+        priority: document.getElementById("prioritySelect").value
+      };
+
+      state.cases.unshift(newCase);
+      persistAll();
+      renderCases();
+
+      document.getElementById("caseCode").value = "";
+      document.getElementById("patientName").value = "";
+      document.getElementById("workType").value = "";
+    });
+
+    document.getElementById("errorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const now = new Date();
+      state.errors.unshift({
+        id: String(Date.now()),
+        caseId: document.getElementById("errCaseId").value.trim(),
+        desc: document.getElementById("errDesc").value.trim(),
+        fix: document.getElementById("errFix").value.trim(),
+        timestamp: now.toLocaleString()
+      });
+      persistAll();
       renderErrors();
-      checkEveningReminder();
-    }
-
-    $("loginRoleSelect").addEventListener("change", (e) => {
-      $("loginDesignerWrap").style.display = e.target.value === "designer" ? "block" : "none";
-      $("loginErrorBox").classList.remove("show");
+      document.getElementById("errDesc").value = "";
+      document.getElementById("errFix").value = "";
     });
 
-    $("loginSubmitBtn").addEventListener("click", handleLogin);
-    $("loginPasswordInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleLogin();
-    });
-    $("logoutBtn").addEventListener("click", handleLogout);
-    $("savePwdsBtn").addEventListener("click", savePasswords);
-
-    $("jumpErrorsBtn").addEventListener("click", () => {
-      $("errorsSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    $("openErrorsFromBanner").addEventListener("click", () => {
-      $("errorsSection").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("passwordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (state.session?.role !== "admin") return;
+      state.passwords = {
+        admin: document.getElementById("pwdAdminInput").value.trim() || state.passwords.admin,
+        staff: document.getElementById("pwdStaffInput").value.trim() || state.passwords.staff,
+        designer: document.getElementById("pwdDesignerInput").value.trim() || state.passwords.designer
+      };
+      persistAll();
+      alert(t("pwdSaved"));
     });
 
-    $("langToggle").addEventListener("click", () => {
-      lang = lang === "ar" ? "en" : "ar";
-      applyLang();
+    document.getElementById("searchInput").addEventListener("input", renderCases);
+
+    document.getElementById("goErrorsBtn").addEventListener("click", () => {
+      document.getElementById("errorsSection").scrollIntoView({ behavior: "smooth" });
     });
 
-    $("refreshBtn").addEventListener("click", pullAllCases);
-    $("saveCaseBtn").addEventListener("click", addCase);
-    $("saveErrorBtn").addEventListener("click", addErrorEntry);
-    $("errorAreaFilter").addEventListener("change", renderErrors);
-    $("backupBtn").addEventListener("click", exportJson);
-    $("searchBox").addEventListener("input", renderCases);
-    $("stageFilter").addEventListener("change", renderCases);
-    $("doctorQuickFilter").addEventListener("change", renderCases);
-    $("urgentFilter").addEventListener("change", renderCases);
-    $("designerFilterInput").addEventListener("input", renderCases);
-
-    window.addEventListener("online", updateNetBadge);
-    window.addEventListener("offline", updateNetBadge);
-
-    cases = loadLocal();
-    errorsLog = loadErrorsLocal();
-    loadPasswords();
-
-    const savedSessionRole = sessionStorage.getItem(SESSION_ROLE);
-    if (savedSessionRole && ["admin", "staff", "designer"].includes(savedSessionRole)) {
-      role = savedSessionRole;
-    }
-
-    applyLang();
-    syncLockView();
+    document.getElementById("caseDate").valueAsDate = new Date();
+    setInterval(checkTenPmReminder, 60000);
+    applyThemeAndLang();
   </script>
 </body>
 </html>
