@@ -3,37 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dental Art | Lab Workflow</title>
+  <title>Venus Dental Arts | Lab Workflow</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #0c1210;
-      --surface: #141e1a;
-      --surface-2: #1b2823;
-      --text: #f3f6f4;
-      --muted: #9fb0a8;
-      --border: rgba(255, 255, 255, 0.12);
-      --green: #16a34a;
-      --green-2: #22c55e;
-      --red: #dc2626;
-      --red-soft: rgba(220, 38, 38, 0.16);
-      --green-soft: rgba(34, 197, 94, 0.15);
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --text: #ffffff;
+      --muted: #b0b7c3;
+      --border: rgba(255, 255, 255, 0.14);
+      --crimson: #e11d48;
+      --crimson-2: #fb7185;
+      --crimson-soft: rgba(225, 29, 72, 0.16);
+      --white-soft: rgba(255, 255, 255, 0.08);
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
     }
 
     body[data-theme="light"] {
-      --bg: #f4f7f5;
+      --bg: #f8f9fb;
       --surface: #ffffff;
-      --surface-2: #eef3f0;
-      --text: #131c18;
-      --muted: #52635b;
-      --border: rgba(19, 28, 24, 0.14);
-      --green: #15803d;
-      --green-2: #16a34a;
-      --red: #b91c1c;
-      --red-soft: rgba(185, 28, 28, 0.1);
-      --green-soft: rgba(21, 128, 61, 0.12);
-      --shadow: 0 10px 24px rgba(19, 28, 24, 0.08);
+      --surface-2: #f1f3f6;
+      --text: #111318;
+      --muted: #5c6472;
+      --border: rgba(17, 19, 24, 0.12);
+      --crimson: #be123c;
+      --crimson-2: #e11d48;
+      --crimson-soft: rgba(190, 18, 60, 0.1);
+      --white-soft: rgba(17, 19, 24, 0.05);
+      --shadow: 0 10px 26px rgba(17, 19, 24, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,13 +45,12 @@
     }
 
     .hidden { display: none !important; }
-
     .container { max-width: 1120px; margin: 0 auto; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       box-shadow: var(--shadow);
       margin-bottom: 16px;
@@ -65,21 +62,35 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      border-top: 4px solid var(--green);
-      border-bottom: 2px solid var(--red);
+      border-top: 4px solid var(--crimson);
+      border-bottom: 2px solid var(--border);
     }
 
-    .brand h1 { font-size: 1.35rem; color: var(--green-2); display: inline-flex; align-items: center; gap: 8px; }
+    .brand h1 {
+      font-size: 1.35rem;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 0 3px var(--crimson-soft);
+      display: inline-block;
+    }
     .brand .tag {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid var(--red);
+      background: var(--crimson-soft);
+      color: var(--crimson-2);
+      border: 1px solid var(--crimson);
       font-size: 0.75rem;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-weight: 700;
     }
-    .brand p { font-size: 0.85rem; color: var(--muted); }
+    .brand p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
@@ -93,19 +104,19 @@
     }
 
     input::placeholder, textarea::placeholder { color: var(--muted); }
-
     button { cursor: pointer; font-weight: 600; transition: 0.15s ease; }
-    button:hover { filter: brightness(1.08); }
+    button:hover { filter: brightness(1.07); }
 
-    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
-    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-crimson { background: var(--crimson); border-color: var(--crimson); color: #ffffff; }
+    .btn-light { background: #ffffff; border-color: var(--border); color: #111318; }
+    body[data-theme="dark"] .btn-light { background: var(--surface-2); color: #ffffff; }
     .btn-outline { background: transparent; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
 
     .login-box {
       max-width: 440px;
       margin: 40px auto;
-      border-top: 4px solid var(--red);
-      border-bottom: 3px solid var(--green);
+      border-top: 4px solid var(--crimson);
     }
 
     .field { margin-bottom: 12px; }
@@ -113,9 +124,9 @@
     .field input, .field select, .field textarea { width: 100%; }
 
     .error-msg {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid var(--red);
+      background: var(--crimson-soft);
+      color: var(--crimson-2);
+      border: 1px solid var(--crimson);
       padding: 8px 12px;
       border-radius: 10px;
       font-size: 0.88rem;
@@ -123,19 +134,26 @@
     }
 
     .reminder-banner {
-      background: var(--red-soft);
-      border: 1px solid var(--red);
-      border-right: 5px solid var(--red);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson);
+      border-right: 5px solid var(--crimson);
       padding: 12px 14px;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    html[dir="ltr"] .reminder-banner { border-right: 1px solid var(--red); border-left: 5px solid var(--red); }
+    html[dir="ltr"] .reminder-banner { border-right: 1px solid var(--crimson); border-left: 5px solid var(--crimson); }
+
+    .due-list {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      display: grid;
+      gap: 4px;
+    }
 
     .grid-form {
       display: grid;
@@ -147,11 +165,12 @@
       font-size: 1.05rem;
       margin-bottom: 12px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .section-title span.accent { color: var(--green-2); font-weight: 800; }
+    .section-title span.accent { color: var(--crimson-2); font-weight: 800; }
 
     .search-row {
       display: flex;
@@ -169,16 +188,21 @@
       border-radius: 12px;
       padding: 14px;
     }
+    .case-item.due-alert {
+      border-color: var(--crimson);
+      box-shadow: inset 0 0 0 1px var(--crimson-soft);
+    }
 
     .case-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       margin-bottom: 10px;
     }
 
-    .case-id { font-weight: 800; color: var(--green-2); font-size: 1rem; }
+    .case-id { font-weight: 800; color: var(--crimson-2); font-size: 1rem; }
 
     .badge {
       display: inline-block;
@@ -186,22 +210,32 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
+      margin-inline-start: 4px;
     }
-    .badge-normal { background: var(--green-soft); color: var(--green-2); border: 1px solid var(--green); }
-    .badge-urgent { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+    .badge-normal { background: var(--white-soft); color: var(--text); border: 1px solid var(--border); }
+    .badge-urgent { background: var(--crimson-soft); color: var(--crimson-2); border: 1px solid var(--crimson); }
 
     .case-meta {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 6px 12px;
       font-size: 0.88rem;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .case-meta strong { color: var(--muted); font-weight: 600; }
 
+    .case-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
     .stages-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
       gap: 6px;
       margin-top: 8px;
     }
@@ -216,27 +250,38 @@
       color: var(--muted);
     }
     .stage-btn.done {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: var(--green-2);
+      background: var(--white-soft);
+      border-color: var(--text);
+      color: var(--text);
     }
     .stage-btn.active {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
       font-weight: 800;
     }
+
+    .history-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      font-size: 0.82rem;
+    }
+    .history-entry { padding: 3px 0; border-bottom: 1px solid var(--border); }
+    .history-entry:last-child { border-bottom: none; }
 
     .error-log-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-right: 4px solid var(--red);
+      border-right: 4px solid var(--crimson);
       border-radius: 10px;
       padding: 10px 12px;
       margin-top: 10px;
       font-size: 0.88rem;
     }
-    html[dir="ltr"] .error-log-item { border-right: 1px solid var(--border); border-left: 4px solid var(--red); }
+    html[dir="ltr"] .error-log-item { border-right: 1px solid var(--border); border-left: 4px solid var(--crimson); }
   </style>
 </head>
 <body data-theme="dark">
@@ -245,7 +290,7 @@
     <div class="card topbar">
       <div class="brand">
         <div>
-          <h1 id="appTitle">Dental Art</h1>
+          <h1><span class="brand-mark"></span><span id="appTitle">Venus Dental Arts</span></h1>
           <span class="tag" id="roleBadge"></span>
         </div>
         <p id="appSubtitle">نظام إدارة حالات المختبر والأخطاء اليومية</p>
@@ -253,7 +298,7 @@
       <div class="toolbar">
         <button type="button" class="btn-outline" id="themeBtn">☀️ / 🌙</button>
         <button type="button" class="btn-outline" id="langBtn">EN / عربي</button>
-        <button type="button" class="btn-red hidden" id="logoutBtn">خروج</button>
+        <button type="button" class="btn-crimson hidden" id="logoutBtn">خروج</button>
       </div>
     </div>
 
@@ -283,19 +328,30 @@
           <input type="password" id="passwordInput" required />
         </div>
 
-        <button type="submit" class="btn-green" style="width: 100%;" id="loginSubmitBtn">دخول</button>
+        <button type="submit" class="btn-crimson" style="width: 100%;" id="loginSubmitBtn">دخول</button>
       </form>
     </div>
 
     <!-- التطبيق الرئيسي بعد الدخول -->
     <div class="hidden" id="mainApp">
+      <!-- تنبيه مواعيد التسليم (خاصة الساعة 12:00 ظهراً في يوم التسليم أو بعده) -->
+      <div class="reminder-banner hidden" id="deliveryAlertBanner">
+        <div style="flex: 1; min-width: 240px;">
+          <strong style="color: var(--crimson-2);" id="deliveryAlertTitle">🔔 تنبيه موعد التسليم (12:00 ظهراً)</strong>
+          <div class="due-list" id="deliveryAlertList"></div>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn-outline btn-sm" id="snoozeDeliveryBtn">تأجيل اليوم</button>
+        </div>
+      </div>
+
       <!-- تذكير الساعة 10 مساءً بسجل الأخطاء اليومية -->
       <div class="reminder-banner hidden" id="tenPmBanner">
         <div>
-          <strong style="color: var(--red);" id="reminderTitle">⏰ تنبيه الساعة 10:00 مساءً: سجل أخطاء المختبر اليومية</strong>
+          <strong style="color: var(--crimson-2);" id="reminderTitle">⏰ تنبيه الساعة 10:00 مساءً: سجل أخطاء المختبر اليومية</strong>
           <p style="font-size: 0.85rem; color: var(--muted);" id="reminderDesc">لا تنسَ تسجيل أي خطأ حصل اليوم وربطه برقم الحالة.</p>
         </div>
-        <button type="button" class="btn-red" id="goErrorsBtn">تسجيل خطأ الآن</button>
+        <button type="button" class="btn-crimson" id="goErrorsBtn">تسجيل خطأ الآن</button>
       </div>
 
       <!-- إضافة حالة جديدة -->
@@ -303,60 +359,89 @@
         <div class="section-title">
           <span class="accent" id="addCaseTitle">إضافة حالة جديدة</span>
         </div>
-        <form id="caseForm">
+        <div class="error-msg hidden" id="caseFormError"></div>
+        <form id="caseForm" novalidate>
           <div class="grid-form">
             <div class="field">
-              <label for="caseCode" id="lblCaseCode">رقم الحالة</label>
-              <input type="text" id="caseCode" placeholder="DA-101" required />
+              <label for="caseCode" id="lblCaseCode">رقم الحالة (اختياري)</label>
+              <input type="text" id="caseCode" placeholder="اختياري — مثال: VDA-101" />
             </div>
             <div class="field">
-              <label for="doctorName" id="lblDoctorName">اسم الدكتور</label>
-              <input type="text" id="doctorName" required />
+              <label for="doctorName" id="lblDoctorName">اسم الدكتور *</label>
+              <input type="text" id="doctorName" />
             </div>
             <div class="field">
-              <label for="doctorPhone" id="lblDoctorPhone">رقم الدكتور</label>
-              <input type="tel" id="doctorPhone" required />
+              <label for="doctorPhone" id="lblDoctorPhone">رقم الدكتور *</label>
+              <input type="tel" id="doctorPhone" />
             </div>
             <div class="field">
-              <label for="patientName" id="lblPatientName">اسم المريض</label>
-              <input type="text" id="patientName" required />
+              <label for="patientName" id="lblPatientName">اسم المريض *</label>
+              <input type="text" id="patientName" />
             </div>
             <div class="field">
-              <label for="workType" id="lblWorkType">نوع الشغل</label>
-              <input type="text" id="workType" placeholder="Zirconia / E.max / Crown" required />
+              <label for="workType" id="lblWorkType">نوع الشغل *</label>
+              <input type="text" id="workType" placeholder="Zirconia / E.max / Crown" />
             </div>
             <div class="field">
-              <label for="designerAssign" id="lblDesignerAssign">المصمم</label>
-              <input type="text" id="designerAssign" required />
+              <label for="shadeColor" id="lblShadeColor">اللون *</label>
+              <input type="text" id="shadeColor" placeholder="مثال: A2 / BL2 / أبيض" />
             </div>
             <div class="field">
-              <label for="stageSelect" id="lblStage">المرحلة الحالية</label>
+              <label for="designerAssign" id="lblDesignerAssign">المصمم *</label>
+              <input type="text" id="designerAssign" />
+            </div>
+            <div class="field">
+              <label for="impressionType" id="lblImpressionType">نوع القياس *</label>
+              <select id="impressionType">
+                <option value="physical" id="optPhysical">فيزيك (Physical)</option>
+                <option value="digital" id="optDigital">ديجيتال (Digital)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stageSelect" id="lblStage">المرحلة الحالية *</label>
               <select id="stageSelect"></select>
             </div>
             <div class="field">
-              <label for="caseDate" id="lblDate">التاريخ</label>
-              <input type="date" id="caseDate" required />
+              <label for="entryDate" id="lblEntryDate">تاريخ الدخول (اختياري)</label>
+              <input type="date" id="entryDate" />
             </div>
             <div class="field">
-              <label for="prioritySelect" id="lblPriority">الأولوية</label>
+              <label for="deliveryDate" id="lblDeliveryDate">تاريخ التسليم (اختياري)</label>
+              <input type="date" id="deliveryDate" />
+            </div>
+            <div class="field">
+              <label for="prioritySelect" id="lblPriority">الأولوية *</label>
               <select id="prioritySelect">
                 <option value="normal" id="optNormal">عادي</option>
                 <option value="urgent" id="optUrgent">مستعجل</option>
               </select>
             </div>
           </div>
-          <button type="submit" class="btn-green" id="saveCaseBtn">حفظ الحالة</button>
+
+          <div class="field">
+            <label for="caseNotes" id="lblCaseNotes">ملاحظات نصية (اختياري)</label>
+            <textarea id="caseNotes" rows="2" placeholder="أي ملاحظات إضافية على الحالة..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-crimson" id="saveCaseBtn">حفظ الحالة</button>
         </form>
       </div>
 
-      <!-- البحث وعرض الحالات مع الشريط التفاعلي -->
+      <!-- البحث وعرض الحالات مع الشريط التفاعلي والتاريخ والأرشيف -->
       <div class="card">
         <div class="section-title">
-          <span class="accent" id="casesListTitle">الحالات ومتابعة المراحل</span>
-          <span id="casesCount" style="font-size: 0.85rem; color: var(--muted);"></span>
+          <div>
+            <span class="accent" id="casesListTitle">الحالات ومتابعة المراحل</span>
+            <span id="casesCount" style="font-size: 0.85rem; color: var(--muted); margin-inline-start: 6px;"></span>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn-outline btn-sm" id="exportBtn">تصدير أرشيف JSON</button>
+            <button type="button" class="btn-outline btn-sm" id="importBtn">استيراد أرشيف</button>
+            <input type="file" id="importFileInput" accept="application/json" class="hidden" />
+          </div>
         </div>
         <div class="search-row">
-          <input type="search" id="searchInput" placeholder="ابحث باسم الدكتور أو اسم المريض أو رقم الحالة..." />
+          <input type="search" id="searchInput" placeholder="ابحث باسم الدكتور أو اسم المريض أو رقم الحالة (عربي أو إنجليزي)..." />
         </div>
         <div class="cases-list" id="casesContainer"></div>
       </div>
@@ -364,24 +449,24 @@
       <!-- سجل أخطاء المختبر اليومية -->
       <div class="card" id="errorsSection">
         <div class="section-title">
-          <span class="accent" style="color: var(--red);" id="errorsTitle">سجل أخطاء المختبر اليومية (10:00 مساءً)</span>
+          <span class="accent" id="errorsTitle">سجل أخطاء المختبر اليومية (10:00 مساءً)</span>
         </div>
         <form id="errorForm">
           <div class="grid-form">
             <div class="field">
-              <label for="errCaseId" id="lblErrCaseId">رقم الحالة المرتبطة</label>
-              <input type="text" id="errCaseId" placeholder="DA-101" required />
+              <label for="errCaseId" id="lblErrCaseId">رقم الحالة المرتبطة (اختياري)</label>
+              <input type="text" id="errCaseId" placeholder="اختياري — مثال: VDA-101" />
             </div>
             <div class="field">
-              <label for="errDesc" id="lblErrDesc">وصف الخطأ</label>
+              <label for="errDesc" id="lblErrDesc">وصف الخطأ *</label>
               <input type="text" id="errDesc" required />
             </div>
             <div class="field">
-              <label for="errFix" id="lblErrFix">طريقة تفاديه</label>
+              <label for="errFix" id="lblErrFix">طريقة تفاديه *</label>
               <input type="text" id="errFix" required />
             </div>
           </div>
-          <button type="submit" class="btn-red" id="addErrorBtn">إضافة إلى سجل الأخطاء</button>
+          <button type="submit" class="btn-crimson" id="addErrorBtn">إضافة إلى سجل الأخطاء</button>
         </form>
         <div id="errorsList"></div>
       </div>
@@ -406,26 +491,30 @@
               <input type="text" id="pwdDesignerInput" required />
             </div>
           </div>
-          <button type="submit" class="btn-green" id="savePwdBtn">حفظ كلمات السر</button>
+          <button type="submit" class="btn-light" id="savePwdBtn">حفظ كلمات السر</button>
         </form>
       </div>
     </div>
   </div>
 
   <script>
-    const STAGES = [
-      { id: "received", ar: "استلام", en: "Received" },
-      { id: "impression", ar: "قياس", en: "Impression" },
-      { id: "print_model", ar: "موديل طباعة", en: "Print Model" },
-      { id: "try_in", ar: "تلبسين", en: "Try-in" },
-      { id: "cad_cam", ar: "تصميم كاد كام", en: "CAD/CAM Design" },
-      { id: "milling", ar: "خراطة", en: "Milling" },
-      { id: "ceramic_layering", ar: "طبقات السيراميك", en: "Ceramic Layering" },
-      { id: "delivery", ar: "تسليم", en: "Delivery" }
+    const BASE_STAGES = [
+      { id: "design", ar: "ديزاين", en: "Design" },
+      { id: "print_model", ar: "طبع موديل", en: "Print Model", digitalOnly: true },
+      { id: "proof_resin", ar: "بروفيت ريزين", en: "Proof Resin" },
+      { id: "milling", ar: "الحفر", en: "Milling" },
+      { id: "ceramic", ar: "السيراميك", en: "Ceramic" },
+      { id: "glaze", ar: "جليز", en: "Glaze" },
+      { id: "delivery", ar: "التسليم", en: "Delivery" }
     ];
+
+    function getStagesForImpression(impressionType) {
+      return BASE_STAGES.filter((st) => !st.digitalOnly || impressionType === "digital");
+    }
 
     const I18N = {
       ar: {
+        appTitle: "Venus Dental Arts",
         appSubtitle: "نظام إدارة حالات المختبر والأخطاء اليومية",
         loginTitle: "تسجيل الدخول",
         lblRole: "اختر الصفة / الدور",
@@ -438,28 +527,49 @@
         loginSubmitBtn: "دخول",
         logoutBtn: "خروج",
         invalidLogin: "بيانات الدخول غير صحيحة أو اسم المصمم مطلوب.",
+        deliveryAlertTitle: "🔔 تنبيه التسليم: حالات لم تُسلَّم بعد (تنبيه الساعة 12:00 ظهراً)",
+        snoozeDeliveryBtn: "تأجيل اليوم",
+        dueTodayAfterNoon: "موعد تسليمها اليوم (بعد 12:00 ظهراً)",
+        dueTodayMorning: "موعد تسليمها اليوم",
+        overdueDelivery: "تجاوزت تاريخ التسليم",
+        markDeliveredBtn: "تم التسليم",
         reminderTitle: "⏰ تنبيه الساعة 10:00 مساءً: سجل أخطاء المختبر اليومية",
         reminderDesc: "حان وقت مراجعة اليوم وتسجيل أي خطأ وربطه برقم الحالة.",
         goErrorsBtn: "تسجيل خطأ الآن",
         addCaseTitle: "إضافة حالة جديدة",
-        lblCaseCode: "رقم الحالة",
-        lblDoctorName: "اسم الدكتور",
-        lblDoctorPhone: "رقم الدكتور",
-        lblPatientName: "اسم المريض",
-        lblWorkType: "نوع الشغل",
-        lblDesignerAssign: "المصمم",
-        lblStage: "المرحلة الحالية",
-        lblDate: "التاريخ",
-        lblPriority: "الأولوية",
+        lblCaseCode: "رقم الحالة (اختياري)",
+        caseCodePlaceholder: "اختياري — مثال: VDA-101",
+        lblDoctorName: "اسم الدكتور *",
+        lblDoctorPhone: "رقم الدكتور *",
+        lblPatientName: "اسم المريض *",
+        lblWorkType: "نوع الشغل *",
+        lblShadeColor: "اللون *",
+        shadePlaceholder: "مثال: A2 / BL2 / أبيض",
+        lblDesignerAssign: "المصمم *",
+        lblImpressionType: "نوع القياس *",
+        optPhysical: "فيزيك (Physical)",
+        optDigital: "ديجيتال (Digital)",
+        lblStage: "المرحلة الحالية *",
+        lblEntryDate: "تاريخ الدخول (اختياري)",
+        lblDeliveryDate: "تاريخ التسليم (اختياري)",
+        lblPriority: "الأولوية *",
         optNormal: "عادي",
         optUrgent: "مستعجل",
+        lblCaseNotes: "ملاحظات نصية (اختياري)",
+        notesPlaceholder: "أي ملاحظات إضافية على الحالة...",
         saveCaseBtn: "حفظ الحالة",
+        missingRequiredFields: "يرجى تعبئة الحقول المطلوبة (اسم الدكتور، رقم الدكتور، اسم المريض، نوع الشغل، اللون، المصمم) قبل حفظ الحالة.",
         casesListTitle: "الحالات ومتابعة المراحل",
-        searchPlaceholder: "ابحث باسم الدكتور أو اسم المريض أو رقم الحالة...",
+        exportBtn: "تصدير أرشيف JSON",
+        importBtn: "استيراد أرشيف",
+        importSuccess: "تم استيراد الأرشيف بنجاح.",
+        importError: "ملف الأرشيف غير صالح.",
+        searchPlaceholder: "ابحث باسم الدكتور أو اسم المريض أو رقم الحالة (عربي أو إنجليزي)...",
         errorsTitle: "سجل أخطاء المختبر اليومية (10:00 مساءً)",
-        lblErrCaseId: "رقم الحالة المرتبطة",
-        lblErrDesc: "وصف الخطأ",
-        lblErrFix: "طريقة تفاديه",
+        lblErrCaseId: "رقم الحالة المرتبطة (اختياري)",
+        errCasePlaceholder: "اختياري — مثال: VDA-101",
+        lblErrDesc: "وصف الخطأ *",
+        lblErrFix: "طريقة تفاديه *",
         addErrorBtn: "إضافة إلى سجل الأخطاء",
         pwdSectionTitle: "إدارة كلمات السر (للأدمن فقط)",
         lblPwdAdmin: "كلمة سر الأدمن",
@@ -468,19 +578,27 @@
         savePwdBtn: "حفظ كلمات السر",
         pwdSaved: "تم تحديث كلمات السر بنجاح.",
         noCases: "لا توجد حالات مطابقة للعرض.",
+        untitledCase: "حالة بدون رقم",
         doctor: "الدكتور",
         phone: "الهاتف",
         patient: "المريض",
         work: "الشغل",
+        color: "اللون",
         designer: "المصمم",
-        date: "التاريخ",
+        physicalShort: "فيزيك",
+        digitalShort: "ديجيتال",
+        entryDateShort: "تاريخ الدخول",
+        deliveryDateShort: "تاريخ التسليم",
+        notesLabel: "ملاحظات",
         urgent: "مستعجل",
         normal: "عادي",
+        historyBtn: "السجل / التاريخ",
         errorCase: "رقم الحالة",
         errorFix: "التفادي",
         roleNames: { admin: "Admin", staff: "Staff", designer: "Designer" }
       },
       en: {
+        appTitle: "Venus Dental Arts",
         appSubtitle: "Lab Cases & Daily Error Log System",
         loginTitle: "Sign In",
         lblRole: "Select Role",
@@ -493,28 +611,49 @@
         loginSubmitBtn: "Sign In",
         logoutBtn: "Logout",
         invalidLogin: "Invalid credentials or missing designer name.",
+        deliveryAlertTitle: "🔔 Delivery Alert: Undelivered Cases (12:00 PM Reminder)",
+        snoozeDeliveryBtn: "Snooze Today",
+        dueTodayAfterNoon: "Due today (past 12:00 PM)",
+        dueTodayMorning: "Due today",
+        overdueDelivery: "Past delivery date",
+        markDeliveredBtn: "Mark Delivered",
         reminderTitle: "⏰ 10:00 PM Reminder: Daily Lab Error Log",
         reminderDesc: "Review today's work and log any error linked to its case number.",
         goErrorsBtn: "Log Error Now",
         addCaseTitle: "Add New Case",
-        lblCaseCode: "Case Number",
-        lblDoctorName: "Doctor Name",
-        lblDoctorPhone: "Doctor Phone",
-        lblPatientName: "Patient Name",
-        lblWorkType: "Work Type",
-        lblDesignerAssign: "Designer",
-        lblStage: "Current Stage",
-        lblDate: "Date",
-        lblPriority: "Priority",
+        lblCaseCode: "Case Number (Optional)",
+        caseCodePlaceholder: "Optional — e.g. VDA-101",
+        lblDoctorName: "Doctor Name *",
+        lblDoctorPhone: "Doctor Phone *",
+        lblPatientName: "Patient Name *",
+        lblWorkType: "Work Type *",
+        lblShadeColor: "Color / Shade *",
+        shadePlaceholder: "e.g. A2 / BL2 / White",
+        lblDesignerAssign: "Designer *",
+        lblImpressionType: "Impression Type *",
+        optPhysical: "Physical",
+        optDigital: "Digital",
+        lblStage: "Current Stage *",
+        lblEntryDate: "Entry Date (Optional)",
+        lblDeliveryDate: "Delivery Date (Optional)",
+        lblPriority: "Priority *",
         optNormal: "Normal",
         optUrgent: "Urgent",
+        lblCaseNotes: "Text Notes (Optional)",
+        notesPlaceholder: "Any additional notes for this case...",
         saveCaseBtn: "Save Case",
+        missingRequiredFields: "Please fill all required fields (Doctor, Phone, Patient, Work Type, Color, Designer) before saving.",
         casesListTitle: "Cases & Interactive Stage Tracker",
-        searchPlaceholder: "Search by doctor name, patient name, or case number...",
+        exportBtn: "Export JSON Archive",
+        importBtn: "Import Archive",
+        importSuccess: "Archive imported successfully.",
+        importError: "Invalid archive file.",
+        searchPlaceholder: "Search doctor, patient, or case # (Arabic or English)...",
         errorsTitle: "Daily Lab Error Log (10:00 PM)",
-        lblErrCaseId: "Linked Case Number",
-        lblErrDesc: "Error Description",
-        lblErrFix: "How to Avoid",
+        lblErrCaseId: "Linked Case Number (Optional)",
+        errCasePlaceholder: "Optional — e.g. VDA-101",
+        lblErrDesc: "Error Description *",
+        lblErrFix: "How to Avoid *",
         addErrorBtn: "Add to Error Log",
         pwdSectionTitle: "Password Management (Admin Only)",
         lblPwdAdmin: "Admin Password",
@@ -523,14 +662,21 @@
         savePwdBtn: "Save Passwords",
         pwdSaved: "Passwords updated successfully.",
         noCases: "No matching cases to display.",
+        untitledCase: "Unnumbered Case",
         doctor: "Doctor",
         phone: "Phone",
         patient: "Patient",
         work: "Work",
+        color: "Color",
         designer: "Designer",
-        date: "Date",
+        physicalShort: "Physical",
+        digitalShort: "Digital",
+        entryDateShort: "Entry Date",
+        deliveryDateShort: "Delivery Date",
+        notesLabel: "Notes",
         urgent: "Urgent",
         normal: "Normal",
+        historyBtn: "History",
         errorCase: "Case #",
         errorFix: "Prevention",
         roleNames: { admin: "Admin", staff: "Staff", designer: "Designer" }
@@ -538,12 +684,13 @@
     };
 
     const STORAGE_KEYS = {
-      theme: "da_theme_v1",
-      lang: "da_lang_v1",
-      passwords: "da_passwords_v1",
-      cases: "da_cases_v1",
-      errors: "da_errors_v1",
-      session: "da_session_v1"
+      theme: "vda_theme_v4",
+      lang: "vda_lang_v4",
+      passwords: "vda_passwords_v4",
+      cases: "vda_cases_v4",
+      errors: "vda_errors_v4",
+      session: "vda_session_v4",
+      snoozedDay: "vda_delivery_snoozed_v4"
     };
 
     const DEFAULT_PASSWORDS = {
@@ -558,7 +705,9 @@
       passwords: JSON.parse(localStorage.getItem(STORAGE_KEYS.passwords) || "null") || { ...DEFAULT_PASSWORDS },
       cases: JSON.parse(localStorage.getItem(STORAGE_KEYS.cases) || "[]"),
       errors: JSON.parse(localStorage.getItem(STORAGE_KEYS.errors) || "[]"),
-      session: JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null")
+      session: JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null"),
+      snoozedDay: localStorage.getItem(STORAGE_KEYS.snoozedDay) || "",
+      openHistoryIds: {}
     };
 
     function persistAll() {
@@ -567,6 +716,7 @@
       localStorage.setItem(STORAGE_KEYS.passwords, JSON.stringify(state.passwords));
       localStorage.setItem(STORAGE_KEYS.cases, JSON.stringify(state.cases));
       localStorage.setItem(STORAGE_KEYS.errors, JSON.stringify(state.errors));
+      localStorage.setItem(STORAGE_KEYS.snoozedDay, state.snoozedDay || "");
       if (state.session) {
         localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(state.session));
       } else {
@@ -578,39 +728,146 @@
       return I18N[state.lang][key];
     }
 
+    function getLocalDateStr(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function evaluateDeliveryStatus(c, now = new Date()) {
+      if (!c.deliveryDate || c.stage === "delivery") return null;
+      const todayStr = getLocalDateStr(now);
+      if (c.deliveryDate < todayStr) {
+        return { kind: "overdue", label: t("overdueDelivery") };
+      }
+      if (c.deliveryDate === todayStr) {
+        if (now.getHours() >= 12) {
+          return { kind: "noon_due", label: t("dueTodayAfterNoon") };
+        }
+        return { kind: "today_due", label: t("dueTodayMorning") };
+      }
+      return null;
+    }
+
+    function checkDeliveryAlerts() {
+      const banner = document.getElementById("deliveryAlertBanner");
+      const listEl = document.getElementById("deliveryAlertList");
+      if (!state.session) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const now = new Date();
+      const todayStr = getLocalDateStr(now);
+      if (state.snoozedDay === todayStr) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const visible = getScopedCasesByRole();
+      const alertItems = visible
+        .map((c) => ({ c, status: evaluateDeliveryStatus(c, now) }))
+        .filter((x) => Boolean(x.status));
+
+      if (!alertItems.length) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      banner.classList.remove("hidden");
+      listEl.innerHTML = alertItems.map(({ c, status }) => {
+        const title = c.code ? `#${escapeHtml(c.code)}` : escapeHtml(c.patient);
+        return `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <span><strong>${title}</strong> — ${escapeHtml(c.patient)} (${escapeHtml(c.doctor)}) — <em>${escapeHtml(status.label)} (${escapeHtml(c.deliveryDate)})</em></span>
+            <button type="button" class="btn-crimson btn-sm" onclick="setCaseStage('${c.id}', 'delivery')">${t("markDeliveredBtn")}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function normalizeForSearch(str) {
+      let s = String(str || "").toLowerCase().trim();
+      s = s.replace(/[أإآا]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي");
+      s = s
+        .replace(/kh/g, "خ")
+        .replace(/sh/g, "ش")
+        .replace(/th/g, "ث")
+        .replace(/ch/g, "تش")
+        .replace(/gh/g, "غ")
+        .replace(/ph/g, "ف")
+        .replace(/aa|ee|oo|ii|uu/g, (m) => m[0]);
+
+      const map = {
+        a: "ا", b: "ب", c: "ك", d: "د", e: "ي", f: "ف", g: "ج", h: "ه",
+        i: "ي", j: "ج", k: "ك", l: "ل", m: "م", n: "ن", o: "و", p: "ب",
+        q: "ق", r: "ر", s: "س", t: "ت", u: "و", v: "ف", w: "و", x: "كس",
+        y: "ي", z: "ز",
+        ا: "a", ب: "b", ت: "t", ث: "th", ج: "j", ح: "h", خ: "kh",
+        د: "d", ذ: "z", ر: "r", ز: "z", س: "s", ش: "sh", ص: "s",
+        ض: "d", ط: "t", ظ: "z", ع: "a", غ: "gh", ف: "f", ق: "q",
+        ك: "k", ل: "l", م: "m", ن: "n", ه: "h", و: "w", ي: "y"
+      };
+
+      const phonetic = s.split("").map((ch) => map[ch] || ch).join("");
+      return `${s} | ${phonetic}`;
+    }
+
+    function matchesSearch(haystack, query) {
+      if (!query) return true;
+      const qNorm = normalizeForSearch(query).split(" | ");
+      const hNorm = normalizeForSearch(haystack);
+      return qNorm.some((part) => part && hNorm.includes(part));
+    }
+
+    function refreshStageOptions(keepCurrent = true) {
+      const imp = document.getElementById("impressionType").value;
+      const stages = getStagesForImpression(imp);
+      const select = document.getElementById("stageSelect");
+      const prev = keepCurrent ? select.value : "";
+      select.innerHTML = stages.map((s) => `<option value="${s.id}">${s[state.lang]}</option>`).join("");
+      if (prev && stages.some((s) => s.id === prev)) {
+        select.value = prev;
+      } else {
+        select.value = stages[0].id;
+      }
+    }
+
     function applyThemeAndLang() {
       document.body.setAttribute("data-theme", state.theme);
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
 
       const ids = [
-        "appSubtitle", "loginTitle", "lblRole", "optAdmin", "optStaff", "optDesigner",
-        "lblDesignerName", "lblPassword", "loginSubmitBtn", "logoutBtn", "reminderTitle",
-        "reminderDesc", "goErrorsBtn", "addCaseTitle", "lblCaseCode", "lblDoctorName",
-        "lblDoctorPhone", "lblPatientName", "lblWorkType", "lblDesignerAssign", "lblStage",
-        "lblDate", "lblPriority", "optNormal", "optUrgent", "saveCaseBtn", "casesListTitle",
-        "errorsTitle", "lblErrCaseId", "lblErrDesc", "lblErrFix", "addErrorBtn",
-        "pwdSectionTitle", "lblPwdAdmin", "lblPwdStaff", "lblPwdDesigner", "savePwdBtn"
+        "appTitle", "appSubtitle", "loginTitle", "lblRole", "optAdmin", "optStaff", "optDesigner",
+        "lblDesignerName", "lblPassword", "loginSubmitBtn", "logoutBtn", "deliveryAlertTitle",
+        "snoozeDeliveryBtn", "reminderTitle", "reminderDesc", "goErrorsBtn", "addCaseTitle",
+        "lblCaseCode", "lblDoctorName", "lblDoctorPhone", "lblPatientName", "lblWorkType",
+        "lblShadeColor", "lblDesignerAssign", "lblImpressionType", "optPhysical", "optDigital",
+        "lblStage", "lblEntryDate", "lblDeliveryDate", "lblPriority", "optNormal", "optUrgent",
+        "lblCaseNotes", "saveCaseBtn", "casesListTitle", "exportBtn", "importBtn", "errorsTitle",
+        "lblErrCaseId", "lblErrDesc", "lblErrFix", "addErrorBtn", "pwdSectionTitle",
+        "lblPwdAdmin", "lblPwdStaff", "lblPwdDesigner", "savePwdBtn"
       ];
       ids.forEach((id) => {
         const el = document.getElementById(id);
         if (el && I18N[state.lang][id]) el.textContent = I18N[state.lang][id];
       });
 
+      document.getElementById("caseCode").placeholder = t("caseCodePlaceholder");
+      document.getElementById("shadeColor").placeholder = t("shadePlaceholder");
+      document.getElementById("caseNotes").placeholder = t("notesPlaceholder");
+      document.getElementById("errCaseId").placeholder = t("errCasePlaceholder");
       document.getElementById("designerNameInput").placeholder = t("designerPlaceholder");
       document.getElementById("searchInput").placeholder = t("searchPlaceholder");
 
-      const currentStageVal = document.getElementById("stageSelect").value;
-      const stageSelect = document.getElementById("stageSelect");
-      stageSelect.innerHTML = STAGES.map(
-        (s) => `<option value="${s.id}">${s[state.lang]}</option>`
-      ).join("");
-      if (currentStageVal) stageSelect.value = currentStageVal;
-
+      refreshStageOptions(true);
       renderAuthVisibility();
       renderCases();
       renderErrors();
       checkTenPmReminder();
+      checkDeliveryAlerts();
     }
 
     function renderAuthVisibility() {
@@ -651,22 +908,21 @@
       }
     }
 
-    function getVisibleCases() {
+    function getScopedCasesByRole() {
       if (!state.session) return [];
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
       return state.cases.filter((c) => {
         if (state.session.role === "designer") {
-          const mine = (c.designer || "").trim().toLowerCase() === (state.session.designerName || "").trim().toLowerCase();
-          if (!mine) return false;
+          return (c.designer || "").trim().toLowerCase() === (state.session.designerName || "").trim().toLowerCase();
         }
-        if (!q) return true;
-        return (
-          (c.doctor || "").toLowerCase().includes(q) ||
-          (c.patient || "").toLowerCase().includes(q) ||
-          (c.code || "").toLowerCase().includes(q)
-        );
+        return true;
       });
+    }
+
+    function getVisibleCases() {
+      const scoped = getScopedCasesByRole();
+      const q = document.getElementById("searchInput").value.trim();
+      if (!q) return scoped;
+      return scoped.filter((c) => matchesSearch(`${c.doctor || ""} ${c.patient || ""} ${c.code || ""}`, q));
     }
 
     function renderCases() {
@@ -675,16 +931,21 @@
       if (!container) return;
 
       const list = getVisibleCases();
-      countEl.textContent = `${list.length}`;
+      countEl.textContent = `(${list.length})`;
 
       if (!list.length) {
         container.innerHTML = `<p style="color: var(--muted);">${t("noCases")}</p>`;
         return;
       }
 
+      const now = new Date();
+
       container.innerHTML = list.map((c) => {
-        const activeIdx = Math.max(0, STAGES.findIndex((s) => s.id === c.stage));
-        const stagesHtml = STAGES.map((st, idx) => {
+        const imp = c.impressionType === "digital" ? "digital" : "physical";
+        const stages = getStagesForImpression(imp);
+        const activeIdx = Math.max(0, stages.findIndex((s) => s.id === c.stage));
+
+        const stagesHtml = stages.map((st, idx) => {
           const cls = idx === activeIdx ? "stage-btn active" : idx < activeIdx ? "stage-btn done" : "stage-btn";
           return `<button type="button" class="${cls}" onclick="setCaseStage('${c.id}', '${st.id}')">${idx + 1}. ${st[state.lang]}</button>`;
         }).join("");
@@ -693,25 +954,60 @@
           ? `<span class="badge badge-urgent">${t("urgent")}</span>`
           : `<span class="badge badge-normal">${t("normal")}</span>`;
 
+        const impBadge = `<span class="badge badge-normal">${imp === "digital" ? t("digitalShort") : t("physicalShort")}</span>`;
+        const dueStatus = evaluateDeliveryStatus(c, now);
+        const dueBadge = dueStatus ? `<span class="badge badge-urgent">${escapeHtml(dueStatus.label)}</span>` : "";
+        const headerLabel = c.code ? `#${escapeHtml(c.code)}` : t("untitledCase");
+
+        const notesHtml = c.notes
+          ? `<div class="case-notes"><strong>${t("notesLabel")}:</strong> ${escapeHtml(c.notes)}</div>`
+          : "";
+
+        const historyItems = Array.isArray(c.history) ? c.history : [];
+        const isHistoryOpen = Boolean(state.openHistoryIds[c.id]);
+        const historyHtml = isHistoryOpen ? `
+          <div class="history-box">
+            ${historyItems.length ? historyItems.map((h) => `
+              <div class="history-entry">
+                <strong>${escapeHtml(h.time || "")}:</strong> ${escapeHtml(h.text || "")}
+              </div>
+            `).join("") : `<div style="color: var(--muted);">—</div>`}
+          </div>
+        ` : "";
+
         return `
-          <div class="case-item">
+          <div class="case-item ${dueStatus ? "due-alert" : ""}">
             <div class="case-top">
-              <span class="case-id">#${escapeHtml(c.code)}</span>
-              <div>${pBadge}</div>
+              <span class="case-id">${headerLabel}</span>
+              <div>
+                ${dueBadge}
+                ${impBadge}
+                ${pBadge}
+                <button type="button" class="btn-outline btn-sm" onclick="toggleCaseHistory('${c.id}')">${t("historyBtn")}</button>
+              </div>
             </div>
             <div class="case-meta">
               <div><strong>${t("doctor")}:</strong> ${escapeHtml(c.doctor)}</div>
               <div><strong>${t("phone")}:</strong> ${escapeHtml(c.phone)}</div>
               <div><strong>${t("patient")}:</strong> ${escapeHtml(c.patient)}</div>
               <div><strong>${t("work")}:</strong> ${escapeHtml(c.work)}</div>
+              <div><strong>${t("color")}:</strong> ${escapeHtml(c.color || "—")}</div>
               <div><strong>${t("designer")}:</strong> ${escapeHtml(c.designer)}</div>
-              <div><strong>${t("date")}:</strong> ${escapeHtml(c.date)}</div>
+              <div><strong>${t("entryDateShort")}:</strong> ${escapeHtml(c.entryDate || "—")}</div>
+              <div><strong>${t("deliveryDateShort")}:</strong> ${escapeHtml(c.deliveryDate || "—")}</div>
             </div>
+            ${notesHtml}
             <div class="stages-bar">${stagesHtml}</div>
+            ${historyHtml}
           </div>
         `;
       }).join("");
     }
+
+    window.toggleCaseHistory = function (caseId) {
+      state.openHistoryIds[caseId] = !state.openHistoryIds[caseId];
+      renderCases();
+    };
 
     window.setCaseStage = function (caseId, stageId) {
       const target = state.cases.find((item) => item.id === caseId);
@@ -721,8 +1017,16 @@
         if (!mine) return;
       }
       target.stage = stageId;
+      target.history = Array.isArray(target.history) ? target.history : [];
+      const stageAr = BASE_STAGES.find((s) => s.id === stageId)?.ar || stageId;
+      const stageEn = BASE_STAGES.find((s) => s.id === stageId)?.en || stageId;
+      target.history.unshift({
+        time: new Date().toLocaleString(),
+        text: `${stageAr} / ${stageEn}`
+      });
       persistAll();
       renderCases();
+      checkDeliveryAlerts();
     };
 
     function renderErrors() {
@@ -730,7 +1034,7 @@
       if (!listEl) return;
       listEl.innerHTML = state.errors.map((e) => `
         <div class="error-log-item">
-          <div><strong>${t("errorCase")}:</strong> ${escapeHtml(e.caseId)} — <span style="color: var(--muted);">${escapeHtml(e.timestamp)}</span></div>
+          <div>${e.caseId ? `<strong>${t("errorCase")}:</strong> ${escapeHtml(e.caseId)} — ` : ""}<span style="color: var(--muted);">${escapeHtml(e.timestamp)}</span></div>
           <div>${escapeHtml(e.desc)}</div>
           <div><strong>${t("errorFix")}:</strong> ${escapeHtml(e.fix)}</div>
         </div>
@@ -766,6 +1070,16 @@
       state.lang = state.lang === "ar" ? "en" : "ar";
       persistAll();
       applyThemeAndLang();
+    });
+
+    document.getElementById("snoozeDeliveryBtn").addEventListener("click", () => {
+      state.snoozedDay = getLocalDateStr(new Date());
+      persistAll();
+      checkDeliveryAlerts();
+    });
+
+    document.getElementById("impressionType").addEventListener("change", () => {
+      refreshStageOptions(false);
     });
 
     document.getElementById("roleSelect").addEventListener("change", (e) => {
@@ -806,28 +1120,58 @@
 
     document.getElementById("caseForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const formErr = document.getElementById("caseFormError");
+
+      const doctor = document.getElementById("doctorName").value.trim();
+      const phone = document.getElementById("doctorPhone").value.trim();
+      const patient = document.getElementById("patientName").value.trim();
+      const work = document.getElementById("workType").value.trim();
+      const color = document.getElementById("shadeColor").value.trim();
+      const designer = state.session.role === "designer"
+        ? state.session.designerName
+        : document.getElementById("designerAssign").value.trim();
+
+      if (!doctor || !phone || !patient || !work || !color || !designer) {
+        formErr.textContent = t("missingRequiredFields");
+        formErr.classList.remove("hidden");
+        return;
+      }
+
+      formErr.classList.add("hidden");
+
+      const imp = document.getElementById("impressionType").value;
+      const chosenStage = document.getElementById("stageSelect").value;
+      const stageObj = BASE_STAGES.find((s) => s.id === chosenStage) || BASE_STAGES[0];
+      const nowStr = new Date().toLocaleString();
+
       const newCase = {
         id: String(Date.now()),
         code: document.getElementById("caseCode").value.trim(),
-        doctor: document.getElementById("doctorName").value.trim(),
-        phone: document.getElementById("doctorPhone").value.trim(),
-        patient: document.getElementById("patientName").value.trim(),
-        work: document.getElementById("workType").value.trim(),
-        designer: state.session.role === "designer"
-          ? state.session.designerName
-          : document.getElementById("designerAssign").value.trim(),
-        stage: document.getElementById("stageSelect").value,
-        date: document.getElementById("caseDate").value,
-        priority: document.getElementById("prioritySelect").value
+        doctor,
+        phone,
+        patient,
+        work,
+        color,
+        designer,
+        impressionType: imp,
+        stage: chosenStage,
+        entryDate: document.getElementById("entryDate").value,
+        deliveryDate: document.getElementById("deliveryDate").value,
+        priority: document.getElementById("prioritySelect").value,
+        notes: document.getElementById("caseNotes").value.trim(),
+        history: [{ time: nowStr, text: `${stageObj.ar} / ${stageObj.en}` }]
       };
 
       state.cases.unshift(newCase);
       persistAll();
       renderCases();
+      checkDeliveryAlerts();
 
       document.getElementById("caseCode").value = "";
       document.getElementById("patientName").value = "";
       document.getElementById("workType").value = "";
+      document.getElementById("shadeColor").value = "";
+      document.getElementById("caseNotes").value = "";
     });
 
     document.getElementById("errorForm").addEventListener("submit", (e) => {
@@ -842,6 +1186,7 @@
       });
       persistAll();
       renderErrors();
+      document.getElementById("errCaseId").value = "";
       document.getElementById("errDesc").value = "";
       document.getElementById("errFix").value = "";
     });
@@ -858,14 +1203,59 @@
       alert(t("pwdSaved"));
     });
 
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        cases: state.cases,
+        errors: state.errors
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `venus-dental-arts-archive-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.cases)) throw new Error("invalid");
+          state.cases = parsed.cases;
+          if (Array.isArray(parsed.errors)) state.errors = parsed.errors;
+          persistAll();
+          renderCases();
+          renderErrors();
+          checkDeliveryAlerts();
+          alert(t("importSuccess"));
+        } catch {
+          alert(t("importError"));
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
     document.getElementById("searchInput").addEventListener("input", renderCases);
 
     document.getElementById("goErrorsBtn").addEventListener("click", () => {
       document.getElementById("errorsSection").scrollIntoView({ behavior: "smooth" });
     });
 
-    document.getElementById("caseDate").valueAsDate = new Date();
-    setInterval(checkTenPmReminder, 60000);
+    setInterval(() => {
+      checkTenPmReminder();
+      checkDeliveryAlerts();
+      renderCases();
+    }, 60000);
     applyThemeAndLang();
   </script>
 </body>
