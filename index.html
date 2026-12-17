@@ -132,6 +132,31 @@
     .btn-outline { background: transparent; }
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 9px; }
 
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .chip-btn {
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .chip-btn:hover {
+      border-color: var(--crimson);
+      color: var(--text);
+    }
+    .chip-btn.selected {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson-2);
+    }
+
     .login-box {
       max-width: 460px;
       margin: 44px auto;
@@ -211,7 +236,7 @@
 
     .grid-form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
 
@@ -546,45 +571,47 @@
             </div>
             <div class="field">
               <label for="doctorName" id="lblDoctorName">اسم الدكتور *</label>
+              <div class="quick-chips" id="topDoctorsChips"></div>
               <input type="text" id="doctorName" list="doctorsDatalist" />
             </div>
             <div class="field">
-              <label for="patientName" id="lblPatientName">اسم المريض *</label>
+              <label for="patientName" id="lblPatientName">اسم المريض</label>
               <input type="text" id="patientName" />
             </div>
             <div class="field">
-              <label for="workType" id="lblWorkType">نوع الشغل *</label>
-              <input type="text" id="workType" placeholder="Zirconia / E.max / Crown" />
+              <label for="workType" id="lblWorkType">نوع الشغل</label>
+              <select id="workType"></select>
             </div>
             <div class="field">
-              <label for="shadeColor" id="lblShadeColor">اللون *</label>
+              <label for="shadeColor" id="lblShadeColor">اللون</label>
+              <div class="quick-chips" id="quickShadesChips"></div>
               <input type="text" id="shadeColor" placeholder="مثال: A2 / BL2 / أبيض" />
             </div>
             <div class="field" id="designerAssignWrap">
-              <label for="designerAssign" id="lblDesignerAssign">المصمم *</label>
+              <label for="designerAssign" id="lblDesignerAssign">المصمم</label>
               <select id="designerAssign"></select>
             </div>
             <div class="field">
-              <label for="impressionType" id="lblImpressionType">نوع القياس *</label>
+              <label for="impressionType" id="lblImpressionType">نوع القياس</label>
               <select id="impressionType">
                 <option value="physical" id="optPhysical">فيزيك (Physical)</option>
                 <option value="digital" id="optDigital">ديجيتال (Digital)</option>
               </select>
             </div>
             <div class="field">
-              <label for="stageSelect" id="lblStage">المرحلة الحالية *</label>
+              <label for="stageSelect" id="lblStage">المرحلة الحالية</label>
               <select id="stageSelect"></select>
             </div>
             <div class="field">
-              <label for="entryDate" id="lblEntryDate">تاريخ الدخول (اختياري)</label>
+              <label for="entryDate" id="lblEntryDate">تاريخ الدخول</label>
               <input type="date" id="entryDate" />
             </div>
             <div class="field">
-              <label for="deliveryDate" id="lblDeliveryDate">تاريخ التسليم (اختياري)</label>
+              <label for="deliveryDate" id="lblDeliveryDate">تاريخ التسليم</label>
               <input type="date" id="deliveryDate" />
             </div>
             <div class="field">
-              <label for="prioritySelect" id="lblPriority">الأولوية *</label>
+              <label for="prioritySelect" id="lblPriority">الأولوية</label>
               <select id="prioritySelect">
                 <option value="normal" id="optNormal">عادي</option>
                 <option value="urgent" id="optUrgent">مستعجل</option>
@@ -593,7 +620,7 @@
           </div>
 
           <div class="field">
-            <label for="caseNotes" id="lblCaseNotes">ملاحظات نصية (اختياري)</label>
+            <label for="caseNotes" id="lblCaseNotes">ملاحظات نصية</label>
             <textarea id="caseNotes" rows="2" placeholder="أي ملاحظات إضافية على الحالة..."></textarea>
           </div>
 
@@ -711,6 +738,17 @@
       { key: "designer_4", role: "designer", designerName: "Designer 4", ar: "ديزاينر 4 (Designer 4)", en: "Designer 4" }
     ];
 
+    const WORK_TYPES = [
+      { id: "zircon", ar: "زيركون", en: "Zircon" },
+      { id: "emax", ar: "إيماكس", en: "E.max" },
+      { id: "ccm", ar: "CCM", en: "CCM" },
+      { id: "inlay", ar: "إنلاي", en: "Inlay" }
+    ];
+
+    const PRESET_SHADES = [
+      "A1", "A2", "A3", "B1", "B2", "BL1", "BL2", "BL3", "OM1", "أبيض"
+    ];
+
     const BASE_STAGES = [
       { id: "design", ar: "ديزاين", en: "Design" },
       { id: "print_model", ar: "طبع موديل", en: "Print Model", digitalOnly: true },
@@ -741,6 +779,12 @@
 
     function getStagesForImpression(impressionType) {
       return BASE_STAGES.filter((st) => !st.digitalOnly || impressionType === "digital");
+    }
+
+    function formatWorkType(workVal) {
+      if (!workVal) return "—";
+      const found = WORK_TYPES.find((w) => w.id === workVal || w.ar === workVal || w.en.toLowerCase() === String(workVal).toLowerCase());
+      return found ? found[state.lang] : workVal;
     }
 
     const I18N = {
@@ -780,24 +824,24 @@
         lblCaseCode: "رقم الحالة (تلقائي إذا تُرك فارغاً)",
         caseCodePlaceholder: "تلقائي — مثال: VDA-101",
         lblDoctorName: "اسم الدكتور *",
-        lblPatientName: "اسم المريض *",
-        lblWorkType: "نوع الشغل *",
-        lblShadeColor: "اللون *",
-        shadePlaceholder: "مثال: A2 / BL2 / أبيض",
-        lblDesignerAssign: "المصمم *",
-        lblImpressionType: "نوع القياس *",
+        lblPatientName: "اسم المريض",
+        lblWorkType: "نوع الشغل",
+        lblShadeColor: "اللون",
+        shadePlaceholder: "مثال: A2 / BL2 / أبيض أو اختر من الأعلى",
+        lblDesignerAssign: "المصمم",
+        lblImpressionType: "نوع القياس",
         optPhysical: "فيزيك (Physical)",
         optDigital: "ديجيتال (Digital)",
-        lblStage: "المرحلة الحالية *",
-        lblEntryDate: "تاريخ الدخول (اختياري)",
-        lblDeliveryDate: "تاريخ التسليم (اختياري)",
-        lblPriority: "الأولوية *",
+        lblStage: "المرحلة الحالية",
+        lblEntryDate: "تاريخ الدخول",
+        lblDeliveryDate: "تاريخ التسليم",
+        lblPriority: "الأولوية",
         optNormal: "عادي",
         optUrgent: "مستعجل",
-        lblCaseNotes: "ملاحظات نصية (اختياري)",
+        lblCaseNotes: "ملاحظات نصية",
         notesPlaceholder: "أي ملاحظات إضافية على الحالة...",
         saveCaseBtn: "حفظ الحالة",
-        missingRequiredFields: "يرجى تعبئة الحقول المطلوبة (اسم الدكتور، اسم المريض، نوع الشغل، اللون، المصمم) قبل حفظ الحالة.",
+        missingDoctorName: "يرجى إدخال اسم الدكتور قبل حفظ الحالة.",
         casesListTitle: "الحالات وخريطة المراحل التسلسلية",
         fltAll: "الكل",
         fltActive: "الحالات الجارية",
@@ -892,24 +936,24 @@
         lblCaseCode: "Case Number (Auto if blank)",
         caseCodePlaceholder: "Auto — e.g. VDA-101",
         lblDoctorName: "Doctor Name *",
-        lblPatientName: "Patient Name *",
-        lblWorkType: "Work Type *",
-        lblShadeColor: "Color / Shade *",
-        shadePlaceholder: "e.g. A2 / BL2 / White",
-        lblDesignerAssign: "Designer *",
-        lblImpressionType: "Impression Type *",
+        lblPatientName: "Patient Name",
+        lblWorkType: "Work Type",
+        lblShadeColor: "Color / Shade",
+        shadePlaceholder: "e.g. A2 / BL2 / White or tap above",
+        lblDesignerAssign: "Designer",
+        lblImpressionType: "Impression Type",
         optPhysical: "Physical",
         optDigital: "Digital",
-        lblStage: "Current Stage *",
-        lblEntryDate: "Entry Date (Optional)",
-        lblDeliveryDate: "Delivery Date (Optional)",
-        lblPriority: "Priority *",
+        lblStage: "Current Stage",
+        lblEntryDate: "Entry Date",
+        lblDeliveryDate: "Delivery Date",
+        lblPriority: "Priority",
         optNormal: "Normal",
         optUrgent: "Urgent",
-        lblCaseNotes: "Text Notes (Optional)",
+        lblCaseNotes: "Text Notes",
         notesPlaceholder: "Any additional notes for this case...",
         saveCaseBtn: "Save Case",
-        missingRequiredFields: "Please fill all required fields (Doctor, Patient, Work Type, Color, Designer) before saving.",
+        missingDoctorName: "Please enter the doctor name before saving the case.",
         casesListTitle: "Cases & Sequential Stage Map",
         fltAll: "All",
         fltActive: "Active",
@@ -971,14 +1015,14 @@
     };
 
     const STORAGE_KEYS = {
-      theme: "vda_theme_v8",
-      lang: "vda_lang_v8",
-      passwords: "vda_passwords_v8",
-      cases: "vda_cases_v8",
-      errors: "vda_errors_v8",
-      session: "vda_session_v8",
-      snoozedDay: "vda_delivery_snoozed_v8",
-      backupMeta: "vda_backup_meta_v8"
+      theme: "vda_theme_v10",
+      lang: "vda_lang_v10",
+      passwords: "vda_passwords_v10",
+      cases: "vda_cases_v10",
+      errors: "vda_errors_v10",
+      session: "vda_session_v10",
+      snoozedDay: "vda_delivery_snoozed_v10",
+      backupMeta: "vda_backup_meta_v10"
     };
 
     const DEFAULT_PASSWORDS = {
@@ -1158,10 +1202,10 @@
 
       banner.classList.remove("hidden");
       listEl.innerHTML = alertItems.map(({ c, status }) => {
-        const title = c.code ? `#${escapeHtml(c.code)}` : escapeHtml(c.patient);
+        const title = c.code ? `#${escapeHtml(c.code)}` : escapeHtml(c.patient || c.doctor);
         return `
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-            <span><strong>${title}</strong> — ${escapeHtml(c.patient)} (${escapeHtml(c.doctor)}) — <em>${escapeHtml(status.label)} (${escapeHtml(c.deliveryDate)})</em></span>
+            <span><strong>${title}</strong> — ${escapeHtml(c.patient || "—")} (${escapeHtml(c.doctor)}) — <em>${escapeHtml(status.label)} (${escapeHtml(c.deliveryDate)})</em></span>
             <button type="button" class="btn-crimson btn-sm" onclick="setCaseStage('${c.id}', 'delivery')">${t("markDeliveredBtn")}</button>
           </div>
         `;
@@ -1226,15 +1270,75 @@
     }
 
     window.toggleDesignerFilter = function (designerName) {
+      if (state.session?.role === "designer") return;
       state.designerFilter = state.designerFilter.toLowerCase() === designerName.toLowerCase() ? "" : designerName;
       renderDesignersBoard();
       renderCases();
     };
 
-    function refreshDoctorsDatalist() {
+    function getTopDoctors(limit = 6) {
+      const scoped = getScopedCasesByRole();
+      const counts = new Map();
+      scoped.forEach((c) => {
+        const doc = String(c.doctor || "").trim();
+        if (!doc) return;
+        counts.set(doc, (counts.get(doc) || 0) + 1);
+      });
+      return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit)
+        .map(([name]) => name);
+    }
+
+    function getOrderedShades(limit = 10) {
+      const scoped = getScopedCasesByRole();
+      const counts = new Map();
+      scoped.forEach((c) => {
+        const sh = String(c.color || "").trim();
+        if (!sh) return;
+        counts.set(sh, (counts.get(sh) || 0) + 1);
+      });
+      const merged = [...new Set([...[...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k), ...PRESET_SHADES])];
+      return merged.slice(0, limit);
+    }
+
+    function refreshQuickPickers() {
       const dl = document.getElementById("doctorsDatalist");
-      const uniqueDoctors = [...new Set(state.cases.map((c) => (c.doctor || "").trim()).filter(Boolean))];
+      const scoped = getScopedCasesByRole();
+      const uniqueDoctors = [...new Set(scoped.map((c) => (c.doctor || "").trim()).filter(Boolean))];
       dl.innerHTML = uniqueDoctors.map((doc) => `<option value="${escapeHtml(doc)}"></option>`).join("");
+
+      const currentDoc = document.getElementById("doctorName").value.trim().toLowerCase();
+      const topDocs = getTopDoctors(6);
+      const docChipsEl = document.getElementById("topDoctorsChips");
+      docChipsEl.innerHTML = topDocs.map((doc) => {
+        const isSel = currentDoc && currentDoc === doc.toLowerCase();
+        return `<button type="button" class="chip-btn ${isSel ? "selected" : ""}" data-doc="${escapeHtml(doc)}">${escapeHtml(doc)}</button>`;
+      }).join("");
+
+      docChipsEl.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-doc") || "";
+          document.getElementById("doctorName").value = val;
+          document.getElementById("doctorName").dispatchEvent(new Event("input"));
+        });
+      });
+
+      const currentShade = document.getElementById("shadeColor").value.trim().toLowerCase();
+      const shades = getOrderedShades(10);
+      const shadeChipsEl = document.getElementById("quickShadesChips");
+      shadeChipsEl.innerHTML = shades.map((sh) => {
+        const isSel = currentShade && currentShade === sh.toLowerCase();
+        return `<button type="button" class="chip-btn ${isSel ? "selected" : ""}" data-shade="${escapeHtml(sh)}">${escapeHtml(sh)}</button>`;
+      }).join("");
+
+      shadeChipsEl.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-shade") || "";
+          document.getElementById("shadeColor").value = val;
+          refreshQuickPickers();
+        });
+      });
     }
 
     function normalizeForSearch(str) {
@@ -1269,6 +1373,14 @@
       const qNorm = normalizeForSearch(query).split(" | ");
       const hNorm = normalizeForSearch(haystack);
       return qNorm.some((part) => part && hNorm.includes(part));
+    }
+
+    function refreshWorkTypeOptions() {
+      const select = document.getElementById("workType");
+      if (!select) return;
+      const prev = select.value || WORK_TYPES[0].id;
+      select.innerHTML = WORK_TYPES.map((w) => `<option value="${w.id}">${w[state.lang]}</option>`).join("");
+      select.value = WORK_TYPES.some((w) => w.id === prev) ? prev : WORK_TYPES[0].id;
     }
 
     function refreshStageOptions(keepCurrent = true) {
@@ -1335,11 +1447,12 @@
       document.getElementById("errCaseId").placeholder = t("errCasePlaceholder");
       document.getElementById("searchInput").placeholder = t("searchPlaceholder");
 
+      refreshWorkTypeOptions();
       refreshStageOptions(true);
       renderAuthVisibility();
       renderStats();
       renderDesignersBoard();
-      refreshDoctorsDatalist();
+      refreshQuickPickers();
       renderCases();
       renderErrors();
       checkTenPmReminder();
@@ -1379,6 +1492,7 @@
 
       const dSelect = document.getElementById("designerAssign");
       if (state.session.role === "designer") {
+        state.designerFilter = "";
         dSelect.value = state.session.designerName;
         dSelect.disabled = true;
       } else {
@@ -1421,7 +1535,7 @@
       const q = document.getElementById("searchInput").value.trim();
       if (q) {
         list = list.filter((c) =>
-          matchesSearch(`${c.doctor || ""} ${c.patient || ""} ${c.code || ""} ${c.designer || ""} ${c.work || ""}`, q)
+          matchesSearch(`${c.doctor || ""} ${c.patient || ""} ${c.code || ""} ${c.designer || ""} ${formatWorkType(c.work)}`, q)
         );
       }
 
@@ -1440,6 +1554,7 @@
       const imp = c.impressionType === "digital" ? "digital" : "physical";
       const stages = getStagesForImpression(imp);
       const isDesignerLocked = state.session?.role === "designer";
+      const hasCustomWork = c.work && !WORK_TYPES.some((w) => w.id === c.work || w.ar === c.work || w.en.toLowerCase() === String(c.work).toLowerCase());
 
       return `
         <div class="edit-box" id="editBox-${c.id}">
@@ -1459,7 +1574,10 @@
             </div>
             <div class="field">
               <label>${t("lblWorkType")}</label>
-              <input type="text" id="editWork-${c.id}" value="${escapeHtml(c.work || "")}" />
+              <select id="editWork-${c.id}">
+                ${hasCustomWork ? `<option value="${escapeHtml(c.work)}" selected>${escapeHtml(c.work)}</option>` : ""}
+                ${WORK_TYPES.map((w) => `<option value="${w.id}" ${c.work === w.id || c.work === w.ar || String(c.work).toLowerCase() === w.en.toLowerCase() ? "selected" : ""}>${w[state.lang]}</option>`).join("")}
+              </select>
             </div>
             <div class="field">
               <label>${t("lblShadeColor")}</label>
@@ -1596,11 +1714,11 @@
               </div>
             </div>
             <div class="case-meta">
-              <div><strong>${t("doctor")}:</strong> ${escapeHtml(c.doctor)}</div>
-              <div><strong>${t("patient")}:</strong> ${escapeHtml(c.patient)}</div>
-              <div><strong>${t("work")}:</strong> ${escapeHtml(c.work)}</div>
+              <div><strong>${t("doctor")}:</strong> ${escapeHtml(c.doctor || "—")}</div>
+              <div><strong>${t("patient")}:</strong> ${escapeHtml(c.patient || "—")}</div>
+              <div><strong>${t("work")}:</strong> ${escapeHtml(formatWorkType(c.work))}</div>
               <div><strong>${t("color")}:</strong> ${escapeHtml(c.color || "—")}</div>
-              <div><strong>${t("designer")}:</strong> ${escapeHtml(c.designer)}</div>
+              <div><strong>${t("designer")}:</strong> ${escapeHtml(c.designer || "—")}</div>
               <div><strong>${t("entryDateShort")}:</strong> ${escapeHtml(c.entryDate || "—")}</div>
               <div><strong>${t("deliveryDateShort")}:</strong> ${escapeHtml(c.deliveryDate || "—")}</div>
               <div><strong>${t("stageAgeLabel")}:</strong> ${escapeHtml(formatStageDuration(c.stageEnteredAt || c.createdAt))}</div>
@@ -1651,21 +1769,21 @@
 
       const errEl = document.getElementById(`editErr-${caseId}`);
       const doctor = document.getElementById(`editDoctor-${caseId}`).value.trim();
+
+      if (!doctor) {
+        if (errEl) {
+          errEl.textContent = t("missingDoctorName");
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
       const patient = document.getElementById(`editPatient-${caseId}`).value.trim();
       const work = document.getElementById(`editWork-${caseId}`).value.trim();
       const color = document.getElementById(`editColor-${caseId}`).value.trim();
       const designer = state.session.role === "designer"
         ? state.session.designerName
         : document.getElementById(`editDesigner-${caseId}`).value.trim();
-
-      if (!doctor || !patient || !work || !color || !designer) {
-        if (errEl) {
-          errEl.textContent = t("missingRequiredFields");
-          errEl.classList.remove("hidden");
-        }
-        return;
-      }
-
       const code = document.getElementById(`editCode-${caseId}`).value.trim();
       const imp = document.getElementById(`editImp-${caseId}`).value;
       const validStages = getStagesForImpression(imp);
@@ -1681,10 +1799,10 @@
       const changes = [];
       if ((target.code || "") !== code) changes.push(`${t("lblCaseCode")}: ${code || "—"}`);
       if ((target.doctor || "") !== doctor) changes.push(`${t("doctor")}: ${doctor}`);
-      if ((target.patient || "") !== patient) changes.push(`${t("patient")}: ${patient}`);
-      if ((target.work || "") !== work) changes.push(`${t("work")}: ${work}`);
-      if ((target.color || "") !== color) changes.push(`${t("color")}: ${color}`);
-      if ((target.designer || "") !== designer) changes.push(`${t("designer")}: ${designer}`);
+      if ((target.patient || "") !== patient) changes.push(`${t("patient")}: ${patient || "—"}`);
+      if ((target.work || "") !== work) changes.push(`${t("work")}: ${formatWorkType(work)}`);
+      if ((target.color || "") !== color) changes.push(`${t("color")}: ${color || "—"}`);
+      if ((target.designer || "") !== designer) changes.push(`${t("designer")}: ${designer || "—"}`);
       if ((target.impressionType || "physical") !== imp) changes.push(`${t("impression")}: ${imp === "digital" ? t("digitalShort") : t("physicalShort")}`);
       if ((target.stage || "") !== stage) {
         const stObj = BASE_STAGES.find((s) => s.id === stage);
@@ -1719,7 +1837,7 @@
 
       state.editingCaseId = null;
       persistAll();
-      refreshDoctorsDatalist();
+      refreshQuickPickers();
       renderStats();
       renderDesignersBoard();
       renderCases();
@@ -1735,7 +1853,7 @@
       if (state.editingCaseId === caseId) state.editingCaseId = null;
       delete state.openHistoryIds[caseId];
       persistAll();
-      refreshDoctorsDatalist();
+      refreshQuickPickers();
       renderStats();
       renderDesignersBoard();
       renderCases();
@@ -1853,13 +1971,20 @@
 
     document.getElementById("doctorName").addEventListener("input", (e) => {
       const val = e.target.value.trim().toLowerCase();
+      refreshQuickPickers();
       if (!val) return;
-      const found = state.cases.find((c) => (c.doctor || "").trim().toLowerCase() === val);
+      const scoped = getScopedCasesByRole();
+      const found = scoped.find((c) => (c.doctor || "").trim().toLowerCase() === val);
       if (!found) return;
-      const workInput = document.getElementById("workType");
       const colorInput = document.getElementById("shadeColor");
-      if (!workInput.value.trim() && found.work) workInput.value = found.work;
-      if (!colorInput.value.trim() && found.color) colorInput.value = found.color;
+      if (!colorInput.value.trim() && found.color) {
+        colorInput.value = found.color;
+        refreshQuickPickers();
+      }
+    });
+
+    document.getElementById("shadeColor").addEventListener("input", () => {
+      refreshQuickPickers();
     });
 
     document.getElementById("impressionType").addEventListener("change", () => {
@@ -1904,20 +2029,21 @@
       const formErr = document.getElementById("caseFormError");
 
       const doctor = document.getElementById("doctorName").value.trim();
-      const patient = document.getElementById("patientName").value.trim();
-      const work = document.getElementById("workType").value.trim();
-      const color = document.getElementById("shadeColor").value.trim();
-      const designer = state.session.role === "designer"
-        ? state.session.designerName
-        : document.getElementById("designerAssign").value.trim();
 
-      if (!doctor || !patient || !work || !color || !designer) {
-        formErr.textContent = t("missingRequiredFields");
+      if (!doctor) {
+        formErr.textContent = t("missingDoctorName");
         formErr.classList.remove("hidden");
         return;
       }
 
       formErr.classList.add("hidden");
+
+      const patient = document.getElementById("patientName").value.trim();
+      const work = document.getElementById("workType").value.trim() || WORK_TYPES[0].id;
+      const color = document.getElementById("shadeColor").value.trim();
+      const designer = state.session.role === "designer"
+        ? state.session.designerName
+        : document.getElementById("designerAssign").value.trim();
 
       const rawCode = document.getElementById("caseCode").value.trim();
       const finalCode = rawCode || generateNextCaseCode(state.cases);
@@ -1948,7 +2074,7 @@
 
       state.cases.unshift(newCase);
       persistAll();
-      refreshDoctorsDatalist();
+      refreshQuickPickers();
       renderStats();
       renderDesignersBoard();
       renderCases();
@@ -1957,7 +2083,6 @@
 
       document.getElementById("caseCode").value = "";
       document.getElementById("patientName").value = "";
-      document.getElementById("workType").value = "";
       document.getElementById("shadeColor").value = "";
       document.getElementById("caseNotes").value = "";
     });
@@ -2038,7 +2163,7 @@
           state.editingCaseId = null;
           state.backupMeta.lastExportCount = state.cases.length;
           persistAll();
-          refreshDoctorsDatalist();
+          refreshQuickPickers();
           renderStats();
           renderDesignersBoard();
           renderCases();
