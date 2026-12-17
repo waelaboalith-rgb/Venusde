@@ -3,35 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e11d48" />
   <title>Venus Dental Arts | Lab Workflow</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-2: #1f242e;
+      --bg: #0c0e12;
+      --surface: #141820;
+      --surface-2: #1b202b;
+      --surface-3: #222836;
       --text: #ffffff;
-      --muted: #b0b7c3;
-      --border: rgba(255, 255, 255, 0.14);
+      --muted: #a4adc0;
+      --border: rgba(255, 255, 255, 0.11);
       --crimson: #e11d48;
       --crimson-2: #fb7185;
       --crimson-soft: rgba(225, 29, 72, 0.16);
-      --white-soft: rgba(255, 255, 255, 0.08);
-      --shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      --done-bg: rgba(16, 185, 129, 0.14);
+      --done-border: rgba(16, 185, 129, 0.45);
+      --done-text: #34d399;
+      --white-soft: rgba(255, 255, 255, 0.06);
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
     body[data-theme="light"] {
-      --bg: #f8f9fb;
+      --bg: #f5f7fa;
       --surface: #ffffff;
-      --surface-2: #f1f3f6;
-      --text: #111318;
-      --muted: #5c6472;
-      --border: rgba(17, 19, 24, 0.12);
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.1);
       --crimson: #be123c;
       --crimson-2: #e11d48;
       --crimson-soft: rgba(190, 18, 60, 0.1);
-      --white-soft: rgba(17, 19, 24, 0.05);
-      --shadow: 0 10px 26px rgba(17, 19, 24, 0.07);
+      --done-bg: rgba(5, 150, 105, 0.1);
+      --done-border: rgba(5, 150, 105, 0.35);
+      --done-text: #059669;
+      --white-soft: rgba(15, 23, 42, 0.04);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,19 +48,20 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
-      padding: 16px;
+      padding: 18px 14px 40px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .hidden { display: none !important; }
-    .container { max-width: 1140px; margin: 0 auto; }
+    .container { max-width: 1180px; margin: 0 auto; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 18px;
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
@@ -61,37 +71,39 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      border-top: 4px solid var(--crimson);
-      border-bottom: 2px solid var(--border);
+      gap: 14px;
+      border-top: 3px solid var(--crimson);
+      padding: 16px 20px;
     }
 
+    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .brand h1 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
+      letter-spacing: -0.01em;
       color: var(--text);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
     .brand .brand-mark {
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: var(--crimson);
-      box-shadow: 0 0 0 3px var(--crimson-soft);
+      box-shadow: 0 0 0 4px var(--crimson-soft);
       display: inline-block;
     }
     .brand .tag {
       background: var(--crimson-soft);
       color: var(--crimson-2);
-      border: 1px solid var(--crimson);
-      font-size: 0.75rem;
-      padding: 2px 9px;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      font-size: 0.74rem;
+      padding: 2px 10px;
       border-radius: 999px;
       font-weight: 700;
-      margin-inline-start: 6px;
     }
-    .brand p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+    .brand p { font-size: 0.84rem; color: var(--muted); }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
@@ -100,89 +112,98 @@
       color: var(--text);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px var(--crimson-soft);
     }
 
     input::placeholder, textarea::placeholder { color: var(--muted); }
-    button { cursor: pointer; font-weight: 600; transition: 0.15s ease; }
-    button:hover { filter: brightness(1.07); }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { filter: brightness(1.06); }
+    button:active { transform: scale(0.985); }
 
     .btn-crimson { background: var(--crimson); border-color: var(--crimson); color: #ffffff; }
-    .btn-light { background: #ffffff; border-color: var(--border); color: #111318; }
-    body[data-theme="dark"] .btn-light { background: var(--surface-2); color: #ffffff; }
+    .btn-light { background: var(--text); border-color: var(--text); color: var(--bg); }
     .btn-outline { background: transparent; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 9px; }
 
     .login-box {
-      max-width: 440px;
-      margin: 40px auto;
+      max-width: 460px;
+      margin: 44px auto;
       border-top: 4px solid var(--crimson);
+      padding: 24px;
     }
 
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.88rem; margin-bottom: 5px; color: var(--muted); font-weight: 600; }
+    .field label { display: block; font-size: 0.85rem; margin-bottom: 5px; color: var(--muted); font-weight: 600; }
     .field input, .field select, .field textarea { width: 100%; }
 
     .error-msg {
       background: var(--crimson-soft);
       color: var(--crimson-2);
       border: 1px solid var(--crimson);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
     }
 
     .reminder-banner {
       background: var(--crimson-soft);
-      border: 1px solid var(--crimson);
+      border: 1px solid rgba(225, 29, 72, 0.45);
       border-right: 5px solid var(--crimson);
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    html[dir="ltr"] .reminder-banner { border-right: 1px solid var(--crimson); border-left: 5px solid var(--crimson); }
+    html[dir="ltr"] .reminder-banner { border-right: 1px solid rgba(225, 29, 72, 0.45); border-left: 5px solid var(--crimson); }
 
-    .due-list { margin-top: 6px; font-size: 0.84rem; display: grid; gap: 4px; }
+    .due-list { margin-top: 6px; font-size: 0.84rem; display: grid; gap: 6px; }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 16px;
     }
     .stat-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 15px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
     }
-    .stat-box .num { font-size: 1.4rem; font-weight: 800; color: var(--crimson-2); }
-    .stat-box .lbl { font-size: 0.82rem; color: var(--muted); }
+    .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--crimson-2); line-height: 1.2; }
+    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
 
     .designers-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 10px;
     }
     .designer-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 13px;
+      padding: 11px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+    .designer-card:hover { border-color: rgba(225, 29, 72, 0.45); }
     .designer-card.active {
       border-color: var(--crimson);
       background: var(--crimson-soft);
@@ -190,13 +211,13 @@
 
     .grid-form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
 
     .section-title {
       font-size: 1.05rem;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -226,14 +247,18 @@
     }
     .search-row input { flex: 1; min-width: 220px; }
 
-    .cases-list { display: grid; gap: 12px; }
+    .cases-list { display: grid; gap: 14px; }
 
     .case-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    .case-item:hover { border-color: rgba(255, 255, 255, 0.22); }
+    body[data-theme="light"] .case-item:hover { border-color: rgba(15, 23, 42, 0.2); }
+
     .case-item.due-alert {
       border-color: var(--crimson);
       box-shadow: inset 0 0 0 1px var(--crimson-soft);
@@ -244,17 +269,33 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .case-id { font-weight: 800; color: var(--crimson-2); font-size: 1rem; }
+    .case-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .case-id { font-weight: 800; color: var(--crimson-2); font-size: 1.02rem; }
+    .case-current-pill {
+      background: var(--crimson-soft);
+      color: var(--crimson-2);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       margin-inline-start: 4px;
     }
@@ -263,75 +304,116 @@
 
     .case-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 6px 12px;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 8px 14px;
       font-size: 0.88rem;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .case-meta strong { color: var(--muted); font-weight: 600; }
 
     .case-notes {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 10px;
+      padding: 9px 12px;
       font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .pipeline-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 6px;
+    }
+    .pipeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pipeline-progress-track {
+      height: 5px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .pipeline-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), var(--crimson-2));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .stages-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .stage-step {
+      flex: 1 1 110px;
+      min-width: 102px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.78rem;
+      padding: 8px 7px;
+      border-radius: 10px;
+      text-align: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .stage-step-num { font-size: 0.7rem; font-weight: 800; opacity: 0.85; }
+    .stage-step-name { font-weight: 700; line-height: 1.25; }
+    .stage-step.done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-text);
+    }
+    .stage-step.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+      transform: translateY(-1px);
     }
 
     .edit-box {
       margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
+      padding: 14px;
+      border-radius: 13px;
       background: var(--surface);
       border: 1px solid var(--crimson);
     }
 
-    .stages-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .stage-btn {
-      font-size: 0.78rem;
-      padding: 7px 6px;
-      border-radius: 8px;
-      text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .stage-btn.done {
-      background: var(--white-soft);
-      border-color: var(--text);
-      color: var(--text);
-    }
-    .stage-btn.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #ffffff;
-      font-weight: 800;
-    }
-
     .history-box {
       margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 13px;
+      border-radius: 11px;
       background: var(--surface);
       border: 1px dashed var(--border);
       font-size: 0.82rem;
     }
-    .history-entry { padding: 3px 0; border-bottom: 1px solid var(--border); }
+    .history-entry { padding: 4px 0; border-bottom: 1px solid var(--border); }
     .history-entry:last-child { border-bottom: none; }
 
     .error-log-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-right: 4px solid var(--crimson);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 11px 14px;
       margin-top: 10px;
       font-size: 0.88rem;
       display: flex;
@@ -348,7 +430,7 @@
     <!-- شريط علوي عام -->
     <div class="card topbar">
       <div class="brand">
-        <div>
+        <div class="brand-row">
           <h1><span class="brand-mark"></span><span id="appTitle">Venus Dental Arts</span></h1>
           <span class="tag" id="roleBadge"></span>
         </div>
@@ -369,17 +451,8 @@
       <div class="error-msg hidden" id="loginError"></div>
       <form id="loginForm">
         <div class="field">
-          <label for="roleSelect" id="lblRole">اختر الصفة / الدور</label>
-          <select id="roleSelect">
-            <option value="admin" id="optAdmin">أدمن (Admin)</option>
-            <option value="staff" id="optStaff">موظف بالمختبر (Staff)</option>
-            <option value="designer" id="optDesigner">ديزاين (Designer)</option>
-          </select>
-        </div>
-
-        <div class="field hidden" id="designerSlotWrap">
-          <label for="designerSlotSelect" id="lblDesignerSlot">اختر حساب المصمم</label>
-          <select id="designerSlotSelect"></select>
+          <label for="accountSelect" id="lblAccount">اختر الحساب</label>
+          <select id="accountSelect"></select>
         </div>
 
         <div class="field">
@@ -429,7 +502,7 @@
         </div>
       </div>
 
-      <!-- تنبيه مواعيد التسليم (خاصة الساعة 12:00 ظهراً في يوم التسليم أو بعده) -->
+      <!-- تنبيه مواعيد التسليم -->
       <div class="reminder-banner hidden" id="deliveryAlertBanner">
         <div style="flex: 1; min-width: 240px;">
           <strong style="color: var(--crimson-2);" id="deliveryAlertTitle">🔔 تنبيه التسليم (12:00 ظهراً)</strong>
@@ -449,7 +522,7 @@
         <button type="button" class="btn-crimson" id="goErrorsBtn">تسجيل خطأ الآن</button>
       </div>
 
-      <!-- لوحة متابعة المصممين الأربعة (للأدمن والموظف العادي) -->
+      <!-- لوحة متابعة المصممين الأربعة -->
       <div class="card hidden" id="designersBoardSection">
         <div class="section-title">
           <span class="accent" id="designersBoardTitle">متابعة الحالات التي بين يدي كل مصمم</span>
@@ -468,16 +541,12 @@
           <datalist id="doctorsDatalist"></datalist>
           <div class="grid-form">
             <div class="field">
-              <label for="caseCode" id="lblCaseCode">رقم الحالة (اختياري)</label>
-              <input type="text" id="caseCode" placeholder="اختياري — مثال: VDA-101" />
+              <label for="caseCode" id="lblCaseCode">رقم الحالة (تلقائي إذا تُرك فارغاً)</label>
+              <input type="text" id="caseCode" placeholder="تلقائي — مثال: VDA-101" />
             </div>
             <div class="field">
               <label for="doctorName" id="lblDoctorName">اسم الدكتور *</label>
               <input type="text" id="doctorName" list="doctorsDatalist" />
-            </div>
-            <div class="field">
-              <label for="doctorPhone" id="lblDoctorPhone">رقم الدكتور *</label>
-              <input type="tel" id="doctorPhone" />
             </div>
             <div class="field">
               <label for="patientName" id="lblPatientName">اسم المريض *</label>
@@ -532,11 +601,11 @@
         </form>
       </div>
 
-      <!-- البحث والتصفية وعرض الحالات مع الشريط التفاعلي والتاريخ والأرشيف -->
+      <!-- البحث والتصفية وعرض الحالات مع الخريطة التسلسلية -->
       <div class="card">
         <div class="section-title">
           <div>
-            <span class="accent" id="casesListTitle">الحالات ومتابعة المراحل</span>
+            <span class="accent" id="casesListTitle">الحالات وخريطة المراحل التسلسلية</span>
             <span id="casesCount" style="font-size: 0.85rem; color: var(--muted); margin-inline-start: 6px;"></span>
           </div>
           <div class="toolbar">
@@ -550,7 +619,9 @@
           <button type="button" class="btn-outline btn-sm filter-btn active" data-filter="all" id="fltAll">الكل</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="active" id="fltActive">الحالات الجارية</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="delivered" id="fltDelivered">المُسلَّمة</button>
-          <select id="stageFilterSelect" style="padding: 5px 10px; font-size: 0.82rem;"></select>
+          <button type="button" class="btn-outline btn-sm filter-btn" data-filter="urgent" id="fltUrgent">مستعجل</button>
+          <button type="button" class="btn-outline btn-sm filter-btn" data-filter="due" id="fltDue">مستحق / متأخر</button>
+          <select id="stageFilterSelect" style="padding: 6px 11px; font-size: 0.82rem;"></select>
         </div>
 
         <div class="search-row">
@@ -597,12 +668,24 @@
               <input type="text" id="pwdAdminInput" required />
             </div>
             <div class="field">
-              <label for="pwdStaffInput" id="lblPwdStaff">كلمة سر الموظف العادي</label>
+              <label for="pwdStaffInput" id="lblPwdStaff">كلمة سر موظف المختبر</label>
               <input type="text" id="pwdStaffInput" required />
             </div>
             <div class="field">
-              <label for="pwdDesignerInput" id="lblPwdDesigner">كلمة سر المصممين (1–4)</label>
-              <input type="text" id="pwdDesignerInput" required />
+              <label for="pwdDesigner1Input" id="lblPwdDesigner1">كلمة سر Designer 1</label>
+              <input type="text" id="pwdDesigner1Input" required />
+            </div>
+            <div class="field">
+              <label for="pwdDesigner2Input" id="lblPwdDesigner2">كلمة سر Designer 2</label>
+              <input type="text" id="pwdDesigner2Input" required />
+            </div>
+            <div class="field">
+              <label for="pwdDesigner3Input" id="lblPwdDesigner3">كلمة سر Designer 3</label>
+              <input type="text" id="pwdDesigner3Input" required />
+            </div>
+            <div class="field">
+              <label for="pwdDesigner4Input" id="lblPwdDesigner4">كلمة سر Designer 4</label>
+              <input type="text" id="pwdDesigner4Input" required />
             </div>
           </div>
           <button type="submit" class="btn-light" id="savePwdBtn">حفظ كلمات السر</button>
@@ -619,6 +702,15 @@
       { id: "designer_4", name: "Designer 4" }
     ];
 
+    const ACCOUNTS = [
+      { key: "admin", role: "admin", designerName: "", ar: "أدمن (Admin)", en: "Admin" },
+      { key: "staff", role: "staff", designerName: "", ar: "موظف مختبر (Staff)", en: "Lab Staff" },
+      { key: "designer_1", role: "designer", designerName: "Designer 1", ar: "ديزاينر 1 (Designer 1)", en: "Designer 1" },
+      { key: "designer_2", role: "designer", designerName: "Designer 2", ar: "ديزاينر 2 (Designer 2)", en: "Designer 2" },
+      { key: "designer_3", role: "designer", designerName: "Designer 3", ar: "ديزاينر 3 (Designer 3)", en: "Designer 3" },
+      { key: "designer_4", role: "designer", designerName: "Designer 4", ar: "ديزاينر 4 (Designer 4)", en: "Designer 4" }
+    ];
+
     const BASE_STAGES = [
       { id: "design", ar: "ديزاين", en: "Design" },
       { id: "print_model", ar: "طبع موديل", en: "Print Model", digitalOnly: true },
@@ -629,6 +721,24 @@
       { id: "delivery", ar: "التسليم", en: "Delivery" }
     ];
 
+    function generateUniqueId(prefix = "id") {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function generateNextCaseCode(cases) {
+      let maxNum = 100;
+      (cases || []).forEach((c) => {
+        const match = String(c?.code || "").trim().match(/(\d+)$/);
+        if (match) {
+          const val = parseInt(match[1], 10);
+          if (!Number.isNaN(val) && val > maxNum) {
+            maxNum = val;
+          }
+        }
+      });
+      return `VDA-${maxNum + 1}`;
+    }
+
     function getStagesForImpression(impressionType) {
       return BASE_STAGES.filter((st) => !st.digitalOnly || impressionType === "digital");
     }
@@ -638,15 +748,11 @@
         appTitle: "Venus Dental Arts",
         appSubtitle: "نظام إدارة حالات المختبر والأخطاء اليومية",
         loginTitle: "تسجيل الدخول",
-        lblRole: "اختر الصفة / الدور",
-        optAdmin: "أدمن (Admin)",
-        optStaff: "موظف بالمختبر (Staff)",
-        optDesigner: "ديزاين (Designer)",
-        lblDesignerSlot: "اختر حساب المصمم (1 إلى 4)",
+        lblAccount: "اختر الحساب",
         lblPassword: "كلمة السر",
         loginSubmitBtn: "دخول",
         logoutBtn: "خروج",
-        invalidLogin: "بيانات الدخول غير صحيحة.",
+        invalidLogin: "كلمة السر غير صحيحة لهذا الحساب.",
         lblStatTotal: "إجمالي الحالات",
         lblStatActive: "الحالات الجارية",
         lblStatDelivered: "الحالات المُسلَّمة",
@@ -671,10 +777,9 @@
         activeCasesShort: "جارية",
         yourCaseBadge: "حالتك أنت",
         addCaseTitle: "إضافة حالة جديدة",
-        lblCaseCode: "رقم الحالة (اختياري)",
-        caseCodePlaceholder: "اختياري — مثال: VDA-101",
+        lblCaseCode: "رقم الحالة (تلقائي إذا تُرك فارغاً)",
+        caseCodePlaceholder: "تلقائي — مثال: VDA-101",
         lblDoctorName: "اسم الدكتور *",
-        lblDoctorPhone: "رقم الدكتور *",
         lblPatientName: "اسم المريض *",
         lblWorkType: "نوع الشغل *",
         lblShadeColor: "اللون *",
@@ -692,11 +797,13 @@
         lblCaseNotes: "ملاحظات نصية (اختياري)",
         notesPlaceholder: "أي ملاحظات إضافية على الحالة...",
         saveCaseBtn: "حفظ الحالة",
-        missingRequiredFields: "يرجى تعبئة الحقول المطلوبة (اسم الدكتور، رقم الدكتور، اسم المريض، نوع الشغل، اللون، المصمم) قبل حفظ الحالة.",
-        casesListTitle: "الحالات ومتابعة المراحل",
+        missingRequiredFields: "يرجى تعبئة الحقول المطلوبة (اسم الدكتور، اسم المريض، نوع الشغل، اللون، المصمم) قبل حفظ الحالة.",
+        casesListTitle: "الحالات وخريطة المراحل التسلسلية",
         fltAll: "الكل",
         fltActive: "الحالات الجارية",
         fltDelivered: "المُسلَّمة",
+        fltUrgent: "مستعجل",
+        fltDue: "مستحق / متأخر",
         allStagesOption: "كل المراحل",
         exportBtn: "تصدير أرشيف JSON",
         importBtn: "استيراد أرشيف",
@@ -714,14 +821,16 @@
         addErrorBtn: "إضافة إلى سجل الأخطاء",
         pwdSectionTitle: "إدارة كلمات السر (للأدمن فقط)",
         lblPwdAdmin: "كلمة سر الأدمن",
-        lblPwdStaff: "كلمة سر الموظف العادي",
-        lblPwdDesigner: "كلمة سر المصممين (1–4)",
+        lblPwdStaff: "كلمة سر موظف المختبر",
+        lblPwdDesigner1: "كلمة سر Designer 1",
+        lblPwdDesigner2: "كلمة سر Designer 2",
+        lblPwdDesigner3: "كلمة سر Designer 3",
+        lblPwdDesigner4: "كلمة سر Designer 4",
         savePwdBtn: "حفظ كلمات السر",
         pwdSaved: "تم تحديث كلمات السر بنجاح.",
         noCases: "لا توجد حالات مطابقة للعرض.",
         untitledCase: "حالة بدون رقم",
         doctor: "الدكتور",
-        phone: "الهاتف",
         patient: "المريض",
         work: "الشغل",
         color: "اللون",
@@ -744,21 +853,18 @@
         historyBtn: "السجل / التاريخ",
         errorCase: "رقم الحالة",
         errorFix: "التفادي",
-        roleNames: { admin: "Admin", staff: "Staff", designer: "Designer" }
+        pipelineTitle: "مسار التنفيذ التسلسلي (اضغط على أي مرحلة لتحديثها)",
+        currentStageLabel: "المرحلة الحالية"
       },
       en: {
         appTitle: "Venus Dental Arts",
         appSubtitle: "Lab Cases & Daily Error Log System",
         loginTitle: "Sign In",
-        lblRole: "Select Role",
-        optAdmin: "Admin",
-        optStaff: "Lab Staff",
-        optDesigner: "Designer",
-        lblDesignerSlot: "Select Designer Account (1–4)",
+        lblAccount: "Select Account",
         lblPassword: "Password",
         loginSubmitBtn: "Sign In",
         logoutBtn: "Logout",
-        invalidLogin: "Invalid credentials.",
+        invalidLogin: "Invalid password for this account.",
         lblStatTotal: "Total Cases",
         lblStatActive: "Active Cases",
         lblStatDelivered: "Delivered Cases",
@@ -783,10 +889,9 @@
         activeCasesShort: "active",
         yourCaseBadge: "Your Case",
         addCaseTitle: "Add New Case",
-        lblCaseCode: "Case Number (Optional)",
-        caseCodePlaceholder: "Optional — e.g. VDA-101",
+        lblCaseCode: "Case Number (Auto if blank)",
+        caseCodePlaceholder: "Auto — e.g. VDA-101",
         lblDoctorName: "Doctor Name *",
-        lblDoctorPhone: "Doctor Phone *",
         lblPatientName: "Patient Name *",
         lblWorkType: "Work Type *",
         lblShadeColor: "Color / Shade *",
@@ -804,11 +909,13 @@
         lblCaseNotes: "Text Notes (Optional)",
         notesPlaceholder: "Any additional notes for this case...",
         saveCaseBtn: "Save Case",
-        missingRequiredFields: "Please fill all required fields (Doctor, Phone, Patient, Work Type, Color, Designer) before saving.",
-        casesListTitle: "Cases & Interactive Stage Tracker",
+        missingRequiredFields: "Please fill all required fields (Doctor, Patient, Work Type, Color, Designer) before saving.",
+        casesListTitle: "Cases & Sequential Stage Map",
         fltAll: "All",
         fltActive: "Active",
         fltDelivered: "Delivered",
+        fltUrgent: "Urgent",
+        fltDue: "Due / Overdue",
         allStagesOption: "All Stages",
         exportBtn: "Export JSON Archive",
         importBtn: "Import Archive",
@@ -826,14 +933,16 @@
         addErrorBtn: "Add to Error Log",
         pwdSectionTitle: "Password Management (Admin Only)",
         lblPwdAdmin: "Admin Password",
-        lblPwdStaff: "Regular Staff Password",
-        lblPwdDesigner: "Designers Password (1–4)",
+        lblPwdStaff: "Lab Staff Password",
+        lblPwdDesigner1: "Designer 1 Password",
+        lblPwdDesigner2: "Designer 2 Password",
+        lblPwdDesigner3: "Designer 3 Password",
+        lblPwdDesigner4: "Designer 4 Password",
         savePwdBtn: "Save Passwords",
         pwdSaved: "Passwords updated successfully.",
         noCases: "No matching cases to display.",
         untitledCase: "Unnumbered Case",
         doctor: "Doctor",
-        phone: "Phone",
         patient: "Patient",
         work: "Work",
         color: "Color",
@@ -856,35 +965,82 @@
         historyBtn: "History",
         errorCase: "Case #",
         errorFix: "Prevention",
-        roleNames: { admin: "Admin", staff: "Staff", designer: "Designer" }
+        pipelineTitle: "Sequential Workflow Map (Click a stage to update)",
+        currentStageLabel: "Current Stage"
       }
     };
 
     const STORAGE_KEYS = {
-      theme: "vda_theme_v5",
-      lang: "vda_lang_v5",
-      passwords: "vda_passwords_v5",
-      cases: "vda_cases_v5",
-      errors: "vda_errors_v5",
-      session: "vda_session_v5",
-      snoozedDay: "vda_delivery_snoozed_v5",
-      backupMeta: "vda_backup_meta_v5"
+      theme: "vda_theme_v8",
+      lang: "vda_lang_v8",
+      passwords: "vda_passwords_v8",
+      cases: "vda_cases_v8",
+      errors: "vda_errors_v8",
+      session: "vda_session_v8",
+      snoozedDay: "vda_delivery_snoozed_v8",
+      backupMeta: "vda_backup_meta_v8"
     };
 
     const DEFAULT_PASSWORDS = {
       admin: "VDA-Admin-2026",
       staff: "VDA-Staff-2026",
-      designer: "VDA-Design-2026"
+      designer_1: "VDA-D1-2026",
+      designer_2: "VDA-D2-2026",
+      designer_3: "VDA-D3-2026",
+      designer_4: "VDA-D4-2026"
     };
+
+    function sanitizePasswords(raw) {
+      const p = raw && typeof raw === "object" ? raw : {};
+      return {
+        admin: p.admin || DEFAULT_PASSWORDS.admin,
+        staff: p.staff || DEFAULT_PASSWORDS.staff,
+        designer_1: p.designer_1 || p.designer || DEFAULT_PASSWORDS.designer_1,
+        designer_2: p.designer_2 || p.designer || DEFAULT_PASSWORDS.designer_2,
+        designer_3: p.designer_3 || p.designer || DEFAULT_PASSWORDS.designer_3,
+        designer_4: p.designer_4 || p.designer || DEFAULT_PASSWORDS.designer_4
+      };
+    }
+
+    function sanitizeCases(rawCases) {
+      if (!Array.isArray(rawCases)) return [];
+      const seenIds = new Set();
+      return rawCases.map((item, idx) => {
+        let id = String(item?.id || "").trim();
+        if (!id || seenIds.has(id)) {
+          id = `${generateUniqueId("case")}_${idx}`;
+        }
+        seenIds.add(id);
+        return {
+          ...item,
+          id,
+          createdAt: Number(item?.createdAt) || Date.now() - idx * 1000,
+          stageEnteredAt: Number(item?.stageEnteredAt) || Number(item?.createdAt) || Date.now()
+        };
+      });
+    }
+
+    function sanitizeErrors(rawErrors) {
+      if (!Array.isArray(rawErrors)) return [];
+      const seenIds = new Set();
+      return rawErrors.map((item, idx) => {
+        let id = String(item?.id || "").trim();
+        if (!id || seenIds.has(id)) {
+          id = `${generateUniqueId("err")}_${idx}`;
+        }
+        seenIds.add(id);
+        return { ...item, id };
+      });
+    }
 
     const DataStore = {
       load() {
         return {
           theme: localStorage.getItem(STORAGE_KEYS.theme) || "dark",
           lang: localStorage.getItem(STORAGE_KEYS.lang) || "ar",
-          passwords: JSON.parse(localStorage.getItem(STORAGE_KEYS.passwords) || "null") || { ...DEFAULT_PASSWORDS },
-          cases: JSON.parse(localStorage.getItem(STORAGE_KEYS.cases) || "[]"),
-          errors: JSON.parse(localStorage.getItem(STORAGE_KEYS.errors) || "[]"),
+          passwords: sanitizePasswords(JSON.parse(localStorage.getItem(STORAGE_KEYS.passwords) || "null")),
+          cases: sanitizeCases(JSON.parse(localStorage.getItem(STORAGE_KEYS.cases) || "[]")),
+          errors: sanitizeErrors(JSON.parse(localStorage.getItem(STORAGE_KEYS.errors) || "[]")),
           session: JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null"),
           snoozedDay: localStorage.getItem(STORAGE_KEYS.snoozedDay) || "",
           backupMeta: JSON.parse(localStorage.getItem(STORAGE_KEYS.backupMeta) || "null") || {
@@ -1141,27 +1297,34 @@
       document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
 
       const ids = [
-        "appTitle", "appSubtitle", "loginTitle", "lblRole", "optAdmin", "optStaff", "optDesigner",
-        "lblDesignerSlot", "lblPassword", "loginSubmitBtn", "logoutBtn", "lblStatTotal",
+        "appTitle", "appSubtitle", "loginTitle", "lblAccount",
+        "lblPassword", "loginSubmitBtn", "logoutBtn", "lblStatTotal",
         "lblStatActive", "lblStatDelivered", "lblStatUrgent", "lblStatDue", "backupTitle",
         "backupDesc", "backupNowBtn", "dismissBackupBtn", "deliveryAlertTitle", "snoozeDeliveryBtn",
         "reminderTitle", "goErrorsBtn", "designersBoardTitle", "clearDesignerFilterBtn",
-        "addCaseTitle", "lblCaseCode", "lblDoctorName", "lblDoctorPhone", "lblPatientName",
+        "addCaseTitle", "lblCaseCode", "lblDoctorName", "lblPatientName",
         "lblWorkType", "lblShadeColor", "lblDesignerAssign", "lblImpressionType", "optPhysical",
         "optDigital", "lblStage", "lblEntryDate", "lblDeliveryDate", "lblPriority", "optNormal",
         "optUrgent", "lblCaseNotes", "saveCaseBtn", "casesListTitle", "fltAll", "fltActive",
-        "fltDelivered", "exportBtn", "importBtn", "errorsTitle", "clearErrorsBtn", "lblErrCaseId",
-        "lblErrDesc", "lblErrFix", "addErrorBtn", "pwdSectionTitle", "lblPwdAdmin", "lblPwdStaff",
-        "lblPwdDesigner", "savePwdBtn"
+        "fltDelivered", "fltUrgent", "fltDue", "exportBtn", "importBtn", "errorsTitle", "clearErrorsBtn",
+        "lblErrCaseId", "lblErrDesc", "lblErrFix", "addErrorBtn", "pwdSectionTitle", "lblPwdAdmin",
+        "lblPwdStaff", "lblPwdDesigner1", "lblPwdDesigner2", "lblPwdDesigner3", "lblPwdDesigner4",
+        "savePwdBtn"
       ];
       ids.forEach((id) => {
         const el = document.getElementById(id);
         if (el && I18N[state.lang][id]) el.textContent = I18N[state.lang][id];
       });
 
-      document.getElementById("designerSlotSelect").innerHTML = DESIGNERS.map(
-        (d) => `<option value="${d.name}">${d.name}</option>`
+      const accSelect = document.getElementById("accountSelect");
+      const prevAcc = accSelect.value;
+      accSelect.innerHTML = ACCOUNTS.map(
+        (a) => `<option value="${a.key}">${a[state.lang]}</option>`
       ).join("");
+      if (prevAcc && ACCOUNTS.some((a) => a.key === prevAcc)) {
+        accSelect.value = prevAcc;
+      }
+
       document.getElementById("designerAssign").innerHTML = DESIGNERS.map(
         (d) => `<option value="${d.name}">${d.name}</option>`
       ).join("");
@@ -1199,16 +1362,17 @@
         return;
       }
 
-      const roleLabel = I18N[state.lang].roleNames[state.session.role] || state.session.role;
-      badge.textContent = state.session.role === "designer" && state.session.designerName
-        ? `${roleLabel}: ${state.session.designerName}`
-        : roleLabel;
+      const accObj = ACCOUNTS.find((a) => a.key === state.session.accountKey);
+      badge.textContent = accObj ? accObj[state.lang] : state.session.role;
 
       if (state.session.role === "admin") {
         adminPwdSec.classList.remove("hidden");
         document.getElementById("pwdAdminInput").value = state.passwords.admin;
         document.getElementById("pwdStaffInput").value = state.passwords.staff;
-        document.getElementById("pwdDesignerInput").value = state.passwords.designer;
+        document.getElementById("pwdDesigner1Input").value = state.passwords.designer_1;
+        document.getElementById("pwdDesigner2Input").value = state.passwords.designer_2;
+        document.getElementById("pwdDesigner3Input").value = state.passwords.designer_3;
+        document.getElementById("pwdDesigner4Input").value = state.passwords.designer_4;
       } else {
         adminPwdSec.classList.add("hidden");
       }
@@ -1234,11 +1398,16 @@
 
     function getVisibleCases() {
       let list = getScopedCasesByRole();
+      const now = new Date();
 
       if (state.statusFilter === "active") {
         list = list.filter((c) => c.stage !== "delivery");
       } else if (state.statusFilter === "delivered") {
         list = list.filter((c) => c.stage === "delivery");
+      } else if (state.statusFilter === "urgent") {
+        list = list.filter((c) => c.priority === "urgent" && c.stage !== "delivery");
+      } else if (state.statusFilter === "due") {
+        list = list.filter((c) => Boolean(evaluateDeliveryStatus(c, now)));
       }
 
       if (state.stageFilter && state.stageFilter !== "all") {
@@ -1252,7 +1421,7 @@
       const q = document.getElementById("searchInput").value.trim();
       if (q) {
         list = list.filter((c) =>
-          matchesSearch(`${c.doctor || ""} ${c.patient || ""} ${c.code || ""} ${c.designer || ""}`, q)
+          matchesSearch(`${c.doctor || ""} ${c.patient || ""} ${c.code || ""} ${c.designer || ""} ${c.work || ""}`, q)
         );
       }
 
@@ -1283,10 +1452,6 @@
             <div class="field">
               <label>${t("lblDoctorName")}</label>
               <input type="text" id="editDoctor-${c.id}" value="${escapeHtml(c.doctor || "")}" />
-            </div>
-            <div class="field">
-              <label>${t("lblDoctorPhone")}</label>
-              <input type="tel" id="editPhone-${c.id}" value="${escapeHtml(c.phone || "")}" />
             </div>
             <div class="field">
               <label>${t("lblPatientName")}</label>
@@ -1365,11 +1530,22 @@
       container.innerHTML = list.map((c) => {
         const imp = c.impressionType === "digital" ? "digital" : "physical";
         const stages = getStagesForImpression(imp);
-        const activeIdx = Math.max(0, stages.findIndex((s) => s.id === c.stage));
+        const rawIdx = stages.findIndex((s) => s.id === c.stage);
+        const activeIdx = rawIdx >= 0 ? rawIdx : 0;
+        const currentStageObj = stages[activeIdx] || stages[0];
+        const progressPct = Math.round(((activeIdx + 1) / stages.length) * 100);
 
         const stagesHtml = stages.map((st, idx) => {
-          const cls = idx === activeIdx ? "stage-btn active" : idx < activeIdx ? "stage-btn done" : "stage-btn";
-          return `<button type="button" class="${cls}" onclick="setCaseStage('${c.id}', '${st.id}')">${idx + 1}. ${st[state.lang]}</button>`;
+          const isActive = idx === activeIdx;
+          const isDone = idx < activeIdx;
+          const cls = isActive ? "stage-step active" : isDone ? "stage-step done" : "stage-step";
+          const marker = isDone ? "✓" : isActive ? "●" : `${idx + 1}`;
+          return `
+            <button type="button" class="${cls}" title="${st[state.lang]}" onclick="setCaseStage('${c.id}', '${st.id}')">
+              <span class="stage-step-num">${marker}</span>
+              <span class="stage-step-name">${st[state.lang]}</span>
+            </button>
+          `;
         }).join("");
 
         const pBadge = c.priority === "urgent"
@@ -1405,7 +1581,10 @@
         return `
           <div class="case-item ${dueStatus ? "due-alert" : ""}">
             <div class="case-top">
-              <span class="case-id">${headerLabel}</span>
+              <div class="case-title-wrap">
+                <span class="case-id">${headerLabel}</span>
+                <span class="case-current-pill">${t("currentStageLabel")}: ${currentStageObj[state.lang]} (${activeIdx + 1}/${stages.length})</span>
+              </div>
               <div>
                 ${ownBadge}
                 ${dueBadge}
@@ -1418,17 +1597,25 @@
             </div>
             <div class="case-meta">
               <div><strong>${t("doctor")}:</strong> ${escapeHtml(c.doctor)}</div>
-              <div><strong>${t("phone")}:</strong> ${escapeHtml(c.phone)}</div>
               <div><strong>${t("patient")}:</strong> ${escapeHtml(c.patient)}</div>
               <div><strong>${t("work")}:</strong> ${escapeHtml(c.work)}</div>
               <div><strong>${t("color")}:</strong> ${escapeHtml(c.color || "—")}</div>
               <div><strong>${t("designer")}:</strong> ${escapeHtml(c.designer)}</div>
               <div><strong>${t("entryDateShort")}:</strong> ${escapeHtml(c.entryDate || "—")}</div>
               <div><strong>${t("deliveryDateShort")}:</strong> ${escapeHtml(c.deliveryDate || "—")}</div>
-              <div><strong>${t("stageAgeLabel")}:</strong> ${escapeHtml(formatStageDuration(c.stageEnteredAt || Number(c.id)))}</div>
+              <div><strong>${t("stageAgeLabel")}:</strong> ${escapeHtml(formatStageDuration(c.stageEnteredAt || c.createdAt))}</div>
             </div>
             ${notesHtml}
-            <div class="stages-bar">${stagesHtml}</div>
+            <div class="pipeline-wrap">
+              <div class="pipeline-header">
+                <span>${t("pipelineTitle")}</span>
+                <strong>${progressPct}%</strong>
+              </div>
+              <div class="pipeline-progress-track">
+                <div class="pipeline-progress-fill" style="width: ${progressPct}%;"></div>
+              </div>
+              <div class="stages-bar">${stagesHtml}</div>
+            </div>
             ${editFormHtml}
             ${historyHtml}
           </div>
@@ -1464,7 +1651,6 @@
 
       const errEl = document.getElementById(`editErr-${caseId}`);
       const doctor = document.getElementById(`editDoctor-${caseId}`).value.trim();
-      const phone = document.getElementById(`editPhone-${caseId}`).value.trim();
       const patient = document.getElementById(`editPatient-${caseId}`).value.trim();
       const work = document.getElementById(`editWork-${caseId}`).value.trim();
       const color = document.getElementById(`editColor-${caseId}`).value.trim();
@@ -1472,7 +1658,7 @@
         ? state.session.designerName
         : document.getElementById(`editDesigner-${caseId}`).value.trim();
 
-      if (!doctor || !phone || !patient || !work || !color || !designer) {
+      if (!doctor || !patient || !work || !color || !designer) {
         if (errEl) {
           errEl.textContent = t("missingRequiredFields");
           errEl.classList.remove("hidden");
@@ -1495,7 +1681,6 @@
       const changes = [];
       if ((target.code || "") !== code) changes.push(`${t("lblCaseCode")}: ${code || "—"}`);
       if ((target.doctor || "") !== doctor) changes.push(`${t("doctor")}: ${doctor}`);
-      if ((target.phone || "") !== phone) changes.push(`${t("phone")}: ${phone}`);
       if ((target.patient || "") !== patient) changes.push(`${t("patient")}: ${patient}`);
       if ((target.work || "") !== work) changes.push(`${t("work")}: ${work}`);
       if ((target.color || "") !== color) changes.push(`${t("color")}: ${color}`);
@@ -1513,7 +1698,6 @@
 
       target.code = code;
       target.doctor = doctor;
-      target.phone = phone;
       target.patient = patient;
       target.work = work;
       target.color = color;
@@ -1670,30 +1854,26 @@
     document.getElementById("doctorName").addEventListener("input", (e) => {
       const val = e.target.value.trim().toLowerCase();
       if (!val) return;
-      const phoneInput = document.getElementById("doctorPhone");
-      if (phoneInput.value.trim()) return;
-      const found = state.cases.find((c) => (c.doctor || "").trim().toLowerCase() === val && c.phone);
-      if (found) {
-        phoneInput.value = found.phone;
-      }
+      const found = state.cases.find((c) => (c.doctor || "").trim().toLowerCase() === val);
+      if (!found) return;
+      const workInput = document.getElementById("workType");
+      const colorInput = document.getElementById("shadeColor");
+      if (!workInput.value.trim() && found.work) workInput.value = found.work;
+      if (!colorInput.value.trim() && found.color) colorInput.value = found.color;
     });
 
     document.getElementById("impressionType").addEventListener("change", () => {
       refreshStageOptions(false);
     });
 
-    document.getElementById("roleSelect").addEventListener("change", (e) => {
-      document.getElementById("designerSlotWrap").classList.toggle("hidden", e.target.value !== "designer");
-    });
-
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const role = document.getElementById("roleSelect").value;
+      const accountKey = document.getElementById("accountSelect").value;
+      const accObj = ACCOUNTS.find((a) => a.key === accountKey) || ACCOUNTS[0];
       const pwd = document.getElementById("passwordInput").value;
-      const designerName = document.getElementById("designerSlotSelect").value;
       const errBox = document.getElementById("loginError");
 
-      if (pwd !== state.passwords[role]) {
+      if (pwd !== state.passwords[accObj.key]) {
         errBox.textContent = t("invalidLogin");
         errBox.classList.remove("hidden");
         return;
@@ -1702,7 +1882,11 @@
       errBox.classList.add("hidden");
       document.getElementById("passwordInput").value = "";
       state.designerFilter = "";
-      state.session = { role, designerName: role === "designer" ? designerName : "" };
+      state.session = {
+        accountKey: accObj.key,
+        role: accObj.role,
+        designerName: accObj.designerName
+      };
       persistAll();
       applyThemeAndLang();
     });
@@ -1720,7 +1904,6 @@
       const formErr = document.getElementById("caseFormError");
 
       const doctor = document.getElementById("doctorName").value.trim();
-      const phone = document.getElementById("doctorPhone").value.trim();
       const patient = document.getElementById("patientName").value.trim();
       const work = document.getElementById("workType").value.trim();
       const color = document.getElementById("shadeColor").value.trim();
@@ -1728,7 +1911,7 @@
         ? state.session.designerName
         : document.getElementById("designerAssign").value.trim();
 
-      if (!doctor || !phone || !patient || !work || !color || !designer) {
+      if (!doctor || !patient || !work || !color || !designer) {
         formErr.textContent = t("missingRequiredFields");
         formErr.classList.remove("hidden");
         return;
@@ -1736,6 +1919,8 @@
 
       formErr.classList.add("hidden");
 
+      const rawCode = document.getElementById("caseCode").value.trim();
+      const finalCode = rawCode || generateNextCaseCode(state.cases);
       const imp = document.getElementById("impressionType").value;
       const chosenStage = document.getElementById("stageSelect").value;
       const stageObj = BASE_STAGES.find((s) => s.id === chosenStage) || BASE_STAGES[0];
@@ -1743,16 +1928,16 @@
       const nowStr = new Date(nowMs).toLocaleString();
 
       const newCase = {
-        id: String(nowMs),
-        code: document.getElementById("caseCode").value.trim(),
+        id: generateUniqueId("case"),
+        code: finalCode,
         doctor,
-        phone,
         patient,
         work,
         color,
         designer,
         impressionType: imp,
         stage: chosenStage,
+        createdAt: nowMs,
         stageEnteredAt: nowMs,
         entryDate: document.getElementById("entryDate").value,
         deliveryDate: document.getElementById("deliveryDate").value,
@@ -1781,7 +1966,7 @@
       e.preventDefault();
       const now = new Date();
       state.errors.unshift({
-        id: String(Date.now()),
+        id: generateUniqueId("err"),
         caseId: document.getElementById("errCaseId").value.trim(),
         desc: document.getElementById("errDesc").value.trim(),
         fix: document.getElementById("errFix").value.trim(),
@@ -1811,7 +1996,10 @@
       state.passwords = {
         admin: document.getElementById("pwdAdminInput").value.trim() || state.passwords.admin,
         staff: document.getElementById("pwdStaffInput").value.trim() || state.passwords.staff,
-        designer: document.getElementById("pwdDesignerInput").value.trim() || state.passwords.designer
+        designer_1: document.getElementById("pwdDesigner1Input").value.trim() || state.passwords.designer_1,
+        designer_2: document.getElementById("pwdDesigner2Input").value.trim() || state.passwords.designer_2,
+        designer_3: document.getElementById("pwdDesigner3Input").value.trim() || state.passwords.designer_3,
+        designer_4: document.getElementById("pwdDesigner4Input").value.trim() || state.passwords.designer_4
       };
       persistAll();
       alert(t("pwdSaved"));
@@ -1845,8 +2033,8 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!Array.isArray(parsed.cases)) throw new Error("invalid");
-          state.cases = parsed.cases;
-          if (Array.isArray(parsed.errors)) state.errors = parsed.errors;
+          state.cases = sanitizeCases(parsed.cases);
+          if (Array.isArray(parsed.errors)) state.errors = sanitizeErrors(parsed.errors);
           state.editingCaseId = null;
           state.backupMeta.lastExportCount = state.cases.length;
           persistAll();
@@ -1871,6 +2059,12 @@
     document.getElementById("goErrorsBtn").addEventListener("click", () => {
       document.getElementById("errorsSection").scrollIntoView({ behavior: "smooth" });
     });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     setInterval(() => {
       checkTenPmReminder();
