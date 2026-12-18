@@ -326,6 +326,7 @@
     }
     .badge-normal { background: var(--white-soft); color: var(--text); border: 1px solid var(--border); }
     .badge-urgent { background: var(--crimson-soft); color: var(--crimson-2); border: 1px solid var(--crimson); }
+    .badge-done { background: var(--done-bg); color: var(--done-text); border: 1px solid var(--done-border); }
 
     .case-meta {
       display: grid;
@@ -412,6 +413,25 @@
       color: #ffffff;
       box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
       transform: translateY(-1px);
+    }
+
+    .designer-actions-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .designer-action-btn {
+      flex: 1 1 180px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    .designer-action-btn.selected {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-text);
     }
 
     .edit-box {
@@ -515,6 +535,14 @@
         </div>
       </div>
 
+      <!-- تنبيهات التصميم (24 ساعة للمصمم / 48 ساعة للإدارة والموظف) -->
+      <div class="reminder-banner hidden" id="designAlertBanner">
+        <div style="flex: 1; min-width: 240px;">
+          <strong style="color: var(--crimson-2);" id="designAlertTitle">⏳ تنبيهات التصميم</strong>
+          <div class="due-list" id="designAlertList"></div>
+        </div>
+      </div>
+
       <!-- تنبيه دوري للنسخة الاحتياطية JSON -->
       <div class="reminder-banner hidden" id="backupReminderBanner">
         <div>
@@ -547,7 +575,7 @@
         <button type="button" class="btn-crimson" id="goErrorsBtn">تسجيل خطأ الآن</button>
       </div>
 
-      <!-- لوحة متابعة المصممين الأربعة -->
+      <!-- لوحة متابعة المصممين -->
       <div class="card hidden" id="designersBoardSection">
         <div class="section-title">
           <span class="accent" id="designersBoardTitle">متابعة الحالات التي بين يدي كل مصمم</span>
@@ -556,8 +584,8 @@
         <div class="designers-grid" id="designersGrid"></div>
       </div>
 
-      <!-- إضافة حالة جديدة -->
-      <div class="card">
+      <!-- إضافة حالة جديدة (للأدمن والموظف فقط) -->
+      <div class="card" id="addCaseSection">
         <div class="section-title">
           <span class="accent" id="addCaseTitle">إضافة حالة جديدة</span>
         </div>
@@ -628,21 +656,21 @@
         </form>
       </div>
 
-      <!-- البحث والتصفية وعرض الحالات مع الخريطة التسلسلية -->
+      <!-- البحث والتصفية وعرض الحالات -->
       <div class="card">
         <div class="section-title">
           <div>
             <span class="accent" id="casesListTitle">الحالات وخريطة المراحل التسلسلية</span>
             <span id="casesCount" style="font-size: 0.85rem; color: var(--muted); margin-inline-start: 6px;"></span>
           </div>
-          <div class="toolbar">
+          <div class="toolbar" id="archiveToolbar">
             <button type="button" class="btn-outline btn-sm" id="exportBtn">تصدير أرشيف JSON</button>
             <button type="button" class="btn-outline btn-sm" id="importBtn">استيراد أرشيف</button>
             <input type="file" id="importFileInput" accept="application/json" class="hidden" />
           </div>
         </div>
 
-        <div class="filter-row">
+        <div class="filter-row" id="casesFilterRow">
           <button type="button" class="btn-outline btn-sm filter-btn active" data-filter="all" id="fltAll">الكل</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="active" id="fltActive">الحالات الجارية</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="delivered" id="fltDelivered">المُسلَّمة</button>
@@ -657,7 +685,7 @@
         <div class="cases-list" id="casesContainer"></div>
       </div>
 
-      <!-- سجل أخطاء المختبر اليومية -->
+      <!-- سجل أخطاء المختبر اليومية (للأدمن والموظف) -->
       <div class="card" id="errorsSection">
         <div class="section-title">
           <span class="accent" id="errorsTitle">سجل أخطاء المختبر اليومية (10:00 مساءً)</span>
@@ -699,20 +727,32 @@
               <input type="text" id="pwdStaffInput" required />
             </div>
             <div class="field">
-              <label for="pwdDesigner1Input" id="lblPwdDesigner1">كلمة سر Designer 1</label>
+              <label for="pwdDesigner1Input" id="lblPwdDesigner1">كلمة سر Lama</label>
               <input type="text" id="pwdDesigner1Input" required />
             </div>
             <div class="field">
-              <label for="pwdDesigner2Input" id="lblPwdDesigner2">كلمة سر Designer 2</label>
+              <label for="pwdDesigner2Input" id="lblPwdDesigner2">كلمة سر Duaa</label>
               <input type="text" id="pwdDesigner2Input" required />
             </div>
             <div class="field">
-              <label for="pwdDesigner3Input" id="lblPwdDesigner3">كلمة سر Designer 3</label>
+              <label for="pwdDesigner3Input" id="lblPwdDesigner3">كلمة سر Yazan</label>
               <input type="text" id="pwdDesigner3Input" required />
             </div>
             <div class="field">
-              <label for="pwdDesigner4Input" id="lblPwdDesigner4">كلمة سر Designer 4</label>
+              <label for="pwdDesigner4Input" id="lblPwdDesigner4">كلمة سر Waseem</label>
               <input type="text" id="pwdDesigner4Input" required />
+            </div>
+            <div class="field">
+              <label for="pwdDesigner5Input" id="lblPwdDesigner5">كلمة سر Diaa</label>
+              <input type="text" id="pwdDesigner5Input" required />
+            </div>
+            <div class="field">
+              <label for="pwdDesigner6Input" id="lblPwdDesigner6">كلمة سر Designer 6</label>
+              <input type="text" id="pwdDesigner6Input" required />
+            </div>
+            <div class="field">
+              <label for="pwdDesigner7Input" id="lblPwdDesigner7">كلمة سر Designer 7</label>
+              <input type="text" id="pwdDesigner7Input" required />
             </div>
           </div>
           <button type="submit" class="btn-light" id="savePwdBtn">حفظ كلمات السر</button>
@@ -723,23 +763,30 @@
 
   <script>
     const DESIGNERS = [
-      { id: "designer_1", name: "Designer 1" },
-      { id: "designer_2", name: "Designer 2" },
-      { id: "designer_3", name: "Designer 3" },
-      { id: "designer_4", name: "Designer 4" }
+      { id: "designer_1", name: "Lama" },
+      { id: "designer_2", name: "Duaa" },
+      { id: "designer_3", name: "Yazan" },
+      { id: "designer_4", name: "Waseem" },
+      { id: "designer_5", name: "Diaa" },
+      { id: "designer_6", name: "Designer 6" },
+      { id: "designer_7", name: "Designer 7" }
     ];
 
     const ACCOUNTS = [
       { key: "admin", role: "admin", designerName: "", ar: "أدمن (Admin)", en: "Admin" },
       { key: "staff", role: "staff", designerName: "", ar: "موظف مختبر (Staff)", en: "Lab Staff" },
-      { key: "designer_1", role: "designer", designerName: "Designer 1", ar: "ديزاينر 1 (Designer 1)", en: "Designer 1" },
-      { key: "designer_2", role: "designer", designerName: "Designer 2", ar: "ديزاينر 2 (Designer 2)", en: "Designer 2" },
-      { key: "designer_3", role: "designer", designerName: "Designer 3", ar: "ديزاينر 3 (Designer 3)", en: "Designer 3" },
-      { key: "designer_4", role: "designer", designerName: "Designer 4", ar: "ديزاينر 4 (Designer 4)", en: "Designer 4" }
+      { key: "designer_1", role: "designer", designerName: "Lama", ar: "1 - Lama", en: "1 - Lama" },
+      { key: "designer_2", role: "designer", designerName: "Duaa", ar: "2 - Duaa", en: "2 - Duaa" },
+      { key: "designer_3", role: "designer", designerName: "Yazan", ar: "3 - Yazan", en: "3 - Yazan" },
+      { key: "designer_4", role: "designer", designerName: "Waseem", ar: "4 - Waseem", en: "4 - Waseem" },
+      { key: "designer_5", role: "designer", designerName: "Diaa", ar: "5 - Diaa", en: "5 - Diaa" },
+      { key: "designer_6", role: "designer", designerName: "Designer 6", ar: "6 - Designer 6", en: "6 - Designer 6" },
+      { key: "designer_7", role: "designer", designerName: "Designer 7", ar: "7 - Designer 7", en: "7 - Designer 7" }
     ];
 
     const WORK_TYPES = [
       { id: "zircon", ar: "زيركون", en: "Zircon" },
+      { id: "full_zircon", ar: "فول زيركون", en: "Full Zircon" },
       { id: "emax", ar: "إيماكس", en: "E.max" },
       { id: "ccm", ar: "CCM", en: "CCM" },
       { id: "inlay", ar: "إنلاي", en: "Inlay" }
@@ -802,6 +849,16 @@
         lblStatDelivered: "الحالات المُسلَّمة",
         lblStatUrgent: "مستعجل",
         lblStatDue: "مستحق / متأخر التسليم",
+        designAlertTitleDesigner: "⏳ تنبيه التصميم: حالات تجاوزت 24 ساعة ولم يُنهَ تصميمها",
+        designAlertTitleStaff: "⚠️ تنبيه متابعة التصميم: حالات في الديزاين منذ أكثر من 48 ساعة دون عمل",
+        designOver24h: "تجاوزت 24 ساعة في التصميم",
+        designOver48h: "أكثر من 48 ساعة في التصميم بدون تحديث",
+        designerReceivedBtn: "1. استلمت الحالة",
+        designerDoneBtn: "2. خلّصت الديزاين",
+        designerReceivedStatus: "تم استلام الحالة للتصميم",
+        designerDoneStatus: "تم إنهاء الديزاين",
+        designerReceivedLog: "المصمم استلم الحالة",
+        designerDoneLog: "المصمم أنهى التصميم (انتقلت إلى طبع موديل)",
         backupTitle: "💾 تذكير النسخة الاحتياطية JSON",
         backupDesc: "مرّ وقت أو أضيفت حالات جديدة — صدّر نسخة احتياطية JSON لحفظ بياناتك بأمان.",
         backupNowBtn: "تصدير الآن",
@@ -843,6 +900,7 @@
         saveCaseBtn: "حفظ الحالة",
         missingDoctorName: "يرجى إدخال اسم الدكتور قبل حفظ الحالة.",
         casesListTitle: "الحالات وخريطة المراحل التسلسلية",
+        designerCasesListTitle: "حالاتك في التصميم",
         fltAll: "الكل",
         fltActive: "الحالات الجارية",
         fltDelivered: "المُسلَّمة",
@@ -866,10 +924,13 @@
         pwdSectionTitle: "إدارة كلمات السر (للأدمن فقط)",
         lblPwdAdmin: "كلمة سر الأدمن",
         lblPwdStaff: "كلمة سر موظف المختبر",
-        lblPwdDesigner1: "كلمة سر Designer 1",
-        lblPwdDesigner2: "كلمة سر Designer 2",
-        lblPwdDesigner3: "كلمة سر Designer 3",
-        lblPwdDesigner4: "كلمة سر Designer 4",
+        lblPwdDesigner1: "كلمة سر Lama",
+        lblPwdDesigner2: "كلمة سر Duaa",
+        lblPwdDesigner3: "كلمة سر Yazan",
+        lblPwdDesigner4: "كلمة سر Waseem",
+        lblPwdDesigner5: "كلمة سر Diaa",
+        lblPwdDesigner6: "كلمة سر Designer 6",
+        lblPwdDesigner7: "كلمة سر Designer 7",
         savePwdBtn: "حفظ كلمات السر",
         pwdSaved: "تم تحديث كلمات السر بنجاح.",
         noCases: "لا توجد حالات مطابقة للعرض.",
@@ -914,6 +975,16 @@
         lblStatDelivered: "Delivered Cases",
         lblStatUrgent: "Urgent",
         lblStatDue: "Due / Overdue",
+        designAlertTitleDesigner: "⏳ Design Alert: Cases past 24h without completion",
+        designAlertTitleStaff: "⚠️ Design Follow-up: Cases in Design for 48h+ without update",
+        designOver24h: "Over 24h in Design",
+        designOver48h: "Over 48h in Design without activity",
+        designerReceivedBtn: "1. Received Case",
+        designerDoneBtn: "2. Design Completed",
+        designerReceivedStatus: "Received for Design",
+        designerDoneStatus: "Design Completed",
+        designerReceivedLog: "Designer received the case",
+        designerDoneLog: "Designer completed design (moved to Print Model)",
         backupTitle: "💾 JSON Backup Reminder",
         backupDesc: "Export a JSON archive to keep your cases and error log safely backed up.",
         backupNowBtn: "Export Now",
@@ -955,6 +1026,7 @@
         saveCaseBtn: "Save Case",
         missingDoctorName: "Please enter the doctor name before saving the case.",
         casesListTitle: "Cases & Sequential Stage Map",
+        designerCasesListTitle: "Your Design Cases",
         fltAll: "All",
         fltActive: "Active",
         fltDelivered: "Delivered",
@@ -978,10 +1050,13 @@
         pwdSectionTitle: "Password Management (Admin Only)",
         lblPwdAdmin: "Admin Password",
         lblPwdStaff: "Lab Staff Password",
-        lblPwdDesigner1: "Designer 1 Password",
-        lblPwdDesigner2: "Designer 2 Password",
-        lblPwdDesigner3: "Designer 3 Password",
-        lblPwdDesigner4: "Designer 4 Password",
+        lblPwdDesigner1: "Lama Password",
+        lblPwdDesigner2: "Duaa Password",
+        lblPwdDesigner3: "Yazan Password",
+        lblPwdDesigner4: "Waseem Password",
+        lblPwdDesigner5: "Diaa Password",
+        lblPwdDesigner6: "Designer 6 Password",
+        lblPwdDesigner7: "Designer 7 Password",
         savePwdBtn: "Save Passwords",
         pwdSaved: "Passwords updated successfully.",
         noCases: "No matching cases to display.",
@@ -1028,10 +1103,13 @@
     const DEFAULT_PASSWORDS = {
       admin: "VDA-Admin-2026",
       staff: "VDA-Staff-2026",
-      designer_1: "VDA-D1-2026",
-      designer_2: "VDA-D2-2026",
-      designer_3: "VDA-D3-2026",
-      designer_4: "VDA-D4-2026"
+      designer_1: "VDA-Lama-2026",
+      designer_2: "VDA-Duaa-2026",
+      designer_3: "VDA-Yazan-2026",
+      designer_4: "VDA-Waseem-2026",
+      designer_5: "VDA-Diaa-2026",
+      designer_6: "VDA-D6-2026",
+      designer_7: "VDA-D7-2026"
     };
 
     function sanitizePasswords(raw) {
@@ -1042,7 +1120,10 @@
         designer_1: p.designer_1 || p.designer || DEFAULT_PASSWORDS.designer_1,
         designer_2: p.designer_2 || p.designer || DEFAULT_PASSWORDS.designer_2,
         designer_3: p.designer_3 || p.designer || DEFAULT_PASSWORDS.designer_3,
-        designer_4: p.designer_4 || p.designer || DEFAULT_PASSWORDS.designer_4
+        designer_4: p.designer_4 || p.designer || DEFAULT_PASSWORDS.designer_4,
+        designer_5: p.designer_5 || DEFAULT_PASSWORDS.designer_5,
+        designer_6: p.designer_6 || DEFAULT_PASSWORDS.designer_6,
+        designer_7: p.designer_7 || DEFAULT_PASSWORDS.designer_7
       };
     }
 
@@ -1060,6 +1141,7 @@
           ...item,
           id,
           stage: normalizedStage,
+          designStatus: item?.designStatus || "",
           createdAt: Number(item?.createdAt) || Date.now() - idx * 1000,
           stageEnteredAt: Number(item?.stageEnteredAt) || Number(item?.createdAt) || Date.now()
         };
@@ -1147,6 +1229,48 @@
       return state.lang === "ar" ? `${days} يوم` : `${days}d`;
     }
 
+    function getDesignHours(c) {
+      if (c.stage !== "design") return 0;
+      const since = Number(c.stageEnteredAt || c.createdAt || Date.now());
+      return (Date.now() - since) / (1000 * 60 * 60);
+    }
+
+    function checkDesignAlerts() {
+      const banner = document.getElementById("designAlertBanner");
+      const titleEl = document.getElementById("designAlertTitle");
+      const listEl = document.getElementById("designAlertList");
+      if (!state.session) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const isDesigner = state.session.role === "designer";
+      const thresholdHours = isDesigner ? 24 : 48;
+      const scoped = getScopedCasesByRole();
+
+      const flagged = scoped
+        .map((c) => ({ c, hrs: getDesignHours(c) }))
+        .filter((x) => x.c.stage === "design" && x.hrs >= thresholdHours);
+
+      if (!flagged.length) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      titleEl.textContent = isDesigner ? t("designAlertTitleDesigner") : t("designAlertTitleStaff");
+      banner.classList.remove("hidden");
+      listEl.innerHTML = flagged.map(({ c, hrs }) => {
+        const title = c.code ? `#${escapeHtml(c.code)}` : escapeHtml(c.patient || c.doctor);
+        const hInt = Math.floor(hrs);
+        const label = isDesigner ? t("designOver24h") : t("designOver48h");
+        return `
+          <div>
+            <strong>${title}</strong> — ${escapeHtml(c.designer || "—")} (${escapeHtml(c.doctor || "—")}) — <em>${label} (${hInt}h)</em>
+          </div>
+        `;
+      }).join("");
+    }
+
     function evaluateDeliveryStatus(c, now = new Date()) {
       if (!c.deliveryDate || c.stage === "delivery") return null;
       const todayStr = getLocalDateStr(now);
@@ -1164,7 +1288,7 @@
 
     function checkBackupReminder() {
       const banner = document.getElementById("backupReminderBanner");
-      if (!state.session) {
+      if (!state.session || state.session.role === "designer") {
         banner.classList.add("hidden");
         return;
       }
@@ -1180,7 +1304,7 @@
     function checkDeliveryAlerts() {
       const banner = document.getElementById("deliveryAlertBanner");
       const listEl = document.getElementById("deliveryAlertList");
-      if (!state.session) {
+      if (!state.session || state.session.role === "designer") {
         banner.classList.add("hidden");
         return;
       }
@@ -1216,7 +1340,7 @@
 
     function checkTenPmReminder() {
       const banner = document.getElementById("tenPmBanner");
-      if (!state.session) {
+      if (!state.session || state.session.role === "designer") {
         banner.classList.add("hidden");
         return;
       }
@@ -1257,14 +1381,14 @@
       sec.classList.remove("hidden");
       clearBtn.classList.toggle("hidden", !state.designerFilter);
 
-      grid.innerHTML = DESIGNERS.map((d) => {
+      grid.innerHTML = DESIGNERS.map((d, idx) => {
         const activeCasesForDesigner = state.cases.filter(
           (c) => (c.designer || "").toLowerCase() === d.name.toLowerCase() && c.stage !== "delivery"
         ).length;
         const isSelected = state.designerFilter.toLowerCase() === d.name.toLowerCase();
         return `
           <div class="designer-card ${isSelected ? "active" : ""}" onclick="toggleDesignerFilter('${escapeHtml(d.name)}')">
-            <strong>${escapeHtml(d.name)}</strong>
+            <strong>${idx + 1}. ${escapeHtml(d.name)}</strong>
             <span class="badge badge-normal">${activeCasesForDesigner} ${t("activeCasesShort")}</span>
           </div>
         `;
@@ -1410,6 +1534,8 @@
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
 
+      const isDesigner = state.session?.role === "designer";
+
       const ids = [
         "appTitle", "appSubtitle", "loginTitle", "lblAccount",
         "lblPassword", "loginSubmitBtn", "logoutBtn", "lblStatTotal",
@@ -1419,16 +1545,20 @@
         "addCaseTitle", "lblCaseCode", "lblDoctorName", "lblPatientName",
         "lblWorkType", "lblShadeColor", "lblDesignerAssign", "lblImpressionType", "optPhysical",
         "optDigital", "lblStage", "lblEntryDate", "lblDeliveryDate", "lblPriority", "optNormal",
-        "optUrgent", "lblCaseNotes", "saveCaseBtn", "casesListTitle", "fltAll", "fltActive",
+        "optUrgent", "lblCaseNotes", "saveCaseBtn", "fltAll", "fltActive",
         "fltDelivered", "fltUrgent", "fltDue", "exportBtn", "importBtn", "errorsTitle", "clearErrorsBtn",
         "lblErrCaseId", "lblErrDesc", "lblErrFix", "addErrorBtn", "pwdSectionTitle", "lblPwdAdmin",
         "lblPwdStaff", "lblPwdDesigner1", "lblPwdDesigner2", "lblPwdDesigner3", "lblPwdDesigner4",
-        "savePwdBtn"
+        "lblPwdDesigner5", "lblPwdDesigner6", "lblPwdDesigner7", "savePwdBtn"
       ];
       ids.forEach((id) => {
         const el = document.getElementById(id);
         if (el && I18N[state.lang][id]) el.textContent = I18N[state.lang][id];
       });
+
+      document.getElementById("casesListTitle").textContent = isDesigner
+        ? t("designerCasesListTitle")
+        : t("casesListTitle");
 
       const accSelect = document.getElementById("accountSelect");
       const prevAcc = accSelect.value;
@@ -1440,7 +1570,7 @@
       }
 
       document.getElementById("designerAssign").innerHTML = DESIGNERS.map(
-        (d) => `<option value="${d.name}">${d.name}</option>`
+        (d, idx) => `<option value="${d.name}">${idx + 1}. ${d.name}</option>`
       ).join("");
 
       document.getElementById("caseCode").placeholder = t("caseCodePlaceholder");
@@ -1457,6 +1587,7 @@
       refreshQuickPickers();
       renderCases();
       renderErrors();
+      checkDesignAlerts();
       checkTenPmReminder();
       checkDeliveryAlerts();
       checkBackupReminder();
@@ -1470,6 +1601,10 @@
 
       const badge = document.getElementById("roleBadge");
       const adminPwdSec = document.getElementById("adminPasswordSection");
+      const addCaseSec = document.getElementById("addCaseSection");
+      const archiveToolbar = document.getElementById("archiveToolbar");
+      const casesFilterRow = document.getElementById("casesFilterRow");
+      const errorsSection = document.getElementById("errorsSection");
 
       if (!isLoggedIn) {
         badge.textContent = "";
@@ -1480,20 +1615,29 @@
       const accObj = ACCOUNTS.find((a) => a.key === state.session.accountKey);
       badge.textContent = accObj ? accObj[state.lang] : state.session.role;
 
-      if (state.session.role === "admin") {
-        adminPwdSec.classList.remove("hidden");
+      const isAdmin = state.session.role === "admin";
+      const isDesigner = state.session.role === "designer";
+
+      adminPwdSec.classList.toggle("hidden", !isAdmin);
+      addCaseSec.classList.toggle("hidden", isDesigner);
+      archiveToolbar.classList.toggle("hidden", isDesigner);
+      casesFilterRow.classList.toggle("hidden", isDesigner);
+      errorsSection.classList.toggle("hidden", isDesigner);
+
+      if (isAdmin) {
         document.getElementById("pwdAdminInput").value = state.passwords.admin;
         document.getElementById("pwdStaffInput").value = state.passwords.staff;
         document.getElementById("pwdDesigner1Input").value = state.passwords.designer_1;
         document.getElementById("pwdDesigner2Input").value = state.passwords.designer_2;
         document.getElementById("pwdDesigner3Input").value = state.passwords.designer_3;
         document.getElementById("pwdDesigner4Input").value = state.passwords.designer_4;
-      } else {
-        adminPwdSec.classList.add("hidden");
+        document.getElementById("pwdDesigner5Input").value = state.passwords.designer_5;
+        document.getElementById("pwdDesigner6Input").value = state.passwords.designer_6;
+        document.getElementById("pwdDesigner7Input").value = state.passwords.designer_7;
       }
 
       const dSelect = document.getElementById("designerAssign");
-      if (state.session.role === "designer") {
+      if (isDesigner) {
         state.designerFilter = "";
         dSelect.value = state.session.designerName;
         dSelect.disabled = true;
@@ -1513,25 +1657,30 @@
     }
 
     function getVisibleCases() {
+      const isDesigner = state.session?.role === "designer";
       let list = getScopedCasesByRole();
       const now = new Date();
 
-      if (state.statusFilter === "active") {
-        list = list.filter((c) => c.stage !== "delivery");
-      } else if (state.statusFilter === "delivered") {
-        list = list.filter((c) => c.stage === "delivery");
-      } else if (state.statusFilter === "urgent") {
-        list = list.filter((c) => c.priority === "urgent" && c.stage !== "delivery");
-      } else if (state.statusFilter === "due") {
-        list = list.filter((c) => Boolean(evaluateDeliveryStatus(c, now)));
-      }
+      if (isDesigner) {
+        list = list.filter((c) => c.stage === "design");
+      } else {
+        if (state.statusFilter === "active") {
+          list = list.filter((c) => c.stage !== "delivery");
+        } else if (state.statusFilter === "delivered") {
+          list = list.filter((c) => c.stage === "delivery");
+        } else if (state.statusFilter === "urgent") {
+          list = list.filter((c) => c.priority === "urgent" && c.stage !== "delivery");
+        } else if (state.statusFilter === "due") {
+          list = list.filter((c) => Boolean(evaluateDeliveryStatus(c, now)));
+        }
 
-      if (state.stageFilter && state.stageFilter !== "all") {
-        list = list.filter((c) => c.stage === state.stageFilter);
-      }
+        if (state.stageFilter && state.stageFilter !== "all") {
+          list = list.filter((c) => c.stage === state.stageFilter);
+        }
 
-      if (state.session?.role !== "designer" && state.designerFilter) {
-        list = list.filter((c) => (c.designer || "").toLowerCase() === state.designerFilter.toLowerCase());
+        if (state.designerFilter) {
+          list = list.filter((c) => (c.designer || "").toLowerCase() === state.designerFilter.toLowerCase());
+        }
       }
 
       const q = document.getElementById("searchInput").value.trim();
@@ -1588,7 +1737,7 @@
             <div class="field">
               <label>${t("lblDesignerAssign")}</label>
               <select id="editDesigner-${c.id}" ${isDesignerLocked ? "disabled" : ""}>
-                ${DESIGNERS.map((d) => `<option value="${d.name}" ${(c.designer || "").toLowerCase() === d.name.toLowerCase() ? "selected" : ""}>${d.name}</option>`).join("")}
+                ${DESIGNERS.map((d, idx) => `<option value="${d.name}" ${(c.designer || "").toLowerCase() === d.name.toLowerCase() ? "selected" : ""}>${idx + 1}. ${d.name}</option>`).join("")}
               </select>
             </div>
             <div class="field">
@@ -1646,6 +1795,7 @@
       }
 
       const now = new Date();
+      const isDesigner = state.session?.role === "designer";
 
       container.innerHTML = list.map((c) => {
         const imp = c.impressionType === "digital" ? "digital" : "physical";
@@ -1675,8 +1825,12 @@
         const impBadge = `<span class="badge badge-normal">${imp === "digital" ? t("digitalShort") : t("physicalShort")}</span>`;
         const dueStatus = evaluateDeliveryStatus(c, now);
         const dueBadge = dueStatus ? `<span class="badge badge-urgent">${escapeHtml(dueStatus.label)}</span>` : "";
-        const ownBadge = state.session?.role === "designer"
-          ? `<span class="badge badge-normal">${t("yourCaseBadge")}</span>`
+        const designHrs = getDesignHours(c);
+        const designAlertBadge = (c.stage === "design" && designHrs >= (isDesigner ? 24 : 48))
+          ? `<span class="badge badge-urgent">${isDesigner ? t("designOver24h") : t("designOver48h")}</span>`
+          : "";
+        const receivedBadge = c.designStatus === "received"
+          ? `<span class="badge badge-done">${t("designerReceivedStatus")}</span>`
           : "";
         const headerLabel = c.code ? `#${escapeHtml(c.code)}` : t("untitledCase");
 
@@ -1696,23 +1850,50 @@
           </div>
         ` : "";
 
-        const editFormHtml = state.editingCaseId === c.id ? renderEditFormForCase(c) : "";
+        const editFormHtml = (!isDesigner && state.editingCaseId === c.id) ? renderEditFormForCase(c) : "";
+
+        const topActionsHtml = isDesigner
+          ? `<button type="button" class="btn-outline btn-sm" onclick="toggleCaseHistory('${c.id}')">${t("historyBtn")}</button>`
+          : `
+            <button type="button" class="btn-outline btn-sm" onclick="startCaseEdit('${c.id}')">${t("editBtn")}</button>
+            <button type="button" class="btn-crimson btn-sm" onclick="deleteCaseItem('${c.id}')">${t("deleteBtn")}</button>
+            <button type="button" class="btn-outline btn-sm" onclick="toggleCaseHistory('${c.id}')">${t("historyBtn")}</button>
+          `;
+
+        const workflowBlockHtml = isDesigner
+          ? `
+            <div class="designer-actions-box">
+              <button type="button" class="designer-action-btn ${c.designStatus === "received" ? "selected" : "btn-outline"}" onclick="designerReceiveCase('${c.id}')">${t("designerReceivedBtn")}</button>
+              <button type="button" class="btn-crimson designer-action-btn" onclick="designerCompleteDesign('${c.id}')">${t("designerDoneBtn")}</button>
+            </div>
+          `
+          : `
+            <div class="pipeline-wrap">
+              <div class="pipeline-header">
+                <span>${t("pipelineTitle")}</span>
+                <strong>${progressPct}%</strong>
+              </div>
+              <div class="pipeline-progress-track">
+                <div class="pipeline-progress-fill" style="width: ${progressPct}%;"></div>
+              </div>
+              <div class="stages-bar">${stagesHtml}</div>
+            </div>
+          `;
 
         return `
-          <div class="case-item ${dueStatus ? "due-alert" : ""}">
+          <div class="case-item ${(dueStatus || designAlertBadge) ? "due-alert" : ""}">
             <div class="case-top">
               <div class="case-title-wrap">
                 <span class="case-id">${headerLabel}</span>
                 <span class="case-current-pill">${t("currentStageLabel")}: ${currentStageObj[state.lang]} (${activeIdx + 1}/${stages.length})</span>
               </div>
               <div>
-                ${ownBadge}
+                ${receivedBadge}
+                ${designAlertBadge}
                 ${dueBadge}
                 ${impBadge}
                 ${pBadge}
-                <button type="button" class="btn-outline btn-sm" onclick="startCaseEdit('${c.id}')">${t("editBtn")}</button>
-                <button type="button" class="btn-crimson btn-sm" onclick="deleteCaseItem('${c.id}')">${t("deleteBtn")}</button>
-                <button type="button" class="btn-outline btn-sm" onclick="toggleCaseHistory('${c.id}')">${t("historyBtn")}</button>
+                ${topActionsHtml}
               </div>
             </div>
             <div class="case-meta">
@@ -1726,16 +1907,7 @@
               <div><strong>${t("stageAgeLabel")}:</strong> ${escapeHtml(formatStageDuration(c.stageEnteredAt || c.createdAt))}</div>
             </div>
             ${notesHtml}
-            <div class="pipeline-wrap">
-              <div class="pipeline-header">
-                <span>${t("pipelineTitle")}</span>
-                <strong>${progressPct}%</strong>
-              </div>
-              <div class="pipeline-progress-track">
-                <div class="pipeline-progress-fill" style="width: ${progressPct}%;"></div>
-              </div>
-              <div class="stages-bar">${stagesHtml}</div>
-            </div>
+            ${workflowBlockHtml}
             ${editFormHtml}
             ${historyHtml}
           </div>
@@ -1743,7 +1915,42 @@
       }).join("");
     }
 
+    window.designerReceiveCase = function (caseId) {
+      const target = state.cases.find((item) => item.id === caseId);
+      if (!target || !canModifyCase(target)) return;
+      target.designStatus = "received";
+      target.stageEnteredAt = Date.now();
+      target.history = Array.isArray(target.history) ? target.history : [];
+      target.history.unshift({
+        time: new Date().toLocaleString(),
+        text: `${t("designerReceivedLog")} (${state.session.designerName})`
+      });
+      persistAll();
+      renderStats();
+      renderCases();
+      checkDesignAlerts();
+    };
+
+    window.designerCompleteDesign = function (caseId) {
+      const target = state.cases.find((item) => item.id === caseId);
+      if (!target || !canModifyCase(target)) return;
+      target.designStatus = "completed";
+      target.stage = "print_model";
+      target.stageEnteredAt = Date.now();
+      target.history = Array.isArray(target.history) ? target.history : [];
+      target.history.unshift({
+        time: new Date().toLocaleString(),
+        text: `${t("designerDoneLog")} (${state.session.designerName})`
+      });
+      persistAll();
+      renderStats();
+      renderDesignersBoard();
+      renderCases();
+      checkDesignAlerts();
+    };
+
     window.startCaseEdit = function (caseId) {
+      if (state.session?.role === "designer") return;
       const target = state.cases.find((item) => item.id === caseId);
       if (!canModifyCase(target)) return;
       state.editingCaseId = caseId;
@@ -1766,6 +1973,7 @@
     };
 
     window.saveCaseEdit = function (caseId) {
+      if (state.session?.role === "designer") return;
       const target = state.cases.find((item) => item.id === caseId);
       if (!canModifyCase(target)) return;
 
@@ -1783,9 +1991,7 @@
       const patient = document.getElementById(`editPatient-${caseId}`).value.trim();
       const work = document.getElementById(`editWork-${caseId}`).value.trim();
       const color = document.getElementById(`editColor-${caseId}`).value.trim();
-      const designer = state.session.role === "designer"
-        ? state.session.designerName
-        : document.getElementById(`editDesigner-${caseId}`).value.trim();
+      const designer = document.getElementById(`editDesigner-${caseId}`).value.trim();
       const code = document.getElementById(`editCode-${caseId}`).value.trim();
       const imp = document.getElementById(`editImp-${caseId}`).value;
       const validStages = getStagesForImpression(imp);
@@ -1843,10 +2049,12 @@
       renderStats();
       renderDesignersBoard();
       renderCases();
+      checkDesignAlerts();
       checkDeliveryAlerts();
     };
 
     window.deleteCaseItem = function (caseId) {
+      if (state.session?.role === "designer") return;
       const target = state.cases.find((item) => item.id === caseId);
       if (!canModifyCase(target)) return;
       if (!confirm(t("confirmDelete"))) return;
@@ -1859,6 +2067,7 @@
       renderStats();
       renderDesignersBoard();
       renderCases();
+      checkDesignAlerts();
       checkDeliveryAlerts();
     };
 
@@ -1868,6 +2077,7 @@
     };
 
     window.setCaseStage = function (caseId, stageId) {
+      if (state.session?.role === "designer") return;
       const target = state.cases.find((item) => item.id === caseId);
       if (!target || !canModifyCase(target)) return;
       target.stage = stageId;
@@ -1883,6 +2093,7 @@
       renderStats();
       renderDesignersBoard();
       renderCases();
+      checkDesignAlerts();
       checkDeliveryAlerts();
     };
 
@@ -2028,6 +2239,7 @@
 
     document.getElementById("caseForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (state.session?.role === "designer") return;
       const formErr = document.getElementById("caseFormError");
 
       const doctor = document.getElementById("doctorName").value.trim();
@@ -2043,9 +2255,7 @@
       const patient = document.getElementById("patientName").value.trim();
       const work = document.getElementById("workType").value.trim() || WORK_TYPES[0].id;
       const color = document.getElementById("shadeColor").value.trim();
-      const designer = state.session.role === "designer"
-        ? state.session.designerName
-        : document.getElementById("designerAssign").value.trim();
+      const designer = document.getElementById("designerAssign").value.trim();
 
       const rawCode = document.getElementById("caseCode").value.trim();
       const finalCode = rawCode || generateNextCaseCode(state.cases);
@@ -2065,6 +2275,7 @@
         designer,
         impressionType: imp,
         stage: chosenStage,
+        designStatus: "",
         createdAt: nowMs,
         stageEnteredAt: nowMs,
         entryDate: document.getElementById("entryDate").value,
@@ -2080,6 +2291,7 @@
       renderStats();
       renderDesignersBoard();
       renderCases();
+      checkDesignAlerts();
       checkDeliveryAlerts();
       checkBackupReminder();
 
@@ -2091,6 +2303,7 @@
 
     document.getElementById("errorForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (state.session?.role === "designer") return;
       const now = new Date();
       state.errors.unshift({
         id: generateUniqueId("err"),
@@ -2109,6 +2322,7 @@
     });
 
     document.getElementById("clearErrorsBtn").addEventListener("click", () => {
+      if (state.session?.role === "designer") return;
       if (!state.errors.length) return;
       if (!confirm(t("confirmClearErrors"))) return;
       state.errors = [];
@@ -2126,7 +2340,10 @@
         designer_1: document.getElementById("pwdDesigner1Input").value.trim() || state.passwords.designer_1,
         designer_2: document.getElementById("pwdDesigner2Input").value.trim() || state.passwords.designer_2,
         designer_3: document.getElementById("pwdDesigner3Input").value.trim() || state.passwords.designer_3,
-        designer_4: document.getElementById("pwdDesigner4Input").value.trim() || state.passwords.designer_4
+        designer_4: document.getElementById("pwdDesigner4Input").value.trim() || state.passwords.designer_4,
+        designer_5: document.getElementById("pwdDesigner5Input").value.trim() || state.passwords.designer_5,
+        designer_6: document.getElementById("pwdDesigner6Input").value.trim() || state.passwords.designer_6,
+        designer_7: document.getElementById("pwdDesigner7Input").value.trim() || state.passwords.designer_7
       };
       persistAll();
       alert(t("pwdSaved"));
@@ -2170,6 +2387,7 @@
           renderDesignersBoard();
           renderCases();
           renderErrors();
+          checkDesignAlerts();
           checkDeliveryAlerts();
           checkBackupReminder();
           alert(t("importSuccess"));
@@ -2194,6 +2412,7 @@
     }
 
     setInterval(() => {
+      checkDesignAlerts();
       checkTenPmReminder();
       checkDeliveryAlerts();
       checkBackupReminder();
