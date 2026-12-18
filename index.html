@@ -806,6 +806,15 @@
       { id: "delivery", ar: "التسليم", en: "Delivery" }
     ];
 
+    const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 يوماً (شهر)
+
+    function isSessionValid(session) {
+      if (!session || !session.role || !session.accountKey) return false;
+      const loginAt = Number(session.loginAt || 0);
+      if (!loginAt) return false;
+      return (Date.now() - loginAt) <= SESSION_MAX_AGE_MS;
+    }
+
     function generateUniqueId(prefix = "id") {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     }
@@ -1163,13 +1172,18 @@
 
     const DataStore = {
       load() {
+        const rawSession = JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null");
+        const validSession = isSessionValid(rawSession) ? rawSession : null;
+        if (rawSession && !validSession) {
+          localStorage.removeItem(STORAGE_KEYS.session);
+        }
         return {
           theme: localStorage.getItem(STORAGE_KEYS.theme) || "dark",
           lang: localStorage.getItem(STORAGE_KEYS.lang) || "ar",
           passwords: sanitizePasswords(JSON.parse(localStorage.getItem(STORAGE_KEYS.passwords) || "null")),
           cases: sanitizeCases(JSON.parse(localStorage.getItem(STORAGE_KEYS.cases) || "[]")),
           errors: sanitizeErrors(JSON.parse(localStorage.getItem(STORAGE_KEYS.errors) || "[]")),
-          session: JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null"),
+          session: validSession,
           snoozedDay: localStorage.getItem(STORAGE_KEYS.snoozedDay) || "",
           backupMeta: JSON.parse(localStorage.getItem(STORAGE_KEYS.backupMeta) || "null") || {
             lastExportAt: Date.now(),
@@ -2223,7 +2237,8 @@
       state.session = {
         accountKey: accObj.key,
         role: accObj.role,
-        designerName: accObj.designerName
+        designerName: accObj.designerName,
+        loginAt: Date.now()
       };
       persistAll();
       applyThemeAndLang();
@@ -2412,6 +2427,14 @@
     }
 
     setInterval(() => {
+      if (state.session && !isSessionValid(state.session)) {
+        state.session = null;
+        state.editingCaseId = null;
+        state.designerFilter = "";
+        persistAll();
+        applyThemeAndLang();
+        return;
+      }
       checkDesignAlerts();
       checkTenPmReminder();
       checkDeliveryAlerts();
