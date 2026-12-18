@@ -749,13 +749,13 @@
       "A1", "A2", "A3", "B1", "B2", "BL1", "BL2", "BL3", "OM1", "أبيض"
     ];
 
+    // التسلسل الزمني المعتمد: ديزاين ← طبع موديل ← بروفيت ريزين ← الحفر ← السيراميك ← التسليم
     const BASE_STAGES = [
       { id: "design", ar: "ديزاين", en: "Design" },
-      { id: "print_model", ar: "طبع موديل", en: "Print Model", digitalOnly: true },
+      { id: "print_model", ar: "طبع موديل", en: "Print Model" },
       { id: "proof_resin", ar: "بروفيت ريزين", en: "Proof Resin" },
       { id: "milling", ar: "الحفر", en: "Milling" },
       { id: "ceramic", ar: "السيراميك", en: "Ceramic" },
-      { id: "glaze", ar: "جليز", en: "Glaze" },
       { id: "delivery", ar: "التسليم", en: "Delivery" }
     ];
 
@@ -777,8 +777,8 @@
       return `VDA-${maxNum + 1}`;
     }
 
-    function getStagesForImpression(impressionType) {
-      return BASE_STAGES.filter((st) => !st.digitalOnly || impressionType === "digital");
+    function getStagesForImpression(_impressionType) {
+      return BASE_STAGES;
     }
 
     function formatWorkType(workVal) {
@@ -1015,14 +1015,14 @@
     };
 
     const STORAGE_KEYS = {
-      theme: "vda_theme_v10",
-      lang: "vda_lang_v10",
-      passwords: "vda_passwords_v10",
-      cases: "vda_cases_v10",
-      errors: "vda_errors_v10",
-      session: "vda_session_v10",
-      snoozedDay: "vda_delivery_snoozed_v10",
-      backupMeta: "vda_backup_meta_v10"
+      theme: "vda_theme_v11",
+      lang: "vda_lang_v11",
+      passwords: "vda_passwords_v11",
+      cases: "vda_cases_v11",
+      errors: "vda_errors_v11",
+      session: "vda_session_v11",
+      snoozedDay: "vda_delivery_snoozed_v11",
+      backupMeta: "vda_backup_meta_v11"
     };
 
     const DEFAULT_PASSWORDS = {
@@ -1055,9 +1055,11 @@
           id = `${generateUniqueId("case")}_${idx}`;
         }
         seenIds.add(id);
+        const normalizedStage = item?.stage === "glaze" ? "delivery" : item?.stage;
         return {
           ...item,
           id,
+          stage: normalizedStage,
           createdAt: Number(item?.createdAt) || Date.now() - idx * 1000,
           stageEnteredAt: Number(item?.stageEnteredAt) || Number(item?.createdAt) || Date.now()
         };
