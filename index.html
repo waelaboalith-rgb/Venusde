@@ -50,7 +50,7 @@
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
-      padding: 18px 14px 40px;
+      padding: 18px 14px 48px;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -137,7 +137,6 @@
       border-color: var(--crimson);
       box-shadow: 0 0 0 3px var(--crimson-soft);
     }
-
     input::placeholder, textarea::placeholder { color: var(--muted); }
     button { cursor: pointer; font-weight: 600; }
     button:hover { filter: brightness(1.06); }
@@ -186,6 +185,18 @@
       margin-bottom: 12px;
     }
 
+    .info-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--crimson);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    html[dir="ltr"] .info-banner { border-right: 1px solid var(--border); border-left: 4px solid var(--crimson); }
+
     .reminder-banner {
       background: var(--crimson-soft);
       border: 1px solid rgba(225, 29, 72, 0.45);
@@ -200,7 +211,6 @@
       gap: 12px;
     }
     html[dir="ltr"] .reminder-banner { border-right: 1px solid rgba(225, 29, 72, 0.45); border-left: 5px solid var(--crimson); }
-
     .due-list { margin-top: 6px; font-size: 0.84rem; display: grid; gap: 6px; }
 
     .stats-grid {
@@ -219,15 +229,8 @@
       text-align: start;
       transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
     }
-    .stat-box:hover {
-      border-color: rgba(225, 29, 72, 0.55);
-      transform: translateY(-2px);
-    }
-    .stat-box.active-stat {
-      border-color: var(--crimson);
-      background: var(--crimson-soft);
-      box-shadow: 0 0 0 1px var(--crimson);
-    }
+    .stat-box:hover { border-color: rgba(225, 29, 72, 0.55); transform: translateY(-2px); }
+    .stat-box.active-stat { border-color: var(--crimson); background: var(--crimson-soft); box-shadow: 0 0 0 1px var(--crimson); }
     .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--crimson-2); line-height: 1.2; }
     .stat-box .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
 
@@ -249,10 +252,7 @@
       transition: all 0.15s ease;
     }
     .designer-card:hover { border-color: rgba(225, 29, 72, 0.45); }
-    .designer-card.active {
-      border-color: var(--crimson);
-      background: var(--crimson-soft);
-    }
+    .designer-card.active { border-color: var(--crimson); background: var(--crimson-soft); }
 
     .grid-form {
       display: grid;
@@ -271,48 +271,83 @@
     }
     .section-title span.accent { color: var(--crimson-2); font-weight: 800; }
 
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-    .filter-btn.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #ffffff;
-    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .filter-btn.active { background: var(--crimson); border-color: var(--crimson); color: #ffffff; }
 
     .search-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .search-row input { flex: 1; min-width: 220px; }
 
-    .cases-list { display: grid; gap: 14px; }
+    .fdi-chart {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+    .fdi-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    .fdi-grid {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(34px, 1fr));
+      gap: 5px;
+      min-width: 580px;
+      direction: ltr;
+    }
+    .fdi-tooth {
+      height: 36px;
+      border-radius: 999px;
+      padding: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .fdi-tooth.q-sep-right { margin-inline-end: 8px; border-right: 2px solid var(--crimson); }
+    .fdi-tooth.row-sep-top { margin-bottom: 8px; border-bottom: 2px solid var(--crimson); }
+    .fdi-tooth.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px var(--crimson-soft);
+    }
+    .fdi-selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+    }
+    .tooth-pill {
+      background: var(--crimson-soft);
+      color: var(--crimson-2);
+      border: 1px solid var(--crimson);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-weight: 700;
+    }
 
+    .cases-list { display: grid; gap: 14px; }
     .case-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .case-item:hover { border-color: rgba(255, 255, 255, 0.22); }
-    body[data-theme="light"] .case-item:hover { border-color: rgba(15, 23, 42, 0.2); }
+    .case-item.due-alert { border-color: var(--crimson); box-shadow: inset 0 0 0 1px var(--crimson-soft); }
 
-    .case-item.due-alert {
-      border-color: var(--crimson);
-      box-shadow: inset 0 0 0 1px var(--crimson-soft);
-    }
-
-    .case-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    .case-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .case-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .case-id { font-weight: 800; color: var(--crimson-2); font-size: 1.02rem; }
     .case-current-pill {
@@ -355,64 +390,21 @@
       margin-bottom: 12px;
     }
 
-    .pipeline-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 6px;
-    }
-    .pipeline-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .pipeline-progress-track {
-      height: 5px;
-      background: var(--surface-3);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .pipeline-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--crimson), var(--crimson-2));
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .pipeline-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 6px; }
+    .pipeline-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); }
+    .pipeline-progress-track { height: 5px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .pipeline-progress-fill { height: 100%; background: linear-gradient(90deg, var(--crimson), var(--crimson-2)); border-radius: 999px; transition: width 0.25s ease; }
 
     .stages-bar { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
     .stage-step {
-      flex: 1 1 110px;
-      min-width: 102px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 0.78rem;
-      padding: 8px 7px;
-      border-radius: 10px;
-      text-align: center;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      flex: 1 1 110px; min-width: 102px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 0.78rem; padding: 8px 7px; border-radius: 10px; text-align: center;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
     }
     .stage-step-num { font-size: 0.7rem; font-weight: 800; opacity: 0.85; }
     .stage-step-name { font-weight: 700; line-height: 1.25; }
     .stage-step.done { background: var(--done-bg); border-color: var(--done-border); color: var(--done-text); }
-    .stage-step.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
-      transform: translateY(-1px);
-    }
+    .stage-step.active { background: var(--crimson); border-color: var(--crimson); color: #ffffff; box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35); transform: translateY(-1px); }
 
     .designer-actions-box { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .designer-action-btn { flex: 1 1 180px; padding: 10px 14px; border-radius: 11px; font-size: 0.88rem; text-align: center; }
@@ -424,25 +416,15 @@
     .history-entry:last-child { border-bottom: none; }
 
     .error-log-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--crimson);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-top: 10px;
-      font-size: 0.88rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-right: 4px solid var(--crimson);
+      border-radius: 12px; padding: 11px 14px; margin-top: 10px; font-size: 0.88rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
     }
     html[dir="ltr"] .error-log-item { border-right: 1px solid var(--border); border-left: 4px solid var(--crimson); }
   </style>
 </head>
 <body data-theme="dark">
   <div class="container">
-    <!-- شريط علوي عام -->
     <div class="card topbar">
       <div class="brand">
         <div class="brand-row">
@@ -463,54 +445,48 @@
       </div>
     </div>
 
-    <!-- شاشة تسجيل الدخول -->
+    <!-- تسجيل الدخول -->
     <div class="card login-box" id="loginScreen">
-      <div class="section-title">
-        <span class="accent" id="loginTitle">تسجيل الدخول</span>
-      </div>
+      <div class="section-title"><span class="accent" id="loginTitle">تسجيل الدخول</span></div>
       <div class="error-msg hidden" id="loginError"></div>
       <form id="loginForm">
         <div class="field">
           <label for="accountSelect" id="lblAccount">اختر الحساب</label>
           <select id="accountSelect"></select>
         </div>
-
         <div class="field">
           <label for="passwordInput" id="lblPassword">كلمة السر</label>
           <input type="password" id="passwordInput" required />
         </div>
-
         <button type="submit" class="btn-crimson" style="width: 100%;" id="loginSubmitBtn">دخول</button>
       </form>
     </div>
 
-    <!-- التطبيق الرئيسي بعد الدخول -->
+    <!-- التطبيق الرئيسي -->
     <div class="hidden" id="mainApp">
-      <!-- بطاقة ملخص سريعة قابلة للضغط -->
       <div class="stats-grid" id="statsGrid">
-        <button type="button" class="stat-box active-stat" data-stat-filter="all" id="statCardTotal">
+        <button type="button" class="stat-box active-stat" data-stat-filter="all">
           <div class="num" id="statTotal">0</div>
           <div class="lbl" id="lblStatTotal">إجمالي الحالات</div>
         </button>
-        <button type="button" class="stat-box" data-stat-filter="active" id="statCardActive">
+        <button type="button" class="stat-box" data-stat-filter="active">
           <div class="num" id="statActive">0</div>
           <div class="lbl" id="lblStatActive">الحالات الجارية</div>
         </button>
-        <button type="button" class="stat-box" data-stat-filter="delivered" id="statCardDelivered">
+        <button type="button" class="stat-box" data-stat-filter="delivered">
           <div class="num" id="statDelivered">0</div>
           <div class="lbl" id="lblStatDelivered">الحالات المُسلَّمة</div>
         </button>
-        <button type="button" class="stat-box" data-stat-filter="urgent" id="statCardUrgent">
+        <button type="button" class="stat-box" data-stat-filter="urgent">
           <div class="num" id="statUrgent">0</div>
           <div class="lbl" id="lblStatUrgent">مستعجل</div>
         </button>
-        <button type="button" class="stat-box" data-stat-filter="due" id="statCardDue">
+        <button type="button" class="stat-box" data-stat-filter="due">
           <div class="num" id="statDue">0</div>
           <div class="lbl" id="lblStatDue">مستحق / متأخر التسليم</div>
         </button>
       </div>
 
-      <!-- تنبيهات التصميم -->
       <div class="reminder-banner hidden" id="designAlertBanner">
         <div style="flex: 1; min-width: 240px;">
           <strong style="color: var(--crimson-2);" id="designAlertTitle">⏳ تنبيهات التصميم</strong>
@@ -518,11 +494,10 @@
         </div>
       </div>
 
-      <!-- تنبيه دوري للنسخة الاحتياطية JSON -->
       <div class="reminder-banner hidden" id="backupReminderBanner">
         <div>
           <strong style="color: var(--crimson-2);" id="backupTitle">💾 تذكير النسخة الاحتياطية JSON</strong>
-          <p style="font-size: 0.85rem; color: var(--muted);" id="backupDesc">يُنصح بتصدير نسخة احتياطية JSON لحفظ أرشيف الحالات والأخطاء.</p>
+          <p style="font-size: 0.85rem; color: var(--muted);" id="backupDesc"></p>
         </div>
         <div class="toolbar">
           <button type="button" class="btn-crimson btn-sm" id="backupNowBtn">تصدير الآن</button>
@@ -530,10 +505,9 @@
         </div>
       </div>
 
-      <!-- تنبيه مواعيد التسليم -->
       <div class="reminder-banner hidden" id="deliveryAlertBanner">
         <div style="flex: 1; min-width: 240px;">
-          <strong style="color: var(--crimson-2);" id="deliveryAlertTitle">🔔 تنبيه التسليم (12:00 ظهراً)</strong>
+          <strong style="color: var(--crimson-2);" id="deliveryAlertTitle">🔔 تنبيه التسليم</strong>
           <div class="due-list" id="deliveryAlertList"></div>
         </div>
         <div class="toolbar">
@@ -541,16 +515,15 @@
         </div>
       </div>
 
-      <!-- تذكير وملخص الساعة 10 مساءً -->
       <div class="reminder-banner hidden" id="tenPmBanner">
         <div>
-          <strong style="color: var(--crimson-2);" id="reminderTitle">⏰ تنبيه وملخص الساعة 10:00 مساءً: سجل أخطاء المختبر اليومية</strong>
+          <strong style="color: var(--crimson-2);" id="reminderTitle">⏰ تنبيه الساعة 10:00 مساءً</strong>
           <p style="font-size: 0.85rem; color: var(--muted);" id="reminderDesc"></p>
         </div>
         <button type="button" class="btn-crimson" id="goErrorsBtn">تسجيل خطأ الآن</button>
       </div>
 
-      <!-- لوحة متابعة المصممين -->
+      <!-- لوحة المصممين -->
       <div class="card hidden" id="designersBoardSection">
         <div class="section-title">
           <span class="accent" id="designersBoardTitle">متابعة الحالات التي بين يدي كل مصمم</span>
@@ -559,18 +532,20 @@
         <div class="designers-grid" id="designersGrid"></div>
       </div>
 
-      <!-- إضافة حالة جديدة -->
+      <!-- إضافة حالة جديدة (متاحة للأدمن، الموظف، والمصمم) -->
       <div class="card" id="addCaseSection">
         <div class="section-title">
           <span class="accent" id="addCaseTitle">إضافة حالة جديدة</span>
         </div>
         <div class="error-msg hidden" id="caseFormError"></div>
+        <div class="info-banner hidden" id="patientHistoryNotice"></div>
+
         <form id="caseForm" novalidate>
           <datalist id="doctorsDatalist"></datalist>
           <div class="grid-form">
             <div class="field">
-              <label for="caseCode" id="lblCaseCode">رقم الحالة (تلقائي إذا تُرك فارغاً)</label>
-              <input type="text" id="caseCode" placeholder="تلقائي — مثال: VDA-101" />
+              <label for="caseCode" id="lblCaseCode">رقم الحالة</label>
+              <input type="text" id="caseCode" />
             </div>
             <div class="field">
               <label for="doctorName" id="lblDoctorName">اسم الدكتور *</label>
@@ -585,10 +560,27 @@
               <label for="workType" id="lblWorkType">نوع الشغل</label>
               <select id="workType"></select>
             </div>
+            <div class="field" id="ingotWrap">
+              <label for="ingotType" id="lblIngotType">نوع الإنغوت (E.max)</label>
+              <select id="ingotType">
+                <option value="">—</option>
+                <option value="LT">LT</option>
+                <option value="MT">MT</option>
+                <option value="MO">MO</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="blockType" id="lblBlockType">نوع البلوك</label>
+              <select id="blockType">
+                <option value="3D">3D</option>
+                <option value="SHT">SHT</option>
+                <option value="Germany">Germany</option>
+              </select>
+            </div>
             <div class="field">
               <label for="shadeColor" id="lblShadeColor">اللون</label>
-              <div class="quick-chips" id="quickShadesChips"></div>
-              <input type="text" id="shadeColor" placeholder="مثال: A2 / BL2 / أبيض" />
+              <select id="shadeSelect"></select>
+              <input type="text" id="shadeColor" style="margin-top: 6px;" />
             </div>
             <div class="field" id="designerAssignWrap">
               <label for="designerAssign" id="lblDesignerAssign">المصمم</label>
@@ -622,12 +614,21 @@
             </div>
           </div>
 
-          <div class="field">
-            <label for="caseNotes" id="lblCaseNotes">ملاحظات نصية</label>
-            <textarea id="caseNotes" rows="2" placeholder="أي ملاحظات إضافية على الحالة..."></textarea>
+          <div class="fdi-chart" id="createFdiChart">
+            <div class="fdi-header">
+              <strong id="lblFdiChart">جدول ترقيم الأسنان (FDI 11–48)</strong>
+              <button type="button" class="btn-outline btn-sm" id="clearCreateTeethBtn">مسح الأسنان</button>
+            </div>
+            <div class="fdi-grid" id="createFdiGrid"></div>
+            <div class="fdi-selected-chips" id="createFdiChips"></div>
           </div>
 
-          <button type="submit" class="btn-crimson" id="saveCaseBtn">حفظ الحالة</button>
+          <div class="field">
+            <label for="caseNotes" id="lblCaseNotes">ملاحظات نصية</label>
+            <textarea id="caseNotes" rows="2"></textarea>
+          </div>
+
+          <button type="submit" class="btn-crimson" style="width: 100%; padding: 12px;" id="saveCaseBtn">حفظ الحالة</button>
         </form>
       </div>
 
@@ -645,6 +646,12 @@
           </div>
         </div>
 
+        <div class="filter-row hidden" id="designerTabRow">
+          <button type="button" class="btn-outline btn-sm filter-btn active" data-dtab="active" id="dTabActive">حالاتي الحالية (Design)</button>
+          <button type="button" class="btn-outline btn-sm filter-btn" data-dtab="history" id="dTabHistory">سجل حالاتي السابقة</button>
+          <button type="button" class="btn-outline btn-sm filter-btn" data-dtab="all" id="dTabAll">كل حالاتي</button>
+        </div>
+
         <div class="filter-row" id="casesFilterRow">
           <button type="button" class="btn-outline btn-sm filter-btn active" data-filter="all" id="fltAll">الكل</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="active" id="fltActive">الحالات الجارية</button>
@@ -652,44 +659,43 @@
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="urgent" id="fltUrgent">مستعجل</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="due" id="fltDue">مستحق / متأخر</button>
           <select id="stageFilterSelect" style="padding: 6px 11px; font-size: 0.82rem;"></select>
+          <select id="blockFilterSelect" style="padding: 6px 11px; font-size: 0.82rem;">
+            <option value="all">كل البلوكات</option>
+            <option value="3D">3D</option>
+            <option value="SHT">SHT</option>
+            <option value="Germany">Germany</option>
+          </select>
         </div>
 
         <div class="search-row">
-          <input type="search" id="searchInput" placeholder="ابحث باسم الدكتور أو المريض أو المصمم أو رقم الحالة (عربي أو إنجليزي)..." />
+          <input type="search" id="searchInput" />
         </div>
+        <div class="info-banner hidden" id="searchPatientHistoryBanner"></div>
         <div class="cases-list" id="casesContainer"></div>
       </div>
 
-      <!-- سجل أخطاء المختبر اليومية -->
+      <!-- سجل الأخطاء -->
       <div class="card" id="errorsSection">
         <div class="section-title">
-          <span class="accent" id="errorsTitle">سجل أخطاء المختبر اليومية (10:00 مساءً)</span>
+          <span class="accent" id="errorsTitle">سجل أخطاء المختبر اليومية</span>
           <button type="button" class="btn-outline btn-sm" id="clearErrorsBtn">مسح سجل الأخطاء</button>
         </div>
         <form id="errorForm">
           <div class="grid-form">
-            <div class="field">
-              <label for="errCaseId" id="lblErrCaseId">رقم الحالة المرتبطة (اختياري)</label>
-              <input type="text" id="errCaseId" placeholder="اختياري — مثال: VDA-101" />
-            </div>
-            <div class="field">
-              <label for="errDesc" id="lblErrDesc">وصف الخطأ *</label>
-              <input type="text" id="errDesc" required />
-            </div>
-            <div class="field">
-              <label for="errFix" id="lblErrFix">طريقة تفاديه *</label>
-              <input type="text" id="errFix" required />
-            </div>
+            <div class="field"><label for="errCaseId" id="lblErrCaseId">رقم الحالة</label><input type="text" id="errCaseId" /></div>
+            <div class="field"><label for="errDesc" id="lblErrDesc">وصف الخطأ *</label><input type="text" id="errDesc" required /></div>
+            <div class="field"><label for="errFix" id="lblErrFix">طريقة تفاديه *</label><input type="text" id="errFix" required /></div>
           </div>
           <button type="submit" class="btn-crimson" id="addErrorBtn">إضافة إلى سجل الأخطاء</button>
         </form>
         <div id="errorsList"></div>
       </div>
 
-      <!-- قسم إدارة كلمات السر -->
+      <!-- إدارة كلمات السر -->
       <div class="card hidden" id="adminPasswordSection">
         <div class="section-title">
           <span class="accent" id="pwdSectionTitle">إدارة كلمات السر (للأدمن فقط)</span>
+          <button type="button" class="btn-crimson btn-sm" id="resetDefaultAdminPwdBtn">استعادة كلمة السر الأساسية</button>
         </div>
         <form id="passwordForm">
           <div class="grid-form">
@@ -740,24 +746,44 @@
       { id: "inlay", ar: "إنلاي", en: "Inlay" }
     ];
 
-    const PRESET_SHADES = ["A1", "A2", "A3", "B1", "B2", "BL1", "BL2", "BL3", "OM1", "أبيض"];
+    const ORDERED_SHADES = [
+      "B1", "A1", "A2", "A3", "A3.5", "A4",
+      "BL1", "BL2", "BL3", "BL4",
+      "B2", "B3", "B4",
+      "C1", "C2", "C3", "C4",
+      "D2", "D3", "D4",
+      "OM1", "أبيض"
+    ];
+
+    const FDI_UPPER = ["18","17","16","15","14","13","12","11","21","22","23","24","25","26","27","28"];
+    const FDI_LOWER = ["48","47","46","45","44","43","42","41","31","32","33","34","35","36","37","38"];
 
     const BASE_STAGES = [
       { id: "design", ar: "ديزاين", en: "Design" },
       { id: "print_model", ar: "طبع موديل", en: "Print Model" },
-      { id: "proof_resin", ar: "بروفيت ريزين", en: "Proof Resin" },
+      { id: "proof_resin", ar: "تجربة ريزين", en: "Proof Resin" },
       { id: "milling", ar: "الحفر", en: "Milling" },
       { id: "ceramic", ar: "السيراميك", en: "Ceramic" },
       { id: "delivery", ar: "التسليم", en: "Delivery" }
     ];
 
-    const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+    const DEFAULT_PASSWORDS = {
+      admin: "VDA-Admin-2026",
+      staff: "VDA-Staff-2026",
+      designer_1: "VDA-Lama-2026",
+      designer_2: "VDA-Duaa-2026",
+      designer_3: "VDA-Yazan-2026",
+      designer_4: "VDA-Waseem-2026",
+      designer_5: "VDA-Diaa-2026",
+      designer_6: "VDA-D6-2026",
+      designer_7: "VDA-D7-2026"
+    };
 
+    const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
     function isSessionValid(session) {
       if (!session || !session.role || !session.accountKey) return false;
       const loginAt = Number(session.loginAt || 0);
-      if (!loginAt) return false;
-      return (Date.now() - loginAt) <= SESSION_MAX_AGE_MS;
+      return loginAt > 0 && (Date.now() - loginAt) <= SESSION_MAX_AGE_MS;
     }
 
     function generateUniqueId(prefix = "id") {
@@ -767,23 +793,13 @@
     function generateNextCaseCode(cases) {
       let maxNum = 100;
       (cases || []).forEach((c) => {
-        const match = String(c?.code || "").trim().match(/(\d+)$/);
-        if (match) {
-          const val = parseInt(match[1], 10);
+        const m = String(c?.code || "").trim().match(/(\d+)$/);
+        if (m) {
+          const val = parseInt(m[1], 10);
           if (!Number.isNaN(val) && val > maxNum) maxNum = val;
         }
       });
       return `VDA-${maxNum + 1}`;
-    }
-
-    function getStagesForImpression(_impressionType) {
-      return BASE_STAGES;
-    }
-
-    function formatWorkType(workVal) {
-      if (!workVal) return "—";
-      const found = WORK_TYPES.find((w) => w.id === workVal || w.ar === workVal || w.en.toLowerCase() === String(workVal).toLowerCase());
-      return found ? found[state.lang] : workVal;
     }
 
     const I18N = {
@@ -801,41 +817,47 @@
         lblStatDelivered: "الحالات المُسلَّمة",
         lblStatUrgent: "مستعجل",
         lblStatDue: "مستحق / متأخر التسليم",
-        designAlertTitleDesigner: "⏳ تنبيه التصميم: حالات تجاوزت 24 ساعة ولم يُنهَ تصميمها",
-        designAlertTitleStaff: "⚠️ تنبيه متابعة التصميم: حالات في الديزاين منذ أكثر من 48 ساعة دون عمل",
-        designOver24h: "تجاوزت 24 ساعة في التصميم",
-        designOver48h: "أكثر من 48 ساعة في التصميم بدون تحديث",
+        designAlertTitleDesigner: "⏳ تنبيه التصميم: حالات تجاوزت 24 ساعة",
+        designAlertTitleStaff: "⚠️ تنبيه متابعة التصميم: حالات في الديزاين منذ 48 ساعة+",
+        designOver24h: "تجاوزت 24 ساعة",
+        designOver48h: "48 ساعة+ بدون تحديث",
         designerReceivedBtn: "1. استلمت الحالة",
         designerDoneBtn: "2. خلّصت الديزاين",
-        designerReceivedStatus: "تم استلام الحالة للتصميم",
+        designerReceivedStatus: "تم الاستلام",
         designerDoneStatus: "تم إنهاء الديزاين",
         designerReceivedLog: "المصمم استلم الحالة",
         designerDoneLog: "المصمم أنهى التصميم (انتقلت إلى طبع موديل)",
         backupTitle: "💾 تذكير النسخة الاحتياطية JSON",
-        backupDesc: "مرّ وقت أو أضيفت حالات جديدة — صدّر نسخة احتياطية JSON لحفظ بياناتك بأمان.",
+        backupDesc: "صدّر نسخة احتياطية JSON لحفظ أرشيف الحالات والأخطاء.",
         backupNowBtn: "تصدير الآن",
         dismissBackupBtn: "تذكيري لاحقاً",
-        deliveryAlertTitle: "🔔 تنبيه التسليم: حالات لم تُسلَّم بعد (تنبيه الساعة 12:00 ظهراً)",
+        deliveryAlertTitle: "🔔 تنبيه التسليم",
         snoozeDeliveryBtn: "تأجيل اليوم",
         dueTodayAfterNoon: "موعد تسليمها اليوم (بعد 12:00 ظهراً)",
         dueTodayMorning: "موعد تسليمها اليوم",
-        overdueDelivery: "تجاوزت تاريخ التسليم",
+        overdueDelivery: "متأخرة عن موعد التسليم",
         markDeliveredBtn: "تم التسليم",
-        reminderTitle: "⏰ تنبيه وملخص الساعة 10:00 مساءً: سجل أخطاء المختبر اليومية",
+        reminderTitle: "⏰ تنبيه الساعة 10:00 مساءً: سجل أخطاء المختبر",
         reminderDescPrefix: "أخطاء اليوم المسجّلة: ",
         reminderDescSuffix: " — راجع وسجّل أي خطأ قبل نهاية اليوم.",
         goErrorsBtn: "تسجيل خطأ الآن",
-        designersBoardTitle: "متابعة الحالات التي بين يدي كل مصمم",
+        designersBoardTitle: "متابعة الحالات التي بين يدي كل مصمم (اضغط لعرض حالاته)",
         clearDesignerFilterBtn: "عرض كل المصممين",
         activeCasesShort: "جارية",
+        dTabActive: "حالاتي الحالية (Design)",
+        dTabHistory: "سجل حالاتي السابقة",
+        dTabAll: "كل حالاتي",
         addCaseTitle: "إضافة حالة جديدة",
         lblCaseCode: "رقم الحالة (تلقائي إذا تُرك فارغاً)",
         caseCodePlaceholder: "تلقائي — مثال: VDA-101",
         lblDoctorName: "اسم الدكتور *",
         lblPatientName: "اسم المريض",
         lblWorkType: "نوع الشغل",
-        lblShadeColor: "اللون",
-        shadePlaceholder: "مثال: A2 / BL2 / أبيض أو اختر من الأعلى",
+        lblIngotType: "نوع الإنغوت (E.max)",
+        lblBlockType: "نوع البلوك",
+        lblShadeColor: "اللون (قائمة أو مخصص)",
+        shadePlaceholder: "أو اكتب لوناً مخصصاً...",
+        customShadeOption: "لون مخصص / كتابة يدوية",
         lblDesignerAssign: "المصمم",
         lblImpressionType: "نوع القياس",
         optPhysical: "فيزيك (Physical)",
@@ -846,33 +868,38 @@
         lblPriority: "الأولوية",
         optNormal: "عادي",
         optUrgent: "مستعجل",
+        lblFdiChart: "جدول ترقيم الأسنان الحديث (FDI 11–48 — اضغط لإضاءة الأسنان)",
+        clearTeethBtn: "مسح الأسنان",
         lblCaseNotes: "ملاحظات نصية",
-        notesPlaceholder: "أي ملاحظات إضافية على الحالة...",
+        notesPlaceholder: "أي ملاحظات إضافية...",
         saveCaseBtn: "حفظ الحالة",
         missingDoctorName: "يرجى إدخال اسم الدكتور قبل حفظ الحالة.",
         casesListTitle: "الحالات وخريطة المراحل التسلسلية",
-        designerCasesListTitle: "حالاتك في التصميم",
+        designerCasesListTitle: "حالاتي في المختبر",
         fltAll: "الكل",
-        fltActive: "الحالات الجارية",
+        fltActive: "الجارية",
         fltDelivered: "المُسلَّمة",
         fltUrgent: "مستعجل",
         fltDue: "مستحق / متأخر",
         allStagesOption: "كل المراحل",
-        exportBtn: "تصدير أرشيف JSON",
-        importBtn: "استيراد أرشيف",
+        exportBtn: "تصدير JSON",
+        importBtn: "استيراد JSON",
         importSuccess: "تم استيراد الأرشيف بنجاح.",
         importError: "ملف الأرشيف غير صالح.",
-        searchPlaceholder: "ابحث باسم الدكتور أو المريض أو المصمم أو رقم الحالة (عربي أو إنجليزي)...",
-        errorsTitle: "سجل أخطاء المختبر اليومية (10:00 مساءً)",
+        searchPlaceholder: "ابحث باسم المصمم، الدكتور، المريض، رقم الحالة، البلوك، أو السن...",
+        errorsTitle: "سجل أخطاء المختبر اليومية",
         clearErrorsBtn: "مسح سجل الأخطاء",
         confirmClearErrors: "هل تريد مسح سجل الأخطاء بالكامل؟",
         deleteErrorBtn: "حذف",
-        lblErrCaseId: "رقم الحالة المرتبطة (اختياري)",
-        errCasePlaceholder: "اختياري — مثال: VDA-101",
+        lblErrCaseId: "رقم الحالة (اختياري)",
+        errCasePlaceholder: "مثال: VDA-101",
         lblErrDesc: "وصف الخطأ *",
         lblErrFix: "طريقة تفاديه *",
         addErrorBtn: "إضافة إلى سجل الأخطاء",
         pwdSectionTitle: "إدارة كلمات السر (للأدمن فقط)",
+        resetDefaultAdminPwdBtn: "استعادة كلمة السر الأساسية",
+        confirmResetAdminPwd: "هل تريد استعادة كلمة سر الأدمن الأساسية (VDA-Admin-2026) ورفعها للسحابة؟",
+        adminPwdResetDone: "تمت استعادة كلمة سر الأدمن الأساسية (VDA-Admin-2026) ومزامنتها.",
         lblPwdAdmin: "كلمة سر الأدمن",
         lblPwdStaff: "كلمة سر موظف المختبر",
         lblPwdDesigner1: "كلمة سر Lama",
@@ -883,20 +910,23 @@
         lblPwdDesigner6: "كلمة سر Designer 6",
         lblPwdDesigner7: "كلمة سر Designer 7",
         savePwdBtn: "حفظ كلمات السر",
-        pwdSaved: "تم تحديث كلمات السر بنجاح.",
+        pwdSaved: "تم تحديث كلمات السر ومزامنتها.",
         noCases: "لا توجد حالات مطابقة للعرض.",
         untitledCase: "حالة بدون رقم",
         doctor: "الدكتور",
         patient: "المريض",
         work: "الشغل",
+        ingot: "الإنغوت",
+        block: "البلوك",
         color: "اللون",
         designer: "المصمم",
         impression: "القياس",
         physicalShort: "فيزيك",
         digitalShort: "ديجيتال",
-        entryDateShort: "تاريخ الدخول",
-        deliveryDateShort: "تاريخ التسليم",
+        entryDateShort: "الدخول",
+        deliveryDateShort: "التسليم",
         stageAgeLabel: "في المرحلة منذ",
+        teethLabel: "الأسنان",
         notesLabel: "ملاحظات",
         urgent: "مستعجل",
         normal: "عادي",
@@ -906,7 +936,7 @@
         cancelEditBtn: "إلغاء",
         confirmDelete: "هل أنت متأكد من حذف هذه الحالة؟",
         caseUpdatedLog: "تم تعديل بيانات الحالة",
-        historyBtn: "السجل / التاريخ",
+        historyBtn: "السجل",
         errorCase: "رقم الحالة",
         errorFix: "التفادي",
         pipelineTitle: "مسار التنفيذ التسلسلي (اضغط على أي مرحلة لتحديثها)",
@@ -926,41 +956,47 @@
         lblStatDelivered: "Delivered Cases",
         lblStatUrgent: "Urgent",
         lblStatDue: "Due / Overdue",
-        designAlertTitleDesigner: "⏳ Design Alert: Cases past 24h without completion",
-        designAlertTitleStaff: "⚠️ Design Follow-up: Cases in Design for 48h+ without update",
-        designOver24h: "Over 24h in Design",
-        designOver48h: "Over 48h in Design without activity",
+        designAlertTitleDesigner: "⏳ Design Alert: Cases past 24h",
+        designAlertTitleStaff: "⚠️ Design Follow-up: Cases in Design 48h+",
+        designOver24h: "Over 24h",
+        designOver48h: "48h+ no update",
         designerReceivedBtn: "1. Received Case",
         designerDoneBtn: "2. Design Completed",
-        designerReceivedStatus: "Received for Design",
+        designerReceivedStatus: "Received",
         designerDoneStatus: "Design Completed",
         designerReceivedLog: "Designer received the case",
         designerDoneLog: "Designer completed design (moved to Print Model)",
         backupTitle: "💾 JSON Backup Reminder",
-        backupDesc: "Export a JSON archive to keep your cases and error log safely backed up.",
+        backupDesc: "Export a JSON archive to keep your cases safely backed up.",
         backupNowBtn: "Export Now",
         dismissBackupBtn: "Remind Later",
-        deliveryAlertTitle: "🔔 Delivery Alert: Undelivered Cases (12:00 PM Reminder)",
+        deliveryAlertTitle: "🔔 Delivery Alert",
         snoozeDeliveryBtn: "Snooze Today",
         dueTodayAfterNoon: "Due today (past 12:00 PM)",
         dueTodayMorning: "Due today",
         overdueDelivery: "Past delivery date",
         markDeliveredBtn: "Mark Delivered",
-        reminderTitle: "⏰ 10:00 PM Summary & Reminder: Daily Lab Error Log",
+        reminderTitle: "⏰ 10:00 PM Reminder: Daily Error Log",
         reminderDescPrefix: "Errors logged today: ",
-        reminderDescSuffix: " — Review and log any errors before end of day.",
+        reminderDescSuffix: " — Review before end of day.",
         goErrorsBtn: "Log Error Now",
-        designersBoardTitle: "Active Workload by Designer",
+        designersBoardTitle: "Workload by Designer (Tap to view cases)",
         clearDesignerFilterBtn: "Show All Designers",
         activeCasesShort: "active",
+        dTabActive: "Active (Design)",
+        dTabHistory: "Past Cases",
+        dTabAll: "All My Cases",
         addCaseTitle: "Add New Case",
         lblCaseCode: "Case Number (Auto if blank)",
         caseCodePlaceholder: "Auto — e.g. VDA-101",
         lblDoctorName: "Doctor Name *",
         lblPatientName: "Patient Name",
         lblWorkType: "Work Type",
-        lblShadeColor: "Color / Shade",
-        shadePlaceholder: "e.g. A2 / BL2 / White or tap above",
+        lblIngotType: "Ingot Type (E.max)",
+        lblBlockType: "Block Type",
+        lblShadeColor: "Shade (Dropdown or Custom)",
+        shadePlaceholder: "Or type custom shade...",
+        customShadeOption: "Custom / Manual entry",
         lblDesignerAssign: "Designer",
         lblImpressionType: "Impression Type",
         optPhysical: "Physical",
@@ -971,33 +1007,38 @@
         lblPriority: "Priority",
         optNormal: "Normal",
         optUrgent: "Urgent",
+        lblFdiChart: "FDI Tooth Chart (11–48 — Tap to highlight)",
+        clearTeethBtn: "Clear Teeth",
         lblCaseNotes: "Text Notes",
-        notesPlaceholder: "Any additional notes for this case...",
+        notesPlaceholder: "Additional notes...",
         saveCaseBtn: "Save Case",
-        missingDoctorName: "Please enter the doctor name before saving the case.",
+        missingDoctorName: "Please enter the doctor name before saving.",
         casesListTitle: "Cases & Sequential Stage Map",
-        designerCasesListTitle: "Your Design Cases",
+        designerCasesListTitle: "My Lab Cases",
         fltAll: "All",
         fltActive: "Active",
         fltDelivered: "Delivered",
         fltUrgent: "Urgent",
         fltDue: "Due / Overdue",
         allStagesOption: "All Stages",
-        exportBtn: "Export JSON Archive",
-        importBtn: "Import Archive",
+        exportBtn: "Export JSON",
+        importBtn: "Import JSON",
         importSuccess: "Archive imported successfully.",
         importError: "Invalid archive file.",
-        searchPlaceholder: "Search doctor, patient, designer, or case # (Arabic or English)...",
-        errorsTitle: "Daily Lab Error Log (10:00 PM)",
+        searchPlaceholder: "Search designer, doctor, patient, case #, block, or tooth...",
+        errorsTitle: "Daily Lab Error Log",
         clearErrorsBtn: "Clear Error Log",
         confirmClearErrors: "Clear the entire error log?",
         deleteErrorBtn: "Delete",
-        lblErrCaseId: "Linked Case Number (Optional)",
-        errCasePlaceholder: "Optional — e.g. VDA-101",
+        lblErrCaseId: "Linked Case #",
+        errCasePlaceholder: "e.g. VDA-101",
         lblErrDesc: "Error Description *",
         lblErrFix: "How to Avoid *",
         addErrorBtn: "Add to Error Log",
         pwdSectionTitle: "Password Management (Admin Only)",
+        resetDefaultAdminPwdBtn: "Reset Default Admin Password",
+        confirmResetAdminPwd: "Reset Admin password to default (VDA-Admin-2026) and sync to cloud?",
+        adminPwdResetDone: "Admin password reset to VDA-Admin-2026 and synced.",
         lblPwdAdmin: "Admin Password",
         lblPwdStaff: "Lab Staff Password",
         lblPwdDesigner1: "Lama Password",
@@ -1008,58 +1049,49 @@
         lblPwdDesigner6: "Designer 6 Password",
         lblPwdDesigner7: "Designer 7 Password",
         savePwdBtn: "Save Passwords",
-        pwdSaved: "Passwords updated successfully.",
+        pwdSaved: "Passwords updated and synced.",
         noCases: "No matching cases to display.",
         untitledCase: "Unnumbered Case",
         doctor: "Doctor",
         patient: "Patient",
         work: "Work",
-        color: "Color",
+        ingot: "Ingot",
+        block: "Block",
+        color: "Shade",
         designer: "Designer",
         impression: "Impression",
         physicalShort: "Physical",
         digitalShort: "Digital",
-        entryDateShort: "Entry Date",
-        deliveryDateShort: "Delivery Date",
-        stageAgeLabel: "In stage since",
+        entryDateShort: "Entry",
+        deliveryDateShort: "Delivery",
+        stageAgeLabel: "In stage",
+        teethLabel: "Teeth",
         notesLabel: "Notes",
         urgent: "Urgent",
         normal: "Normal",
         editBtn: "Edit",
         deleteBtn: "Delete",
-        saveEditBtn: "Save Changes",
+        saveEditBtn: "Save",
         cancelEditBtn: "Cancel",
-        confirmDelete: "Are you sure you want to delete this case?",
-        caseUpdatedLog: "Case details edited",
+        confirmDelete: "Delete this case?",
+        caseUpdatedLog: "Case updated",
         historyBtn: "History",
         errorCase: "Case #",
         errorFix: "Prevention",
-        pipelineTitle: "Sequential Workflow Map (Click a stage to update)",
+        pipelineTitle: "Sequential Workflow Map (Tap stage to update)",
         currentStageLabel: "Current Stage"
       }
     };
 
     const STORAGE_KEYS = {
-      theme: "vda_theme_v11",
-      lang: "vda_lang_v11",
-      passwords: "vda_passwords_v11",
-      cases: "vda_cases_v11",
-      errors: "vda_errors_v11",
-      session: "vda_session_v11",
-      snoozedDay: "vda_delivery_snoozed_v11",
-      backupMeta: "vda_backup_meta_v11"
-    };
-
-    const DEFAULT_PASSWORDS = {
-      admin: "VDA-Admin-2026",
-      staff: "VDA-Staff-2026",
-      designer_1: "VDA-Lama-2026",
-      designer_2: "VDA-Duaa-2026",
-      designer_3: "VDA-Yazan-2026",
-      designer_4: "VDA-Waseem-2026",
-      designer_5: "VDA-Diaa-2026",
-      designer_6: "VDA-D6-2026",
-      designer_7: "VDA-D7-2026"
+      theme: "vda_theme_v12",
+      lang: "vda_lang_v12",
+      passwords: "vda_passwords_v12",
+      cases: "vda_cases_v12",
+      errors: "vda_errors_v12",
+      session: "vda_session_v12",
+      snoozedDay: "vda_delivery_snoozed_v12",
+      backupMeta: "vda_backup_meta_v12"
     };
 
     function sanitizePasswords(raw) {
@@ -1071,24 +1103,27 @@
         designer_2: p.designer_2 || p.designer || DEFAULT_PASSWORDS.designer_2,
         designer_3: p.designer_3 || p.designer || DEFAULT_PASSWORDS.designer_3,
         designer_4: p.designer_4 || p.designer || DEFAULT_PASSWORDS.designer_4,
-        designer_5: p.designer_5 || DEFAULT_PASSWORDS.designer_5,
-        designer_6: p.designer_6 || DEFAULT_PASSWORDS.designer_6,
-        designer_7: p.designer_7 || DEFAULT_PASSWORDS.designer_7
+        designer_5: p.designer_5 || p.designer || DEFAULT_PASSWORDS.designer_5,
+        designer_6: p.designer_6 || p.designer || DEFAULT_PASSWORDS.designer_6,
+        designer_7: p.designer_7 || p.designer || DEFAULT_PASSWORDS.designer_7
       };
     }
 
     function sanitizeCases(rawCases) {
       if (!Array.isArray(rawCases)) return [];
-      const seenIds = new Set();
+      const seen = new Set();
       return rawCases.map((item, idx) => {
         let id = String(item?.id || "").trim();
-        if (!id || seenIds.has(id)) id = `${generateUniqueId("case")}_${idx}`;
-        seenIds.add(id);
-        const normalizedStage = item?.stage === "glaze" ? "delivery" : item?.stage;
+        if (!id || seen.has(id)) id = `${generateUniqueId("case")}_${idx}`;
+        seen.add(id);
+        const stage = item?.stage === "glaze" ? "delivery" : (item?.stage || "design");
         return {
           ...item,
           id,
-          stage: normalizedStage,
+          stage,
+          blockType: item?.blockType || "3D",
+          ingotType: item?.ingotType || "",
+          teeth: Array.isArray(item?.teeth) ? item.teeth.map(String) : [],
           designStatus: item?.designStatus || "",
           createdAt: Number(item?.createdAt) || Date.now() - idx * 1000,
           stageEnteredAt: Number(item?.stageEnteredAt) || Number(item?.createdAt) || Date.now()
@@ -1098,11 +1133,11 @@
 
     function sanitizeErrors(rawErrors) {
       if (!Array.isArray(rawErrors)) return [];
-      const seenIds = new Set();
+      const seen = new Set();
       return rawErrors.map((item, idx) => {
         let id = String(item?.id || "").trim();
-        if (!id || seenIds.has(id)) id = `${generateUniqueId("err")}_${idx}`;
-        seenIds.add(id);
+        if (!id || seen.has(id)) id = `${generateUniqueId("err")}_${idx}`;
+        seen.add(id);
         return { ...item, id };
       });
     }
@@ -1121,9 +1156,7 @@
           session: validSession,
           snoozedDay: localStorage.getItem(STORAGE_KEYS.snoozedDay) || "",
           backupMeta: JSON.parse(localStorage.getItem(STORAGE_KEYS.backupMeta) || "null") || {
-            lastExportAt: Date.now(),
-            lastExportCount: 0,
-            dismissedAtCount: null
+            lastExportAt: Date.now(), lastExportCount: 0, dismissedAtCount: null
           }
         };
       },
@@ -1140,141 +1173,181 @@
       }
     };
 
-    let state = {
+    window.DataStore = DataStore;
+    window.sanitizePasswords = sanitizePasswords;
+    window.sanitizeCases = sanitizeCases;
+    window.sanitizeErrors = sanitizeErrors;
+
+    window.state = {
       ...DataStore.load(),
       statusFilter: "all",
       stageFilter: "all",
+      blockFilter: "all",
       designerFilter: "",
+      designerTab: "active",
+      draftTeeth: [],
+      editTeethMap: {},
       openHistoryIds: {},
       editingCaseId: null
     };
+    const state = window.state;
 
-    function persistAll() {
+    function persistAll(syncCloud = true) {
       DataStore.save(state);
-      if (typeof window.__vdaOnLocalPersist === "function") {
+      if (syncCloud && typeof window.__vdaOnLocalPersist === "function") {
         window.__vdaOnLocalPersist();
       }
     }
+    window.persistAll = persistAll;
 
     function t(key) { return I18N[state.lang][key]; }
-
-    function getLocalDateStr(dateObj = new Date()) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-
-    function formatStageDuration(stageEnteredAt) {
-      if (!stageEnteredAt) return "—";
-      const diffMs = Math.max(0, Date.now() - Number(stageEnteredAt));
-      const mins = Math.floor(diffMs / 60000);
+    function getLocalDateStr(dateObj = new Date()) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`;
+    }
+    function formatWorkType(val) {
+      if (!val) return "—";
+      const found = WORK_TYPES.find((w) => w.id === val || w.ar === val || w.en.toLowerCase() === String(val).toLowerCase());
+      return found ? found[state.lang] : val;
+    }
+    function formatStageDuration(ms) {
+      if (!ms) return "—";
+      const mins = Math.floor(Math.max(0, Date.now() - Number(ms)) / 60000);
       if (mins < 60) return state.lang === "ar" ? `${mins} دقيقة` : `${mins}m`;
       const hrs = Math.floor(mins / 60);
       if (hrs < 24) return state.lang === "ar" ? `${hrs} ساعة` : `${hrs}h`;
-      const days = Math.floor(hrs / 24);
-      return state.lang === "ar" ? `${days} يوم` : `${days}d`;
+      return state.lang === "ar" ? `${Math.floor(hrs / 24)} يوم` : `${Math.floor(hrs / 24)}d`;
     }
-
     function getDesignHours(c) {
       if (c.stage !== "design") return 0;
-      const since = Number(c.stageEnteredAt || c.createdAt || Date.now());
-      return (Date.now() - since) / (1000 * 60 * 60);
+      return (Date.now() - Number(c.stageEnteredAt || c.createdAt || Date.now())) / 3600000;
     }
-
-    function syncFilterControlsUI() {
-      document.querySelectorAll(".filter-btn").forEach((b) => {
-        b.classList.toggle("active", (b.getAttribute("data-filter") || "all") === state.statusFilter);
-      });
-      document.querySelectorAll(".stat-box").forEach((box) => {
-        box.classList.toggle("active-stat", (box.getAttribute("data-stat-filter") || "all") === state.statusFilter);
-      });
-    }
-
-    function applyFilterAndScroll(filterKey, shouldScroll = true) {
-      state.statusFilter = filterKey || "all";
-      state.stageFilter = "all";
-      const stageSel = document.getElementById("stageFilterSelect");
-      if (stageSel) stageSel.value = "all";
-      syncFilterControlsUI();
-      renderCases();
-      if (shouldScroll) {
-        document.getElementById("casesSectionCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    function checkDesignAlerts() {
-      const banner = document.getElementById("designAlertBanner");
-      const titleEl = document.getElementById("designAlertTitle");
-      const listEl = document.getElementById("designAlertList");
-      if (!state.session) return banner.classList.add("hidden");
-
-      const isDesigner = state.session.role === "designer";
-      const thresholdHours = isDesigner ? 24 : 48;
-      const flagged = getScopedCasesByRole()
-        .map((c) => ({ c, hrs: getDesignHours(c) }))
-        .filter((x) => x.c.stage === "design" && x.hrs >= thresholdHours);
-
-      if (!flagged.length) return banner.classList.add("hidden");
-      titleEl.textContent = isDesigner ? t("designAlertTitleDesigner") : t("designAlertTitleStaff");
-      banner.classList.remove("hidden");
-      listEl.innerHTML = flagged.map(({ c, hrs }) => {
-        const title = c.code ? `#${escapeHtml(c.code)}` : escapeHtml(c.patient || c.doctor);
-        const label = isDesigner ? t("designOver24h") : t("designOver48h");
-        return `<div><strong>${title}</strong> — ${escapeHtml(c.designer || "—")} (${escapeHtml(c.doctor || "—")}) — <em>${label} (${Math.floor(hrs)}h)</em></div>`;
-      }).join("");
-    }
-
     function evaluateDeliveryStatus(c, now = new Date()) {
       if (!c.deliveryDate || c.stage === "delivery") return null;
-      const todayStr = getLocalDateStr(now);
-      if (c.deliveryDate < todayStr) return { kind: "overdue", label: t("overdueDelivery") };
-      if (c.deliveryDate === todayStr) {
-        return now.getHours() >= 12
-          ? { kind: "noon_due", label: t("dueTodayAfterNoon") }
-          : { kind: "today_due", label: t("dueTodayMorning") };
-      }
+      const today = getLocalDateStr(now);
+      if (c.deliveryDate < today) return { kind: "overdue", label: t("overdueDelivery") };
+      if (c.deliveryDate === today) return { kind: "today", label: now.getHours() >= 12 ? t("dueTodayAfterNoon") : t("dueTodayMorning") };
       return null;
     }
 
-    function checkBackupReminder() {
-      const banner = document.getElementById("backupReminderBanner");
-      if (!state.session || state.session.role === "designer") return banner.classList.add("hidden");
-      const totalCases = state.cases.length;
-      const addedSinceExport = totalCases - (state.backupMeta.lastExportCount || 0);
-      const daysSinceExport = (Date.now() - (state.backupMeta.lastExportAt || Date.now())) / (1000 * 60 * 60 * 24);
-      const needsBackup = addedSinceExport >= 25 || daysSinceExport >= 30;
-      const dismissedForCurrentCount = state.backupMeta.dismissedAtCount === totalCases;
-      banner.classList.toggle("hidden", !(needsBackup && !dismissedForCurrentCount));
-    }
-
-    function checkDeliveryAlerts() {
-      const banner = document.getElementById("deliveryAlertBanner");
-      const listEl = document.getElementById("deliveryAlertList");
-      if (!state.session || state.session.role === "designer") return banner.classList.add("hidden");
-
-      const now = new Date();
-      if (state.snoozedDay === getLocalDateStr(now)) return banner.classList.add("hidden");
-
-      const alertItems = getScopedCasesByRole()
-        .map((c) => ({ c, status: evaluateDeliveryStatus(c, now) }))
-        .filter((x) => Boolean(x.status));
-
-      if (!alertItems.length) return banner.classList.add("hidden");
-      banner.classList.remove("hidden");
-      listEl.innerHTML = alertItems.map(({ c, status }) => {
-        const title = c.code ? `#${escapeHtml(c.code)}` : escapeHtml(c.patient || c.doctor);
-        return `<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;"><span><strong>${title}</strong> — ${escapeHtml(c.patient || "—")} (${escapeHtml(c.doctor)}) — <em>${escapeHtml(status.label)} (${escapeHtml(c.deliveryDate)})</em></span><button type="button" class="btn-crimson btn-sm" onclick="setCaseStage('${c.id}', 'delivery')">${t("markDeliveredBtn")}</button></div>`;
+    function buildFdiGridHtml(selectedList, onToggleFnName, argPrefix = "") {
+      const set = new Set((selectedList || []).map(String));
+      const renderRow = (teeth, isUpper) => teeth.map((num, idx) => {
+        const cls = [
+          "fdi-tooth",
+          set.has(num) ? "active" : "",
+          idx === 7 ? "q-sep-right" : "",
+          isUpper ? "row-sep-top" : ""
+        ].filter(Boolean).join(" ");
+        const call = argPrefix ? `${onToggleFnName}('${argPrefix}', '${num}')` : `${onToggleFnName}('${num}')`;
+        return `<button type="button" class="${cls}" onclick="${call}">${num}</button>`;
       }).join("");
+      return renderRow(FDI_UPPER, true) + renderRow(FDI_LOWER, false);
     }
 
-    function checkTenPmReminder() {
-      const banner = document.getElementById("tenPmBanner");
-      if (!state.session || state.session.role === "designer") return banner.classList.add("hidden");
+    function renderCreateFdiChart() {
+      document.getElementById("createFdiGrid").innerHTML = buildFdiGridHtml(state.draftTeeth, "toggleDraftTooth");
+      const chips = document.getElementById("createFdiChips");
+      chips.innerHTML = state.draftTeeth.length
+        ? state.draftTeeth.map((num) => `<span class="tooth-pill">${escapeHtml(num)}</span>`).join("")
+        : `<span style="color: var(--muted);">—</span>`;
+    }
+
+    window.toggleDraftTooth = function (tooth) {
+      const idx = state.draftTeeth.indexOf(tooth);
+      if (idx >= 0) state.draftTeeth.splice(idx, 1);
+      else state.draftTeeth.push(tooth);
+      renderCreateFdiChart();
+    };
+
+    window.toggleEditTooth = function (caseId, tooth) {
+      const arr = Array.isArray(state.editTeethMap[caseId]) ? [...state.editTeethMap[caseId]] : [];
+      const idx = arr.indexOf(tooth);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(tooth);
+      state.editTeethMap[caseId] = arr;
+      renderCases();
+    };
+
+    function syncIngotVisibility() {
+      const workVal = document.getElementById("workType").value;
+      const ingotWrap = document.getElementById("ingotWrap");
+      ingotWrap.classList.toggle("hidden", workVal !== "emax");
+      if (workVal !== "emax") document.getElementById("ingotType").value = "";
+    }
+
+    function refreshShadeSelect() {
+      const sel = document.getElementById("shadeSelect");
+      const input = document.getElementById("shadeColor");
+      const currentVal = input.value.trim();
+      const matched = ORDERED_SHADES.includes(currentVal);
+      sel.innerHTML =
+        ORDERED_SHADES.map((s) => `<option value="${s}" ${currentVal === s ? "selected" : ""}>${s}</option>`).join("") +
+        `<option value="__custom__" ${!matched && currentVal ? "selected" : ""}>${t("customShadeOption")}</option>`;
+      if (!currentVal) input.value = ORDERED_SHADES[0];
+    }
+
+    function updatePatientHistoryNotice() {
+      const notice = document.getElementById("patientHistoryNotice");
+      const name = document.getElementById("patientName").value.trim().toLowerCase();
+      if (!name || name.length < 2) { notice.classList.add("hidden"); return; }
+      const matches = state.cases.filter((c) => (c.patient || "").trim().toLowerCase().includes(name));
+      if (!matches.length) { notice.classList.add("hidden"); return; }
+      const summary = matches.slice(0, 3).map((m) => `#${m.code || "—"} (${formatWorkType(m.work)} / ${m.color || "—"})`).join("، ");
+      notice.textContent = state.lang === "ar"
+        ? `سبق العمل لهذا المريض (${matches.length} حالات): ${summary}`
+        : `Previous cases for this patient (${matches.length}): ${summary}`;
+      notice.classList.remove("hidden");
+    }
+
+    function getScopedCasesByRole() {
+      if (!state.session) return [];
+      return state.cases.filter((c) => state.session.role === "designer"
+        ? (c.designer || "").trim().toLowerCase() === (state.session.designerName || "").trim().toLowerCase()
+        : true);
+    }
+
+    function getVisibleCases() {
+      const isDesigner = state.session?.role === "designer";
+      let list = getScopedCasesByRole();
       const now = new Date();
-      const todayErrorsCount = state.errors.filter((e) => e.dateKey === getLocalDateStr(now)).length;
-      document.getElementById("reminderDesc").textContent = `${t("reminderDescPrefix")}${todayErrorsCount}${t("reminderDescSuffix")}`;
-      banner.classList.toggle("hidden", !(now.getHours() >= 22));
+
+      if (isDesigner) {
+        if (state.designerTab === "active") list = list.filter((c) => c.stage === "design");
+        else if (state.designerTab === "history") list = list.filter((c) => c.stage !== "design");
+      } else {
+        if (state.statusFilter === "active") list = list.filter((c) => c.stage !== "delivery");
+        else if (state.statusFilter === "delivered") list = list.filter((c) => c.stage === "delivery");
+        else if (state.statusFilter === "urgent") list = list.filter((c) => c.priority === "urgent" && c.stage !== "delivery");
+        else if (state.statusFilter === "due") list = list.filter((c) => Boolean(evaluateDeliveryStatus(c, now)));
+
+        if (state.stageFilter && state.stageFilter !== "all") list = list.filter((c) => c.stage === state.stageFilter);
+        if (state.blockFilter && state.blockFilter !== "all") list = list.filter((c) => (c.blockType || "3D") === state.blockFilter);
+        if (state.designerFilter) list = list.filter((c) => (c.designer || "").toLowerCase() === state.designerFilter.toLowerCase());
+      }
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const banner = document.getElementById("searchPatientHistoryBanner");
+      if (q) {
+        list = list.filter((c) => {
+          const blob = `${c.code || ""} ${c.doctor || ""} ${c.patient || ""} ${c.designer || ""} ${formatWorkType(c.work)} ${c.blockType || ""} ${c.ingotType || ""} ${c.color || ""} ${(c.teeth || []).join(" ")}`.toLowerCase();
+          return blob.includes(q);
+        });
+        const patientMatches = state.cases.filter((c) => (c.patient || "").toLowerCase().includes(q));
+        if (patientMatches.length >= 2) {
+          banner.textContent = state.lang === "ar"
+            ? `سجل سابق للمريض "${q}": ${patientMatches.length} حالات مسجّلة في المختبر.`
+            : `Patient history for "${q}": ${patientMatches.length} cases on file.`;
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+      return list;
     }
 
     function renderStats() {
@@ -1285,7 +1358,8 @@
       document.getElementById("statDelivered").textContent = String(scoped.filter((c) => c.stage === "delivery").length);
       document.getElementById("statUrgent").textContent = String(scoped.filter((c) => c.priority === "urgent").length);
       document.getElementById("statDue").textContent = String(scoped.filter((c) => Boolean(evaluateDeliveryStatus(c, now))).length);
-      syncFilterControlsUI();
+      document.querySelectorAll(".stat-box").forEach((b) => b.classList.toggle("active-stat", b.getAttribute("data-stat-filter") === state.statusFilter));
+      document.querySelectorAll(".filter-btn[data-filter]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-filter") === state.statusFilter));
     }
 
     function renderDesignersBoard() {
@@ -1293,248 +1367,69 @@
       const grid = document.getElementById("designersGrid");
       const clearBtn = document.getElementById("clearDesignerFilterBtn");
       if (!state.session || state.session.role === "designer") return sec.classList.add("hidden");
-
       sec.classList.remove("hidden");
       clearBtn.classList.toggle("hidden", !state.designerFilter);
       grid.innerHTML = DESIGNERS.map((d, idx) => {
         const activeCount = state.cases.filter((c) => (c.designer || "").toLowerCase() === d.name.toLowerCase() && c.stage !== "delivery").length;
-        const isSelected = state.designerFilter.toLowerCase() === d.name.toLowerCase();
-        return `<div class="designer-card ${isSelected ? "active" : ""}" onclick="toggleDesignerFilter('${escapeHtml(d.name)}')"><strong>${idx + 1}. ${escapeHtml(d.name)}</strong><span class="badge badge-normal">${activeCount} ${t("activeCasesShort")}</span></div>`;
+        const totalCount = state.cases.filter((c) => (c.designer || "").toLowerCase() === d.name.toLowerCase()).length;
+        const active = state.designerFilter.toLowerCase() === d.name.toLowerCase();
+        return `<div class="designer-card ${active ? "active" : ""}" onclick="selectDesignerAndScroll('${escapeHtml(d.name)}')">
+          <div><strong>${idx + 1}. ${escapeHtml(d.name)}</strong><div style="font-size:0.75rem;color:var(--muted);">${totalCount} ${state.lang === "ar" ? "إجمالي" : "total"}</div></div>
+          <span class="badge badge-normal">${activeCount} ${t("activeCasesShort")}</span>
+        </div>`;
       }).join("");
     }
 
-    window.toggleDesignerFilter = function (designerName) {
+    window.selectDesignerAndScroll = function (name) {
       if (state.session?.role === "designer") return;
-      state.designerFilter = state.designerFilter.toLowerCase() === designerName.toLowerCase() ? "" : designerName;
+      state.designerFilter = state.designerFilter.toLowerCase() === name.toLowerCase() ? "" : name;
       renderDesignersBoard();
       renderCases();
+      if (state.designerFilter) {
+        document.getElementById("casesSectionCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     };
-
-    function getTopDoctors(limit = 6) {
-      const counts = new Map();
-      getScopedCasesByRole().forEach((c) => {
-        const doc = String(c.doctor || "").trim();
-        if (doc) counts.set(doc, (counts.get(doc) || 0) + 1);
-      });
-      return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit).map(([name]) => name);
-    }
-
-    function getOrderedShades(limit = 10) {
-      const counts = new Map();
-      getScopedCasesByRole().forEach((c) => {
-        const sh = String(c.color || "").trim();
-        if (sh) counts.set(sh, (counts.get(sh) || 0) + 1);
-      });
-      return [...new Set([...[...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k), ...PRESET_SHADES])].slice(0, limit);
-    }
 
     function refreshQuickPickers() {
       const scoped = getScopedCasesByRole();
-      const uniqueDoctors = [...new Set(scoped.map((c) => (c.doctor || "").trim()).filter(Boolean))];
-      document.getElementById("doctorsDatalist").innerHTML = uniqueDoctors.map((doc) => `<option value="${escapeHtml(doc)}"></option>`).join("");
-
-      const currentDoc = document.getElementById("doctorName").value.trim().toLowerCase();
-      const docChipsEl = document.getElementById("topDoctorsChips");
-      docChipsEl.innerHTML = getTopDoctors(6).map((doc) => `<button type="button" class="chip-btn ${currentDoc && currentDoc === doc.toLowerCase() ? "selected" : ""}" data-doc="${escapeHtml(doc)}">${escapeHtml(doc)}</button>`).join("");
-      docChipsEl.querySelectorAll(".chip-btn").forEach((btn) => {
+      const docs = [...new Set(scoped.map((c) => (c.doctor || "").trim()).filter(Boolean))];
+      document.getElementById("doctorsDatalist").innerHTML = docs.map((d) => `<option value="${escapeHtml(d)}"></option>`).join("");
+      const counts = new Map();
+      scoped.forEach((c) => { const d = (c.doctor || "").trim(); if (d) counts.set(d, (counts.get(d) || 0) + 1); });
+      const topDocs = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k);
+      const curDoc = document.getElementById("doctorName").value.trim().toLowerCase();
+      const chipsEl = document.getElementById("topDoctorsChips");
+      chipsEl.innerHTML = topDocs.map((d) => `<button type="button" class="chip-btn ${curDoc === d.toLowerCase() ? "selected" : ""}" data-doc="${escapeHtml(d)}">${escapeHtml(d)}</button>`).join("");
+      chipsEl.querySelectorAll(".chip-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.getElementById("doctorName").value = btn.getAttribute("data-doc") || "";
-          document.getElementById("doctorName").dispatchEvent(new Event("input"));
-        });
-      });
-
-      const currentShade = document.getElementById("shadeColor").value.trim().toLowerCase();
-      const shadeChipsEl = document.getElementById("quickShadesChips");
-      shadeChipsEl.innerHTML = getOrderedShades(10).map((sh) => `<button type="button" class="chip-btn ${currentShade && currentShade === sh.toLowerCase() ? "selected" : ""}" data-shade="${escapeHtml(sh)}">${escapeHtml(sh)}</button>`).join("");
-      shadeChipsEl.querySelectorAll(".chip-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("shadeColor").value = btn.getAttribute("data-shade") || "";
           refreshQuickPickers();
         });
       });
     }
 
-    function normalizeForSearch(str) {
-      let s = String(str || "").toLowerCase().trim();
-      s = s.replace(/[أإآا]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي");
-      s = s.replace(/kh/g, "خ").replace(/sh/g, "ش").replace(/th/g, "ث").replace(/ch/g, "تش").replace(/gh/g, "غ").replace(/ph/g, "ف").replace(/aa|ee|oo|ii|uu/g, (m) => m[0]);
-      const map = { a: "ا", b: "ب", c: "ك", d: "د", e: "ي", f: "ف", g: "ج", h: "ه", i: "ي", j: "ج", k: "ك", l: "ل", m: "م", n: "ن", o: "و", p: "ب", q: "ق", r: "ر", s: "س", t: "ت", u: "و", v: "ف", w: "و", x: "كس", y: "ي", z: "ز", ا: "a", ب: "b", ت: "t", ث: "th", ج: "j", ح: "h", خ: "kh", د: "d", ذ: "z", ر: "r", ز: "z", س: "s", ش: "sh", ص: "s", ض: "d", ط: "t", ظ: "z", ع: "a", غ: "gh", ف: "f", ق: "q", ك: "k", ل: "l", م: "m", ن: "n", ه: "h", و: "w", ي: "y" };
-      return `${s} | ${s.split("").map((ch) => map[ch] || ch).join("")}`;
-    }
-
-    function matchesSearch(haystack, query) {
-      if (!query) return true;
-      const qNorm = normalizeForSearch(query).split(" | ");
-      const hNorm = normalizeForSearch(haystack);
-      return qNorm.some((part) => part && hNorm.includes(part));
-    }
-
-    function refreshWorkTypeOptions() {
-      const select = document.getElementById("workType");
-      if (!select) return;
-      const prev = select.value || WORK_TYPES[0].id;
-      select.innerHTML = WORK_TYPES.map((w) => `<option value="${w.id}">${w[state.lang]}</option>`).join("");
-      select.value = WORK_TYPES.some((w) => w.id === prev) ? prev : WORK_TYPES[0].id;
-    }
-
-    function refreshStageOptions(keepCurrent = true) {
-      const stages = getStagesForImpression(document.getElementById("impressionType").value);
-      const select = document.getElementById("stageSelect");
-      const prev = keepCurrent ? select.value : "";
-      select.innerHTML = stages.map((s) => `<option value="${s.id}">${s[state.lang]}</option>`).join("");
-      select.value = prev && stages.some((s) => s.id === prev) ? prev : stages[0].id;
-
-      const stageFilterSelect = document.getElementById("stageFilterSelect");
-      const prevFilter = stageFilterSelect.value || state.stageFilter || "all";
-      stageFilterSelect.innerHTML = `<option value="all">${t("allStagesOption")}</option>` + BASE_STAGES.map((s) => `<option value="${s.id}">${s[state.lang]}</option>`).join("");
-      stageFilterSelect.value = prevFilter;
-    }
-
-    function applyThemeAndLang() {
-      document.body.setAttribute("data-theme", state.theme);
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
-
-      const isDesigner = state.session?.role === "designer";
-      const ids = ["appTitle", "appSubtitle", "loginTitle", "lblAccount", "lblPassword", "loginSubmitBtn", "logoutBtn", "lblStatTotal", "lblStatActive", "lblStatDelivered", "lblStatUrgent", "lblStatDue", "backupTitle", "backupDesc", "backupNowBtn", "dismissBackupBtn", "deliveryAlertTitle", "snoozeDeliveryBtn", "reminderTitle", "goErrorsBtn", "designersBoardTitle", "clearDesignerFilterBtn", "addCaseTitle", "lblCaseCode", "lblDoctorName", "lblPatientName", "lblWorkType", "lblShadeColor", "lblDesignerAssign", "lblImpressionType", "optPhysical", "optDigital", "lblStage", "lblEntryDate", "lblDeliveryDate", "lblPriority", "optNormal", "optUrgent", "lblCaseNotes", "saveCaseBtn", "fltAll", "fltActive", "fltDelivered", "fltUrgent", "fltDue", "exportBtn", "importBtn", "errorsTitle", "clearErrorsBtn", "lblErrCaseId", "lblErrDesc", "lblErrFix", "addErrorBtn", "pwdSectionTitle", "lblPwdAdmin", "lblPwdStaff", "lblPwdDesigner1", "lblPwdDesigner2", "lblPwdDesigner3", "lblPwdDesigner4", "lblPwdDesigner5", "lblPwdDesigner6", "lblPwdDesigner7", "savePwdBtn"];
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && I18N[state.lang][id]) el.textContent = I18N[state.lang][id];
-      });
-
-      document.getElementById("casesListTitle").textContent = isDesigner ? t("designerCasesListTitle") : t("casesListTitle");
-
-      const accSelect = document.getElementById("accountSelect");
-      const prevAcc = accSelect.value;
-      accSelect.innerHTML = ACCOUNTS.map((a) => `<option value="${a.key}">${a[state.lang]}</option>`).join("");
-      if (prevAcc && ACCOUNTS.some((a) => a.key === prevAcc)) accSelect.value = prevAcc;
-
-      document.getElementById("designerAssign").innerHTML = DESIGNERS.map((d, idx) => `<option value="${d.name}">${idx + 1}. ${d.name}</option>`).join("");
-      document.getElementById("caseCode").placeholder = t("caseCodePlaceholder");
-      document.getElementById("shadeColor").placeholder = t("shadePlaceholder");
-      document.getElementById("caseNotes").placeholder = t("notesPlaceholder");
-      document.getElementById("errCaseId").placeholder = t("errCasePlaceholder");
-      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-
-      refreshWorkTypeOptions();
-      refreshStageOptions(true);
-      renderAuthVisibility();
-      renderStats();
-      renderDesignersBoard();
-      refreshQuickPickers();
-      renderCases();
-      renderErrors();
-      checkDesignAlerts();
-      checkTenPmReminder();
-      checkDeliveryAlerts();
-      checkBackupReminder();
-    }
-
-    function renderAuthVisibility() {
-      const isLoggedIn = Boolean(state.session && state.session.role);
-      document.getElementById("loginScreen").classList.toggle("hidden", isLoggedIn);
-      document.getElementById("mainApp").classList.toggle("hidden", !isLoggedIn);
-      document.getElementById("logoutBtn").classList.toggle("hidden", !isLoggedIn);
-
-      const badge = document.getElementById("roleBadge");
-      const adminPwdSec = document.getElementById("adminPasswordSection");
-      const addCaseSec = document.getElementById("addCaseSection");
-      const archiveToolbar = document.getElementById("archiveToolbar");
-      const casesFilterRow = document.getElementById("casesFilterRow");
-      const errorsSection = document.getElementById("errorsSection");
-
-      if (!isLoggedIn) {
-        badge.textContent = "";
-        adminPwdSec.classList.add("hidden");
-        return;
-      }
-
-      const accObj = ACCOUNTS.find((a) => a.key === state.session.accountKey);
-      badge.textContent = accObj ? accObj[state.lang] : state.session.role;
-      const isAdmin = state.session.role === "admin";
-      const isDesigner = state.session.role === "designer";
-
-      adminPwdSec.classList.toggle("hidden", !isAdmin);
-      addCaseSec.classList.toggle("hidden", isDesigner);
-      archiveToolbar.classList.toggle("hidden", isDesigner);
-      casesFilterRow.classList.toggle("hidden", isDesigner);
-      errorsSection.classList.toggle("hidden", isDesigner);
-
-      if (isAdmin) {
-        document.getElementById("pwdAdminInput").value = state.passwords.admin;
-        document.getElementById("pwdStaffInput").value = state.passwords.staff;
-        document.getElementById("pwdDesigner1Input").value = state.passwords.designer_1;
-        document.getElementById("pwdDesigner2Input").value = state.passwords.designer_2;
-        document.getElementById("pwdDesigner3Input").value = state.passwords.designer_3;
-        document.getElementById("pwdDesigner4Input").value = state.passwords.designer_4;
-        document.getElementById("pwdDesigner5Input").value = state.passwords.designer_5;
-        document.getElementById("pwdDesigner6Input").value = state.passwords.designer_6;
-        document.getElementById("pwdDesigner7Input").value = state.passwords.designer_7;
-      }
-
-      const dSelect = document.getElementById("designerAssign");
-      if (isDesigner) {
-        state.designerFilter = "";
-        dSelect.value = state.session.designerName;
-        dSelect.disabled = true;
-      } else {
-        dSelect.disabled = false;
-      }
-    }
-
-    function getScopedCasesByRole() {
-      if (!state.session) return [];
-      return state.cases.filter((c) => state.session.role === "designer" ? (c.designer || "").trim().toLowerCase() === (state.session.designerName || "").trim().toLowerCase() : true);
-    }
-
-    function getVisibleCases() {
-      const isDesigner = state.session?.role === "designer";
-      let list = getScopedCasesByRole();
-      const now = new Date();
-
-      if (isDesigner) {
-        list = list.filter((c) => c.stage === "design");
-      } else {
-        if (state.statusFilter === "active") list = list.filter((c) => c.stage !== "delivery");
-        else if (state.statusFilter === "delivered") list = list.filter((c) => c.stage === "delivery");
-        else if (state.statusFilter === "urgent") list = list.filter((c) => c.priority === "urgent" && c.stage !== "delivery");
-        else if (state.statusFilter === "due") list = list.filter((c) => Boolean(evaluateDeliveryStatus(c, now)));
-
-        if (state.stageFilter && state.stageFilter !== "all") list = list.filter((c) => c.stage === state.stageFilter);
-        if (state.designerFilter) list = list.filter((c) => (c.designer || "").toLowerCase() === state.designerFilter.toLowerCase());
-      }
-
-      const q = document.getElementById("searchInput").value.trim();
-      if (q) list = list.filter((c) => matchesSearch(`${c.doctor || ""} ${c.patient || ""} ${c.code || ""} ${c.designer || ""} ${formatWorkType(c.work)}`, q));
-      return list;
-    }
-
-    function canModifyCase(c) {
-      if (!state.session || !c) return false;
-      return state.session.role === "designer" ? (c.designer || "").trim().toLowerCase() === (state.session.designerName || "").trim().toLowerCase() : true;
-    }
-
     function renderEditFormForCase(c) {
-      const imp = c.impressionType === "digital" ? "digital" : "physical";
-      const stages = getStagesForImpression(imp);
+      const teethArr = Array.isArray(state.editTeethMap[c.id]) ? state.editTeethMap[c.id] : (c.teeth || []);
       const isDesignerLocked = state.session?.role === "designer";
-      const hasCustomWork = c.work && !WORK_TYPES.some((w) => w.id === c.work || w.ar === c.work || w.en.toLowerCase() === String(c.work).toLowerCase());
-
       return `
-        <div class="edit-box" id="editBox-${c.id}">
+        <div class="edit-box">
           <div class="error-msg hidden" id="editErr-${c.id}"></div>
           <div class="grid-form">
             <div class="field"><label>${t("lblCaseCode")}</label><input type="text" id="editCode-${c.id}" value="${escapeHtml(c.code || "")}" /></div>
             <div class="field"><label>${t("lblDoctorName")}</label><input type="text" id="editDoctor-${c.id}" value="${escapeHtml(c.doctor || "")}" /></div>
             <div class="field"><label>${t("lblPatientName")}</label><input type="text" id="editPatient-${c.id}" value="${escapeHtml(c.patient || "")}" /></div>
-            <div class="field"><label>${t("lblWorkType")}</label><select id="editWork-${c.id}">${hasCustomWork ? `<option value="${escapeHtml(c.work)}" selected>${escapeHtml(c.work)}</option>` : ""}${WORK_TYPES.map((w) => `<option value="${w.id}" ${c.work === w.id || c.work === w.ar || String(c.work).toLowerCase() === w.en.toLowerCase() ? "selected" : ""}>${w[state.lang]}</option>`).join("")}</select></div>
+            <div class="field"><label>${t("lblWorkType")}</label><select id="editWork-${c.id}">${WORK_TYPES.map((w) => `<option value="${w.id}" ${c.work === w.id ? "selected" : ""}>${w[state.lang]}</option>`).join("")}</select></div>
+            <div class="field"><label>${t("lblIngotType")}</label><select id="editIngot-${c.id}"><option value="">—</option>${["LT","MT","MO"].map((g) => `<option value="${g}" ${c.ingotType === g ? "selected" : ""}>${g}</option>`).join("")}</select></div>
+            <div class="field"><label>${t("lblBlockType")}</label><select id="editBlock-${c.id}">${["3D","SHT","Germany"].map((b) => `<option value="${b}" ${(c.blockType || "3D") === b ? "selected" : ""}>${b}</option>`).join("")}</select></div>
             <div class="field"><label>${t("lblShadeColor")}</label><input type="text" id="editColor-${c.id}" value="${escapeHtml(c.color || "")}" /></div>
-            <div class="field"><label>${t("lblDesignerAssign")}</label><select id="editDesigner-${c.id}" ${isDesignerLocked ? "disabled" : ""}>${DESIGNERS.map((d, idx) => `<option value="${d.name}" ${(c.designer || "").toLowerCase() === d.name.toLowerCase() ? "selected" : ""}>${idx + 1}. ${d.name}</option>`).join("")}</select></div>
-            <div class="field"><label>${t("lblImpressionType")}</label><select id="editImp-${c.id}" onchange="syncEditStageOptions('${c.id}')"><option value="physical" ${imp === "physical" ? "selected" : ""}>${t("optPhysical")}</option><option value="digital" ${imp === "digital" ? "selected" : ""}>${t("optDigital")}</option></select></div>
-            <div class="field"><label>${t("lblStage")}</label><select id="editStage-${c.id}">${stages.map((s) => `<option value="${s.id}" ${s.id === c.stage ? "selected" : ""}>${s[state.lang]}</option>`).join("")}</select></div>
-            <div class="field"><label>${t("lblEntryDate")}</label><input type="date" id="editEntry-${c.id}" value="${escapeHtml(c.entryDate || "")}" /></div>
+            <div class="field"><label>${t("lblDesignerAssign")}</label><select id="editDesigner-${c.id}" ${isDesignerLocked ? "disabled" : ""}>${DESIGNERS.map((d, i) => `<option value="${d.name}" ${(c.designer || "").toLowerCase() === d.name.toLowerCase() ? "selected" : ""}>${i + 1}. ${d.name}</option>`).join("")}</select></div>
+            <div class="field"><label>${t("lblStage")}</label><select id="editStage-${c.id}">${BASE_STAGES.map((s) => `<option value="${s.id}" ${s.id === c.stage ? "selected" : ""}>${s[state.lang]}</option>`).join("")}</select></div>
             <div class="field"><label>${t("lblDeliveryDate")}</label><input type="date" id="editDelivery-${c.id}" value="${escapeHtml(c.deliveryDate || "")}" /></div>
             <div class="field"><label>${t("lblPriority")}</label><select id="editPriority-${c.id}"><option value="normal" ${c.priority !== "urgent" ? "selected" : ""}>${t("optNormal")}</option><option value="urgent" ${c.priority === "urgent" ? "selected" : ""}>${t("optUrgent")}</option></select></div>
+          </div>
+          <div class="fdi-chart">
+            <div class="fdi-header"><strong>${t("lblFdiChart")}</strong></div>
+            <div class="fdi-grid">${buildFdiGridHtml(teethArr, "toggleEditTooth", c.id)}</div>
           </div>
           <div class="field"><label>${t("lblCaseNotes")}</label><textarea id="editNotes-${c.id}" rows="2">${escapeHtml(c.notes || "")}</textarea></div>
           <div class="toolbar">
@@ -1549,59 +1444,64 @@
       const container = document.getElementById("casesContainer");
       const countEl = document.getElementById("casesCount");
       if (!container) return;
-
       const list = getVisibleCases();
       countEl.textContent = `(${list.length})`;
-      if (!list.length) {
-        container.innerHTML = `<p style="color: var(--muted);">${t("noCases")}</p>`;
-        return;
-      }
+      if (!list.length) { container.innerHTML = `<p style="color:var(--muted);">${t("noCases")}</p>`; return; }
 
       const now = new Date();
       const isDesigner = state.session?.role === "designer";
 
       container.innerHTML = list.map((c) => {
-        const imp = c.impressionType === "digital" ? "digital" : "physical";
-        const stages = getStagesForImpression(imp);
-        const rawIdx = stages.findIndex((s) => s.id === c.stage);
-        const activeIdx = rawIdx >= 0 ? rawIdx : 0;
-        const currentStageObj = stages[activeIdx] || stages[0];
-        const progressPct = Math.round(((activeIdx + 1) / stages.length) * 100);
+        const activeIdx = Math.max(0, BASE_STAGES.findIndex((s) => s.id === c.stage));
+        const curStage = BASE_STAGES[activeIdx];
+        const pct = Math.round(((activeIdx + 1) / BASE_STAGES.length) * 100);
+        const due = evaluateDeliveryStatus(c, now);
+        const designHrs = getDesignHours(c);
+        const designAlert = c.stage === "design" && designHrs >= (isDesigner ? 24 : 48);
+        const teethText = (c.teeth || []).length ? c.teeth.join(", ") : "—";
 
-        const stagesHtml = stages.map((st, idx) => {
-          const isActive = idx === activeIdx;
-          const isDone = idx < activeIdx;
-          const cls = isActive ? "stage-step active" : isDone ? "stage-step done" : "stage-step";
-          const marker = isDone ? "✓" : isActive ? "●" : `${idx + 1}`;
-          return `<button type="button" class="${cls}" title="${st[state.lang]}" onclick="setCaseStage('${c.id}', '${st.id}')"><span class="stage-step-num">${marker}</span><span class="stage-step-name">${st[state.lang]}</span></button>`;
+        const stagesHtml = BASE_STAGES.map((st, idx) => {
+          const cls = idx === activeIdx ? "stage-step active" : idx < activeIdx ? "stage-step done" : "stage-step";
+          const mark = idx < activeIdx ? "✓" : idx === activeIdx ? "●" : `${idx + 1}`;
+          return `<button type="button" class="${cls}" onclick="setCaseStage('${c.id}', '${st.id}')"><span class="stage-step-num">${mark}</span><span class="stage-step-name">${st[state.lang]}</span></button>`;
         }).join("");
 
-        const pBadge = c.priority === "urgent" ? `<span class="badge badge-urgent">${t("urgent")}</span>` : `<span class="badge badge-normal">${t("normal")}</span>`;
-        const impBadge = `<span class="badge badge-normal">${imp === "digital" ? t("digitalShort") : t("physicalShort")}</span>`;
-        const dueStatus = evaluateDeliveryStatus(c, now);
-        const dueBadge = dueStatus ? `<span class="badge badge-urgent">${escapeHtml(dueStatus.label)}</span>` : "";
-        const designHrs = getDesignHours(c);
-        const designAlertBadge = (c.stage === "design" && designHrs >= (isDesigner ? 24 : 48)) ? `<span class="badge badge-urgent">${isDesigner ? t("designOver24h") : t("designOver48h")}</span>` : "";
-        const receivedBadge = c.designStatus === "received" ? `<span class="badge badge-done">${t("designerReceivedStatus")}</span>` : "";
-        const headerLabel = c.code ? `#${escapeHtml(c.code)}` : t("untitledCase");
-        const notesHtml = c.notes ? `<div class="case-notes"><strong>${t("notesLabel")}:</strong> ${escapeHtml(c.notes)}</div>` : "";
-        const historyItems = Array.isArray(c.history) ? c.history : [];
-        const historyHtml = state.openHistoryIds[c.id] ? `<div class="history-box">${historyItems.length ? historyItems.map((h) => `<div class="history-entry"><strong>${escapeHtml(h.time || "")}:</strong> ${escapeHtml(h.text || "")}</div>`).join("") : `<div style="color: var(--muted);">—</div>`}</div>` : "";
-        const editFormHtml = (!isDesigner && state.editingCaseId === c.id) ? renderEditFormForCase(c) : "";
+        const historyHtml = state.openHistoryIds[c.id]
+          ? `<div class="history-box">${(c.history || []).map((h) => `<div class="history-entry"><strong>${escapeHtml(h.time || "")}:</strong> ${escapeHtml(h.text || "")}</div>`).join("") || "—"}</div>`
+          : "";
 
-        const topActionsHtml = isDesigner
+        const topBtns = isDesigner
           ? `<button type="button" class="btn-outline btn-sm" onclick="toggleCaseHistory('${c.id}')">${t("historyBtn")}</button>`
-          : `<button type="button" class="btn-outline btn-sm" onclick="startCaseEdit('${c.id}')">${t("editBtn")}</button><button type="button" class="btn-crimson btn-sm" onclick="deleteCaseItem('${c.id}')">${t("deleteBtn")}</button><button type="button" class="btn-outline btn-sm" onclick="toggleCaseHistory('${c.id}')">${t("historyBtn")}</button>`;
+          : `<button type="button" class="btn-outline btn-sm" onclick="startCaseEdit('${c.id}')">${t("editBtn")}</button>
+             <button type="button" class="btn-crimson btn-sm" onclick="deleteCaseItem('${c.id}')">${t("deleteBtn")}</button>
+             <button type="button" class="btn-outline btn-sm" onclick="toggleCaseHistory('${c.id}')">${t("historyBtn")}</button>`;
 
-        const workflowBlockHtml = isDesigner
-          ? `<div class="designer-actions-box"><button type="button" class="designer-action-btn ${c.designStatus === "received" ? "selected" : "btn-outline"}" onclick="designerReceiveCase('${c.id}')">${t("designerReceivedBtn")}</button><button type="button" class="btn-crimson designer-action-btn" onclick="designerCompleteDesign('${c.id}')">${t("designerDoneBtn")}</button></div>`
-          : `<div class="pipeline-wrap"><div class="pipeline-header"><span>${t("pipelineTitle")}</span><strong>${progressPct}%</strong></div><div class="pipeline-progress-track"><div class="pipeline-progress-fill" style="width: ${progressPct}%;"></div></div><div class="stages-bar">${stagesHtml}</div></div>`;
+        const workflowHtml = isDesigner
+          ? `<div class="designer-actions-box">
+               <button type="button" class="designer-action-btn ${c.designStatus === "received" ? "selected" : "btn-outline"}" onclick="designerReceiveCase('${c.id}')">${t("designerReceivedBtn")}</button>
+               <button type="button" class="btn-crimson designer-action-btn" onclick="designerCompleteDesign('${c.id}')">${t("designerDoneBtn")}</button>
+             </div>`
+          : `<div class="pipeline-wrap">
+               <div class="pipeline-header"><span>${t("pipelineTitle")}</span><strong>${pct}%</strong></div>
+               <div class="pipeline-progress-track"><div class="pipeline-progress-fill" style="width:${pct}%;"></div></div>
+               <div class="stages-bar">${stagesHtml}</div>
+             </div>`;
 
         return `
-          <div class="case-item ${(dueStatus || designAlertBadge) ? "due-alert" : ""}">
+          <div class="case-item ${(due || designAlert) ? "due-alert" : ""}">
             <div class="case-top">
-              <div class="case-title-wrap"><span class="case-id">${headerLabel}</span><span class="case-current-pill">${t("currentStageLabel")}: ${currentStageObj[state.lang]} (${activeIdx + 1}/${stages.length})</span></div>
-              <div>${receivedBadge}${designAlertBadge}${dueBadge}${impBadge}${pBadge}${topActionsHtml}</div>
+              <div class="case-title-wrap">
+                <span class="case-id">${c.code ? `#${escapeHtml(c.code)}` : t("untitledCase")}</span>
+                <span class="case-current-pill">${t("currentStageLabel")}: ${curStage[state.lang]} (${activeIdx + 1}/${BASE_STAGES.length})</span>
+              </div>
+              <div>
+                ${designAlert ? `<span class="badge badge-urgent">${isDesigner ? t("designOver24h") : t("designOver48h")}</span>` : ""}
+                ${due ? `<span class="badge badge-urgent">${escapeHtml(due.label)}</span>` : ""}
+                <span class="badge badge-normal">${escapeHtml(c.blockType || "3D")}</span>
+                ${c.ingotType ? `<span class="badge badge-normal">${escapeHtml(c.ingotType)}</span>` : ""}
+                <span class="badge ${c.priority === "urgent" ? "badge-urgent" : "badge-normal"}">${c.priority === "urgent" ? t("urgent") : t("normal")}</span>
+                ${topBtns}
+              </div>
             </div>
             <div class="case-meta">
               <div><strong>${t("doctor")}:</strong> ${escapeHtml(c.doctor || "—")}</div>
@@ -1609,200 +1509,282 @@
               <div><strong>${t("work")}:</strong> ${escapeHtml(formatWorkType(c.work))}</div>
               <div><strong>${t("color")}:</strong> ${escapeHtml(c.color || "—")}</div>
               <div><strong>${t("designer")}:</strong> ${escapeHtml(c.designer || "—")}</div>
-              <div><strong>${t("entryDateShort")}:</strong> ${escapeHtml(c.entryDate || "—")}</div>
+              <div><strong>${t("teethLabel")}:</strong> ${escapeHtml(teethText)}</div>
               <div><strong>${t("deliveryDateShort")}:</strong> ${escapeHtml(c.deliveryDate || "—")}</div>
               <div><strong>${t("stageAgeLabel")}:</strong> ${escapeHtml(formatStageDuration(c.stageEnteredAt || c.createdAt))}</div>
             </div>
-            ${notesHtml}${workflowBlockHtml}${editFormHtml}${historyHtml}
+            ${c.notes ? `<div class="case-notes"><strong>${t("notesLabel")}:</strong> ${escapeHtml(c.notes)}</div>` : ""}
+            ${workflowHtml}
+            ${(!isDesigner && state.editingCaseId === c.id) ? renderEditFormForCase(c) : ""}
+            ${historyHtml}
           </div>
         `;
       }).join("");
     }
 
-    window.designerReceiveCase = function (caseId) {
-      const target = state.cases.find((item) => item.id === caseId);
-      if (!target || !canModifyCase(target)) return;
-      target.designStatus = "received";
-      target.stageEnteredAt = Date.now();
-      target.history = Array.isArray(target.history) ? target.history : [];
-      target.history.unshift({ time: new Date().toLocaleString(), text: `${t("designerReceivedLog")} (${state.session.designerName})` });
-      persistAll(); renderStats(); renderCases(); checkDesignAlerts();
+    window.designerReceiveCase = function (id) {
+      const c = state.cases.find((x) => x.id === id);
+      if (!c) return;
+      c.designStatus = "received";
+      c.stageEnteredAt = Date.now();
+      c.history = [{ time: new Date().toLocaleString(), text: `${t("designerReceivedLog")} (${state.session.designerName})` }, ...(c.history || [])];
+      persistAll(true); renderCases();
     };
 
-    window.designerCompleteDesign = function (caseId) {
-      const target = state.cases.find((item) => item.id === caseId);
-      if (!target || !canModifyCase(target)) return;
-      target.designStatus = "completed"; target.stage = "print_model"; target.stageEnteredAt = Date.now();
-      target.history = Array.isArray(target.history) ? target.history : [];
-      target.history.unshift({ time: new Date().toLocaleString(), text: `${t("designerDoneLog")} (${state.session.designerName})` });
-      persistAll(); renderStats(); renderDesignersBoard(); renderCases(); checkDesignAlerts();
+    window.designerCompleteDesign = function (id) {
+      const c = state.cases.find((x) => x.id === id);
+      if (!c) return;
+      c.designStatus = "completed";
+      c.stage = "print_model";
+      c.stageEnteredAt = Date.now();
+      c.history = [{ time: new Date().toLocaleString(), text: `${t("designerDoneLog")} (${state.session.designerName})` }, ...(c.history || [])];
+      persistAll(true); renderStats(); renderDesignersBoard(); renderCases();
     };
 
-    window.startCaseEdit = function (caseId) {
-      if (state.session?.role === "designer" || !canModifyCase(state.cases.find((item) => item.id === caseId))) return;
-      state.editingCaseId = caseId; renderCases();
+    window.startCaseEdit = function (id) {
+      const c = state.cases.find((x) => x.id === id);
+      if (!c || state.session?.role === "designer") return;
+      state.editTeethMap[id] = Array.isArray(c.teeth) ? [...c.teeth] : [];
+      state.editingCaseId = id;
+      renderCases();
     };
-
     window.cancelCaseEdit = function () { state.editingCaseId = null; renderCases(); };
 
-    window.syncEditStageOptions = function (caseId) {
-      const impSel = document.getElementById(`editImp-${caseId}`);
-      const stageSel = document.getElementById(`editStage-${caseId}`);
-      if (!impSel || !stageSel) return;
-      const stages = getStagesForImpression(impSel.value);
-      const prev = stageSel.value;
-      stageSel.innerHTML = stages.map((s) => `<option value="${s.id}">${s[state.lang]}</option>`).join("");
-      stageSel.value = stages.some((s) => s.id === prev) ? prev : stages[0].id;
-    };
-
-    window.saveCaseEdit = function (caseId) {
-      if (state.session?.role === "designer") return;
-      const target = state.cases.find((item) => item.id === caseId);
-      if (!target || !canModifyCase(target)) return;
-      const doctor = document.getElementById(`editDoctor-${caseId}`).value.trim();
-      if (!doctor) {
-        const errEl = document.getElementById(`editErr-${caseId}`);
-        if (errEl) { errEl.textContent = t("missingDoctorName"); errEl.classList.remove("hidden"); }
-        return;
-      }
-
-      const imp = document.getElementById(`editImp-${caseId}`).value;
-      const validStages = getStagesForImpression(imp);
-      let stage = document.getElementById(`editStage-${caseId}`).value;
-      if (!validStages.some((s) => s.id === stage)) stage = validStages[0].id;
-
-      target.code = document.getElementById(`editCode-${caseId}`).value.trim();
-      target.doctor = doctor;
-      target.patient = document.getElementById(`editPatient-${caseId}`).value.trim();
-      target.work = document.getElementById(`editWork-${caseId}`).value.trim();
-      target.color = document.getElementById(`editColor-${caseId}`).value.trim();
-      target.designer = document.getElementById(`editDesigner-${caseId}`).value.trim();
-      target.impressionType = imp;
-      if ((target.stage || "") !== stage) target.stageEnteredAt = Date.now();
-      target.stage = stage;
-      target.entryDate = document.getElementById(`editEntry-${caseId}`).value;
-      target.deliveryDate = document.getElementById(`editDelivery-${caseId}`).value;
-      target.priority = document.getElementById(`editPriority-${caseId}`).value;
-      target.notes = document.getElementById(`editNotes-${caseId}`).value.trim();
-      target.history = Array.isArray(target.history) ? target.history : [];
-      target.history.unshift({ time: new Date().toLocaleString(), text: t("caseUpdatedLog") });
-
+    window.saveCaseEdit = function (id) {
+      const c = state.cases.find((x) => x.id === id);
+      if (!c || state.session?.role === "designer") return;
+      const doctor = document.getElementById(`editDoctor-${id}`).value.trim();
+      if (!doctor) return;
+      const stage = document.getElementById(`editStage-${id}`).value;
+      if (c.stage !== stage) c.stageEnteredAt = Date.now();
+      c.code = document.getElementById(`editCode-${id}`).value.trim();
+      c.doctor = doctor;
+      c.patient = document.getElementById(`editPatient-${id}`).value.trim();
+      c.work = document.getElementById(`editWork-${id}`).value;
+      c.ingotType = c.work === "emax" ? document.getElementById(`editIngot-${id}`).value : "";
+      c.blockType = document.getElementById(`editBlock-${id}`).value;
+      c.color = document.getElementById(`editColor-${id}`).value.trim();
+      c.designer = document.getElementById(`editDesigner-${id}`).value;
+      c.stage = stage;
+      c.deliveryDate = document.getElementById(`editDelivery-${id}`).value;
+      c.priority = document.getElementById(`editPriority-${id}`).value;
+      c.teeth = Array.isArray(state.editTeethMap[id]) ? [...state.editTeethMap[id]] : (c.teeth || []);
+      c.notes = document.getElementById(`editNotes-${id}`).value.trim();
+      c.history = [{ time: new Date().toLocaleString(), text: t("caseUpdatedLog") }, ...(c.history || [])];
       state.editingCaseId = null;
-      persistAll(); refreshQuickPickers(); renderStats(); renderDesignersBoard(); renderCases(); checkDesignAlerts(); checkDeliveryAlerts();
+      persistAll(true); renderStats(); renderDesignersBoard(); renderCases();
     };
 
-    window.deleteCaseItem = function (caseId) {
-      if (state.session?.role === "designer" || !canModifyCase(state.cases.find((item) => item.id === caseId))) return;
-      if (!confirm(t("confirmDelete"))) return;
-      state.cases = state.cases.filter((item) => item.id !== caseId);
-      if (state.editingCaseId === caseId) state.editingCaseId = null;
-      delete state.openHistoryIds[caseId];
-      persistAll(); refreshQuickPickers(); renderStats(); renderDesignersBoard(); renderCases(); checkDesignAlerts(); checkDeliveryAlerts();
+    window.deleteCaseItem = function (id) {
+      if (state.session?.role === "designer" || !confirm(t("confirmDelete"))) return;
+      state.cases = state.cases.filter((x) => x.id !== id);
+      persistAll(true); renderStats(); renderDesignersBoard(); renderCases();
     };
-
-    window.toggleCaseHistory = function (caseId) { state.openHistoryIds[caseId] = !state.openHistoryIds[caseId]; renderCases(); };
-
-    window.setCaseStage = function (caseId, stageId) {
+    window.toggleCaseHistory = function (id) { state.openHistoryIds[id] = !state.openHistoryIds[id]; renderCases(); };
+    window.setCaseStage = function (id, stageId) {
       if (state.session?.role === "designer") return;
-      const target = state.cases.find((item) => item.id === caseId);
-      if (!target || !canModifyCase(target)) return;
-      target.stage = stageId; target.stageEnteredAt = Date.now();
-      target.history = Array.isArray(target.history) ? target.history : [];
+      const c = state.cases.find((x) => x.id === id);
+      if (!c) return;
+      c.stage = stageId;
+      c.stageEnteredAt = Date.now();
       const st = BASE_STAGES.find((s) => s.id === stageId);
-      target.history.unshift({ time: new Date().toLocaleString(), text: st ? `${st.ar} / ${st.en}` : stageId });
-      persistAll(); renderStats(); renderDesignersBoard(); renderCases(); checkDesignAlerts(); checkDeliveryAlerts();
+      c.history = [{ time: new Date().toLocaleString(), text: st ? `${st.ar} / ${st.en}` : stageId }, ...(c.history || [])];
+      persistAll(true); renderStats(); renderDesignersBoard(); renderCases();
     };
 
     function renderErrors() {
       const listEl = document.getElementById("errorsList");
-      if (!listEl) return;
-      listEl.innerHTML = state.errors.map((e) => `<div class="error-log-item"><div><div>${e.caseId ? `<strong>${t("errorCase")}:</strong> ${escapeHtml(e.caseId)} — ` : ""}<span style="color: var(--muted);">${escapeHtml(e.timestamp)}</span></div><div>${escapeHtml(e.desc)}</div><div><strong>${t("errorFix")}:</strong> ${escapeHtml(e.fix)}</div></div><button type="button" class="btn-outline btn-sm" onclick="deleteErrorItem('${e.id}')">${t("deleteErrorBtn")}</button></div>`).join("");
+      listEl.innerHTML = state.errors.map((e) => `
+        <div class="error-log-item">
+          <div>
+            <div>${e.caseId ? `<strong>${t("errorCase")}:</strong> ${escapeHtml(e.caseId)} — ` : ""}<span style="color:var(--muted);">${escapeHtml(e.timestamp)}</span></div>
+            <div>${escapeHtml(e.desc)}</div>
+            <div><strong>${t("errorFix")}:</strong> ${escapeHtml(e.fix)}</div>
+          </div>
+          <button type="button" class="btn-outline btn-sm" onclick="deleteErrorItem('${e.id}')">${t("deleteErrorBtn")}</button>
+        </div>
+      `).join("");
+    }
+    window.deleteErrorItem = function (id) { state.errors = state.errors.filter((x) => x.id !== id); persistAll(true); renderErrors(); };
+
+    function renderAuthVisibility() {
+      const logged = Boolean(state.session && state.session.role);
+      document.getElementById("loginScreen").classList.toggle("hidden", logged);
+      document.getElementById("mainApp").classList.toggle("hidden", !logged);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !logged);
+      if (!logged) return;
+
+      const isAdmin = state.session.role === "admin";
+      const isDesigner = state.session.role === "designer";
+      const acc = ACCOUNTS.find((a) => a.key === state.session.accountKey);
+      document.getElementById("roleBadge").textContent = acc ? acc[state.lang] : state.session.role;
+      document.getElementById("adminPasswordSection").classList.toggle("hidden", !isAdmin);
+      document.getElementById("addCaseSection").classList.remove("hidden");
+      document.getElementById("archiveToolbar").classList.toggle("hidden", isDesigner);
+      document.getElementById("casesFilterRow").classList.toggle("hidden", isDesigner);
+      document.getElementById("designerTabRow").classList.toggle("hidden", !isDesigner);
+      document.getElementById("errorsSection").classList.toggle("hidden", isDesigner);
+      document.getElementById("casesListTitle").textContent = isDesigner ? t("designerCasesListTitle") : t("casesListTitle");
+
+      if (isAdmin) {
+        document.getElementById("pwdAdminInput").value = state.passwords.admin;
+        document.getElementById("pwdStaffInput").value = state.passwords.staff;
+        document.getElementById("pwdDesigner1Input").value = state.passwords.designer_1;
+        document.getElementById("pwdDesigner2Input").value = state.passwords.designer_2;
+        document.getElementById("pwdDesigner3Input").value = state.passwords.designer_3;
+        document.getElementById("pwdDesigner4Input").value = state.passwords.designer_4;
+        document.getElementById("pwdDesigner5Input").value = state.passwords.designer_5;
+        document.getElementById("pwdDesigner6Input").value = state.passwords.designer_6;
+        document.getElementById("pwdDesigner7Input").value = state.passwords.designer_7;
+      }
+
+      const dSel = document.getElementById("designerAssign");
+      dSel.disabled = isDesigner;
+      if (isDesigner) dSel.value = state.session.designerName;
     }
 
-    window.deleteErrorItem = function (errId) { state.errors = state.errors.filter((x) => x.id !== errId); persistAll(); renderErrors(); checkTenPmReminder(); };
+    function applyThemeAndLang() {
+      document.body.setAttribute("data-theme", state.theme);
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const keys = [
+        "appTitle","appSubtitle","loginTitle","lblAccount","lblPassword","loginSubmitBtn","logoutBtn",
+        "lblStatTotal","lblStatActive","lblStatDelivered","lblStatUrgent","lblStatDue",
+        "backupTitle","backupDesc","backupNowBtn","dismissBackupBtn","deliveryAlertTitle","snoozeDeliveryBtn",
+        "reminderTitle","goErrorsBtn","designersBoardTitle","clearDesignerFilterBtn","dTabActive","dTabHistory","dTabAll",
+        "addCaseTitle","lblCaseCode","lblDoctorName","lblPatientName","lblWorkType","lblIngotType","lblBlockType",
+        "lblShadeColor","lblDesignerAssign","lblImpressionType","optPhysical","optDigital","lblStage","lblEntryDate",
+        "lblDeliveryDate","lblPriority","optNormal","optUrgent","lblFdiChart","clearTeethBtn","lblCaseNotes","saveCaseBtn",
+        "fltAll","fltActive","fltDelivered","fltUrgent","fltDue","exportBtn","importBtn","errorsTitle","clearErrorsBtn",
+        "lblErrCaseId","lblErrDesc","lblErrFix","addErrorBtn","pwdSectionTitle","resetDefaultAdminPwdBtn",
+        "lblPwdAdmin","lblPwdStaff","lblPwdDesigner1","lblPwdDesigner2","lblPwdDesigner3","lblPwdDesigner4",
+        "lblPwdDesigner5","lblPwdDesigner6","lblPwdDesigner7","savePwdBtn"
+      ];
+      keys.forEach((k) => { const el = document.getElementById(k); if (el && I18N[state.lang][k]) el.textContent = I18N[state.lang][k]; });
+
+      document.getElementById("caseCode").placeholder = t("caseCodePlaceholder");
+      document.getElementById("shadeColor").placeholder = t("shadePlaceholder");
+      document.getElementById("caseNotes").placeholder = t("notesPlaceholder");
+      document.getElementById("errCaseId").placeholder = t("errCasePlaceholder");
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+
+      const accSel = document.getElementById("accountSelect");
+      const prevAcc = accSel.value;
+      accSel.innerHTML = ACCOUNTS.map((a) => `<option value="${a.key}">${a[state.lang]}</option>`).join("");
+      if (prevAcc) accSel.value = prevAcc;
+
+      document.getElementById("designerAssign").innerHTML = DESIGNERS.map((d, i) => `<option value="${d.name}">${i + 1}. ${d.name}</option>`).join("");
+
+      const wSel = document.getElementById("workType");
+      const prevW = wSel.value || "zircon";
+      wSel.innerHTML = WORK_TYPES.map((w) => `<option value="${w.id}">${w[state.lang]}</option>`).join("");
+      wSel.value = prevW;
+      syncIngotVisibility();
+
+      const stSel = document.getElementById("stageSelect");
+      const prevSt = stSel.value || "design";
+      stSel.innerHTML = BASE_STAGES.map((s) => `<option value="${s.id}">${s[state.lang]}</option>`).join("");
+      stSel.value = prevSt;
+
+      const sfSel = document.getElementById("stageFilterSelect");
+      const prevSf = sfSel.value || "all";
+      sfSel.innerHTML = `<option value="all">${t("allStagesOption")}</option>` + BASE_STAGES.map((s) => `<option value="${s.id}">${s[state.lang]}</option>`).join("");
+      sfSel.value = prevSf;
+
+      refreshShadeSelect();
+      renderCreateFdiChart();
+      renderAuthVisibility();
+      renderStats();
+      renderDesignersBoard();
+      refreshQuickPickers();
+      renderCases();
+      renderErrors();
+      updatePatientHistoryNotice();
+
+      const now = new Date();
+      const todayErrs = state.errors.filter((e) => e.dateKey === getLocalDateStr(now)).length;
+      document.getElementById("reminderDesc").textContent = `${t("reminderDescPrefix")}${todayErrs}${t("reminderDescSuffix")}`;
+      document.getElementById("tenPmBanner").classList.toggle("hidden", !(state.session && state.session.role !== "designer" && now.getHours() >= 22));
     }
+    window.applyThemeAndLang = applyThemeAndLang;
 
-    function exportArchiveJson() {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), cases: state.cases, errors: state.errors }, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `venus-dental-arts-archive-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      state.backupMeta = { lastExportAt: Date.now(), lastExportCount: state.cases.length, dismissedAtCount: null };
-      persistAll(); checkBackupReminder();
-    }
-
-    document.querySelectorAll(".stat-box").forEach((box) => {
-      box.addEventListener("click", () => applyFilterAndScroll(box.getAttribute("data-stat-filter") || "all", true));
+    // Events
+    document.getElementById("themeBtn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; persistAll(false); applyThemeAndLang(); });
+    document.getElementById("langBtn").addEventListener("click", () => { state.lang = state.lang === "ar" ? "en" : "ar"; persistAll(false); applyThemeAndLang(); });
+    document.getElementById("workType").addEventListener("change", syncIngotVisibility);
+    document.getElementById("shadeSelect").addEventListener("change", (e) => {
+      if (e.target.value !== "__custom__") document.getElementById("shadeColor").value = e.target.value;
+      else document.getElementById("shadeColor").focus();
     });
-
-    document.getElementById("themeBtn").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; persistAll(); applyThemeAndLang(); });
-    document.getElementById("langBtn").addEventListener("click", () => { state.lang = state.lang === "ar" ? "en" : "ar"; persistAll(); applyThemeAndLang(); });
-    document.getElementById("snoozeDeliveryBtn").addEventListener("click", () => { state.snoozedDay = getLocalDateStr(new Date()); persistAll(); checkDeliveryAlerts(); });
-    document.getElementById("backupNowBtn").addEventListener("click", exportArchiveJson);
-    document.getElementById("dismissBackupBtn").addEventListener("click", () => { state.backupMeta.dismissedAtCount = state.cases.length; persistAll(); checkBackupReminder(); });
+    document.getElementById("patientName").addEventListener("input", updatePatientHistoryNotice);
+    document.getElementById("clearCreateTeethBtn").addEventListener("click", () => { state.draftTeeth = []; renderCreateFdiChart(); });
     document.getElementById("clearDesignerFilterBtn").addEventListener("click", () => { state.designerFilter = ""; renderDesignersBoard(); renderCases(); });
 
-    document.getElementById("doctorName").addEventListener("input", (e) => {
-      const val = e.target.value.trim().toLowerCase();
-      refreshQuickPickers();
-      if (!val) return;
-      const found = getScopedCasesByRole().find((c) => (c.doctor || "").trim().toLowerCase() === val);
-      const colorInput = document.getElementById("shadeColor");
-      if (found && !colorInput.value.trim() && found.color) { colorInput.value = found.color; refreshQuickPickers(); }
-    });
-
-    document.getElementById("shadeColor").addEventListener("input", refreshQuickPickers);
-    document.getElementById("impressionType").addEventListener("change", () => refreshStageOptions(false));
+    document.querySelectorAll(".stat-box").forEach((b) => b.addEventListener("click", () => {
+      state.statusFilter = b.getAttribute("data-stat-filter") || "all";
+      renderStats(); renderCases();
+      document.getElementById("casesSectionCard")?.scrollIntoView({ behavior: "smooth" });
+    }));
+    document.querySelectorAll(".filter-btn[data-filter]").forEach((b) => b.addEventListener("click", () => {
+      state.statusFilter = b.getAttribute("data-filter") || "all";
+      renderStats(); renderCases();
+    }));
+    document.querySelectorAll(".filter-btn[data-dtab]").forEach((b) => b.addEventListener("click", () => {
+      state.designerTab = b.getAttribute("data-dtab") || "active";
+      document.querySelectorAll(".filter-btn[data-dtab]").forEach((x) => x.classList.toggle("active", x === b));
+      renderCases();
+    }));
+    document.getElementById("stageFilterSelect").addEventListener("change", (e) => { state.stageFilter = e.target.value; renderCases(); });
+    document.getElementById("blockFilterSelect").addEventListener("change", (e) => { state.blockFilter = e.target.value; renderCases(); });
+    document.getElementById("searchInput").addEventListener("input", renderCases);
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const accountKey = document.getElementById("accountSelect").value;
-      const accObj = ACCOUNTS.find((a) => a.key === accountKey) || ACCOUNTS[0];
+      const key = document.getElementById("accountSelect").value;
+      const acc = ACCOUNTS.find((a) => a.key === key) || ACCOUNTS[0];
       const errBox = document.getElementById("loginError");
-      if (document.getElementById("passwordInput").value !== state.passwords[accObj.key]) {
-        errBox.textContent = t("invalidLogin");
-        errBox.classList.remove("hidden");
-        return;
+      if (document.getElementById("passwordInput").value !== state.passwords[acc.key]) {
+        errBox.textContent = t("invalidLogin"); errBox.classList.remove("hidden"); return;
       }
       errBox.classList.add("hidden");
       document.getElementById("passwordInput").value = "";
-      state.designerFilter = "";
-      state.session = { accountKey: accObj.key, role: accObj.role, designerName: accObj.designerName, loginAt: Date.now() };
-      persistAll(); applyThemeAndLang();
+      state.session = { accountKey: acc.key, role: acc.role, designerName: acc.designerName, loginAt: Date.now() };
+      persistAll(false); applyThemeAndLang();
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      state.session = null; state.editingCaseId = null; state.designerFilter = "";
-      persistAll(); applyThemeAndLang();
+      state.session = null; state.designerFilter = ""; state.editingCaseId = null;
+      persistAll(false); applyThemeAndLang();
     });
 
     document.getElementById("caseForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (state.session?.role === "designer") return;
-      const formErr = document.getElementById("caseFormError");
+      const isDesigner = state.session?.role === "designer";
       const doctor = document.getElementById("doctorName").value.trim();
-      if (!doctor) { formErr.textContent = t("missingDoctorName"); formErr.classList.remove("hidden"); return; }
-      formErr.classList.add("hidden");
+      const errEl = document.getElementById("caseFormError");
+      if (!doctor) { errEl.textContent = t("missingDoctorName"); errEl.classList.remove("hidden"); return; }
+      errEl.classList.add("hidden");
 
-      const chosenStage = document.getElementById("stageSelect").value;
-      const stageObj = BASE_STAGES.find((s) => s.id === chosenStage) || BASE_STAGES[0];
+      const work = document.getElementById("workType").value;
+      const stage = document.getElementById("stageSelect").value;
+      const stObj = BASE_STAGES.find((s) => s.id === stage) || BASE_STAGES[0];
+      const assignedDesigner = isDesigner ? state.session.designerName : document.getElementById("designerAssign").value;
       const nowMs = Date.now();
+
       state.cases.unshift({
         id: generateUniqueId("case"),
         code: document.getElementById("caseCode").value.trim() || generateNextCaseCode(state.cases),
         doctor,
         patient: document.getElementById("patientName").value.trim(),
-        work: document.getElementById("workType").value.trim() || WORK_TYPES[0].id,
-        color: document.getElementById("shadeColor").value.trim(),
-        designer: document.getElementById("designerAssign").value.trim(),
+        work,
+        ingotType: work === "emax" ? document.getElementById("ingotType").value : "",
+        blockType: document.getElementById("blockType").value || "3D",
+        color: document.getElementById("shadeColor").value.trim() || ORDERED_SHADES[0],
+        designer: assignedDesigner,
         impressionType: document.getElementById("impressionType").value,
-        stage: chosenStage,
+        stage,
+        teeth: [...state.draftTeeth],
         designStatus: "",
         createdAt: nowMs,
         stageEnteredAt: nowMs,
@@ -1810,27 +1792,39 @@
         deliveryDate: document.getElementById("deliveryDate").value,
         priority: document.getElementById("prioritySelect").value,
         notes: document.getElementById("caseNotes").value.trim(),
-        history: [{ time: new Date(nowMs).toLocaleString(), text: `${stageObj.ar} / ${stageObj.en}` }]
+        history: [{ time: new Date(nowMs).toLocaleString(), text: `${stObj.ar} / ${stObj.en}` }]
       });
-      persistAll(); refreshQuickPickers(); renderStats(); renderDesignersBoard(); renderCases(); checkDesignAlerts(); checkDeliveryAlerts(); checkBackupReminder();
+
+      state.draftTeeth = [];
+      persistAll(true);
+      refreshQuickPickers(); renderStats(); renderDesignersBoard(); renderCases(); updatePatientHistoryNotice();
       document.getElementById("caseCode").value = "";
       document.getElementById("patientName").value = "";
-      document.getElementById("shadeColor").value = "";
       document.getElementById("caseNotes").value = "";
+      renderCreateFdiChart();
     });
 
     document.getElementById("errorForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (state.session?.role === "designer") return;
       const now = new Date();
-      state.errors.unshift({ id: generateUniqueId("err"), caseId: document.getElementById("errCaseId").value.trim(), desc: document.getElementById("errDesc").value.trim(), fix: document.getElementById("errFix").value.trim(), dateKey: getLocalDateStr(now), timestamp: now.toLocaleString() });
-      persistAll(); renderErrors(); checkTenPmReminder();
-      document.getElementById("errCaseId").value = ""; document.getElementById("errDesc").value = ""; document.getElementById("errFix").value = "";
+      state.errors.unshift({
+        id: generateUniqueId("err"),
+        caseId: document.getElementById("errCaseId").value.trim(),
+        desc: document.getElementById("errDesc").value.trim(),
+        fix: document.getElementById("errFix").value.trim(),
+        dateKey: getLocalDateStr(now),
+        timestamp: now.toLocaleString()
+      });
+      persistAll(true); renderErrors();
+      document.getElementById("errCaseId").value = "";
+      document.getElementById("errDesc").value = "";
+      document.getElementById("errFix").value = "";
     });
 
     document.getElementById("clearErrorsBtn").addEventListener("click", () => {
       if (state.session?.role === "designer" || !state.errors.length || !confirm(t("confirmClearErrors"))) return;
-      state.errors = []; persistAll(); renderErrors(); checkTenPmReminder();
+      state.errors = []; persistAll(true); renderErrors();
     });
 
     document.getElementById("passwordForm").addEventListener("submit", (e) => {
@@ -1847,15 +1841,24 @@
         designer_6: document.getElementById("pwdDesigner6Input").value.trim() || state.passwords.designer_6,
         designer_7: document.getElementById("pwdDesigner7Input").value.trim() || state.passwords.designer_7
       };
-      persistAll(); alert(t("pwdSaved"));
+      persistAll(true); alert(t("pwdSaved"));
     });
 
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyFilterAndScroll(btn.getAttribute("data-filter") || "all", false));
+    document.getElementById("resetDefaultAdminPwdBtn").addEventListener("click", () => {
+      if (state.session?.role !== "admin" || !confirm(t("confirmResetAdminPwd"))) return;
+      state.passwords.admin = DEFAULT_PASSWORDS.admin;
+      document.getElementById("pwdAdminInput").value = DEFAULT_PASSWORDS.admin;
+      persistAll(true);
+      alert(t("adminPwdResetDone"));
     });
 
-    document.getElementById("stageFilterSelect").addEventListener("change", (e) => { state.stageFilter = e.target.value || "all"; renderCases(); });
-    document.getElementById("exportBtn").addEventListener("click", exportArchiveJson);
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), cases: state.cases, errors: state.errors }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `venus-dental-arts-${getLocalDateStr()}.json`; a.click();
+      URL.revokeObjectURL(url);
+    });
     document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFileInput").click());
     document.getElementById("importFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
@@ -1867,32 +1870,14 @@
           if (!Array.isArray(parsed.cases)) throw new Error("invalid");
           state.cases = sanitizeCases(parsed.cases);
           if (Array.isArray(parsed.errors)) state.errors = sanitizeErrors(parsed.errors);
-          state.editingCaseId = null;
-          state.backupMeta.lastExportCount = state.cases.length;
-          persistAll(); applyThemeAndLang(); alert(t("importSuccess"));
+          persistAll(true); applyThemeAndLang(); alert(t("importSuccess"));
         } catch { alert(t("importError")); }
         e.target.value = "";
       };
       reader.readAsText(file);
     });
-
-    document.getElementById("searchInput").addEventListener("input", renderCases);
     document.getElementById("goErrorsBtn").addEventListener("click", () => document.getElementById("errorsSection").scrollIntoView({ behavior: "smooth" }));
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-    }
-
-    setInterval(() => {
-      if (state.session && !isSessionValid(state.session)) {
-        state.session = null; state.editingCaseId = null; state.designerFilter = "";
-        persistAll(); applyThemeAndLang(); return;
-      }
-      checkDesignAlerts(); checkTenPmReminder(); checkDeliveryAlerts(); checkBackupReminder(); renderStats(); renderCases();
-    }, 60000);
-
-    window.persistAll = persistAll;
-    window.applyThemeAndLang = applyThemeAndLang;
     applyThemeAndLang();
   </script>
 
@@ -1918,41 +1903,44 @@
     }
 
     function applyCloudRow(row) {
-      if (!row || typeof state !== "object") return;
+      const st = window.state;
+      if (!row || !st) return;
       applyingCloud = true;
       try {
-        if (Array.isArray(row.cases)) state.cases = sanitizeCases(row.cases);
-        if (Array.isArray(row.errors)) state.errors = sanitizeErrors(row.errors);
-        if (row.passwords && typeof row.passwords === "object") state.passwords = sanitizePasswords(row.passwords);
-        DataStore.save(state);
+        if (Array.isArray(row.cases)) st.cases = window.sanitizeCases(row.cases);
+        if (Array.isArray(row.errors)) st.errors = window.sanitizeErrors(row.errors);
+        if (row.passwords && typeof row.passwords === "object") st.passwords = window.sanitizePasswords(row.passwords);
+        window.DataStore.save(st);
         if (typeof window.applyThemeAndLang === "function") window.applyThemeAndLang();
-        setSyncStatus("ok", state.lang === "en" ? "Synced" : "متزامن");
+        setSyncStatus("ok", st.lang === "en" ? "Synced" : "متزامن");
       } finally {
         applyingCloud = false;
       }
     }
 
     async function vdaPushCloud() {
-      if (applyingCloud || typeof state !== "object") return;
-      setSyncStatus("sync", state.lang === "en" ? "Saving..." : "جاري الحفظ...");
+      const st = window.state;
+      if (applyingCloud || !st) return;
+      setSyncStatus("sync", st.lang === "en" ? "Saving..." : "جاري الحفظ...");
       const { error } = await sb.from("vda_state").upsert({
         id: ROW_ID,
-        cases: state.cases || [],
-        errors: state.errors || [],
-        passwords: state.passwords || {},
+        cases: st.cases || [],
+        errors: st.errors || [],
+        passwords: st.passwords || {},
         updated_at: new Date().toISOString()
       }, { onConflict: "id" });
 
       if (error) {
         console.warn("VDA cloud push error:", error.message);
-        setSyncStatus("err", state.lang === "en" ? "Sync Error" : "خطأ مزامنة");
+        setSyncStatus("err", st.lang === "en" ? "Sync Error" : "خطأ مزامنة");
       } else {
-        setSyncStatus("ok", state.lang === "en" ? "Synced" : "متزامن");
+        setSyncStatus("ok", st.lang === "en" ? "Synced" : "متزامن");
       }
     }
 
     async function vdaPullCloud() {
-      setSyncStatus("sync", state.lang === "en" ? "Pulling..." : "جاري السحب...");
+      const st = window.state;
+      setSyncStatus("sync", st?.lang === "en" ? "Pulling..." : "جاري السحب...");
       const { data, error } = await sb
         .from("vda_state")
         .select("cases, errors, passwords, updated_at")
@@ -1961,7 +1949,7 @@
 
       if (error) {
         console.warn("VDA cloud pull error:", error.message);
-        setSyncStatus("err", state.lang === "en" ? "Sync Error" : "خطأ مزامنة");
+        setSyncStatus("err", st?.lang === "en" ? "Sync Error" : "خطأ مزامنة");
         return;
       }
       if (data) applyCloudRow(data);
@@ -1983,7 +1971,7 @@
         if (payload.new) applyCloudRow(payload.new);
       })
       .subscribe((status) => {
-        if (status === "SUBSCRIBED") setSyncStatus("ok", state.lang === "en" ? "Synced" : "متزامن");
+        if (status === "SUBSCRIBED") setSyncStatus("ok", window.state?.lang === "en" ? "Synced" : "متزامن");
       });
 
     await vdaPullCloud();
