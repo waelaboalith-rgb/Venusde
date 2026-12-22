@@ -561,7 +561,7 @@
               <select id="workType"></select>
             </div>
             <div class="field" id="ingotWrap">
-              <label for="ingotType" id="lblIngotType">نوع الإنغوت (E.max)</label>
+              <label for="ingotType" id="lblIngotType">نوع الإنغوت (E.max / Overlay)</label>
               <select id="ingotType">
                 <option value="">—</option>
                 <option value="LT">LT</option>
@@ -743,7 +743,9 @@
       { id: "full_zircon", ar: "فول زيركون", en: "Full Zircon" },
       { id: "emax", ar: "إيماكس", en: "E.max" },
       { id: "ccm", ar: "CCM", en: "CCM" },
-      { id: "inlay", ar: "إنلاي", en: "Inlay" }
+      { id: "overlay", ar: "أوفرلاي", en: "Overlay" },
+      { id: "inlay", ar: "إنلاي", en: "Inlay" },
+      { id: "pmma", ar: "PMMA", en: "PMMA" }
     ];
 
     const ORDERED_SHADES = [
@@ -853,7 +855,7 @@
         lblDoctorName: "اسم الدكتور *",
         lblPatientName: "اسم المريض",
         lblWorkType: "نوع الشغل",
-        lblIngotType: "نوع الإنغوت (E.max)",
+        lblIngotType: "نوع الإنغوت (E.max / Overlay)",
         lblBlockType: "نوع البلوك",
         lblShadeColor: "اللون (قائمة أو مخصص)",
         shadePlaceholder: "أو اكتب لوناً مخصصاً...",
@@ -992,7 +994,7 @@
         lblDoctorName: "Doctor Name *",
         lblPatientName: "Patient Name",
         lblWorkType: "Work Type",
-        lblIngotType: "Ingot Type (E.max)",
+        lblIngotType: "Ingot Type (E.max / Overlay)",
         lblBlockType: "Block Type",
         lblShadeColor: "Shade (Dropdown or Custom)",
         shadePlaceholder: "Or type custom shade...",
@@ -1274,8 +1276,9 @@
     function syncIngotVisibility() {
       const workVal = document.getElementById("workType").value;
       const ingotWrap = document.getElementById("ingotWrap");
-      ingotWrap.classList.toggle("hidden", workVal !== "emax");
-      if (workVal !== "emax") document.getElementById("ingotType").value = "";
+      const showIngot = workVal === "emax" || workVal === "overlay";
+      ingotWrap.classList.toggle("hidden", !showIngot);
+      if (!showIngot) document.getElementById("ingotType").value = "";
     }
 
     function refreshShadeSelect() {
@@ -1561,7 +1564,7 @@
       c.doctor = doctor;
       c.patient = document.getElementById(`editPatient-${id}`).value.trim();
       c.work = document.getElementById(`editWork-${id}`).value;
-      c.ingotType = c.work === "emax" ? document.getElementById(`editIngot-${id}`).value : "";
+      c.ingotType = (c.work === "emax" || c.work === "overlay") ? document.getElementById(`editIngot-${id}`).value : "";
       c.blockType = document.getElementById(`editBlock-${id}`).value;
       c.color = document.getElementById(`editColor-${id}`).value.trim();
       c.designer = document.getElementById(`editDesigner-${id}`).value;
@@ -1778,7 +1781,7 @@
         doctor,
         patient: document.getElementById("patientName").value.trim(),
         work,
-        ingotType: work === "emax" ? document.getElementById("ingotType").value : "",
+        ingotType: (work === "emax" || work === "overlay") ? document.getElementById("ingotType").value : "",
         blockType: document.getElementById("blockType").value || "3D",
         color: document.getElementById("shadeColor").value.trim() || ORDERED_SHADES[0],
         designer: assignedDesigner,
@@ -1896,6 +1899,7 @@
     const textEl = document.getElementById("syncText");
     let applyingCloud = false;
     let pushTimer = null;
+    let isDirty = false;
 
     function setSyncStatus(mode, label) {
       if (dotEl) dotEl.className = "sync-dot " + (mode === "ok" ? "ok" : mode === "err" ? "err" : "");
@@ -1921,6 +1925,7 @@
     async function vdaPushCloud() {
       const st = window.state;
       if (applyingCloud || !st) return;
+      isDirty = false;
       setSyncStatus("sync", st.lang === "en" ? "Saving..." : "جاري الحفظ...");
       const { error } = await sb.from("vda_state").upsert({
         id: ROW_ID,
@@ -1931,6 +1936,7 @@
       }, { onConflict: "id" });
 
       if (error) {
+        isDirty = true;
         console.warn("VDA cloud push error:", error.message);
         setSyncStatus("err", st.lang === "en" ? "Sync Error" : "خطأ مزامنة");
       } else {
@@ -1940,6 +1946,7 @@
 
     async function vdaPullCloud() {
       const st = window.state;
+      if (isDirty) return;
       setSyncStatus("sync", st?.lang === "en" ? "Pulling..." : "جاري السحب...");
       const { data, error } = await sb
         .from("vda_state")
@@ -1960,15 +1967,38 @@
     window.vdaPullCloud = vdaPullCloud;
     window.__vdaOnLocalPersist = () => {
       if (applyingCloud) return;
+      isDirty = true;
       clearTimeout(pushTimer);
-      pushTimer = setTimeout(vdaPushCloud, 400);
+      pushTimer = setTimeout(vdaPushCloud, 150);
     };
 
-    document.getElementById("manualSyncBtn")?.addEventListener("click", vdaPullCloud);
+    document.getElementById("manualSyncBtn")?.addEventListener("click", () => {
+      isDirty = false;
+      vdaPullCloud();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") vdaPullCloud();
+    });
+    window.addEventListener("online", () => {
+      if (isDirty) vdaPushCloud();
+      else vdaPullCloud();
+    });
+    window.addEventListener("beforeunload", () => {
+      if (isDirty) vdaPushCloud();
+    });
+
+    setInterval(() => {
+      if (document.visibilityState === "visible") vdaPullCloud();
+    }, 30000);
+
+    document.getElementById("loginForm")?.addEventListener("submit", () => {
+      setTimeout(vdaPullCloud, 300);
+    });
 
     sb.channel("vda_state_live")
       .on("postgres_changes", { event: "*", schema: "public", table: "vda_state", filter: `id=eq.${ROW_ID}` }, (payload) => {
-        if (payload.new) applyCloudRow(payload.new);
+        if (payload.new && !isDirty) applyCloudRow(payload.new);
       })
       .subscribe((status) => {
         if (status === "SUBSCRIBED") setSyncStatus("ok", window.state?.lang === "en" ? "Synced" : "متزامن");
