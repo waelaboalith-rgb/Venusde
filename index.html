@@ -465,11 +465,11 @@
     <!-- التطبيق الرئيسي -->
     <div class="hidden" id="mainApp">
       <div class="stats-grid" id="statsGrid">
-        <button type="button" class="stat-box active-stat" data-stat-filter="all">
+        <button type="button" class="stat-box" data-stat-filter="all">
           <div class="num" id="statTotal">0</div>
           <div class="lbl" id="lblStatTotal">إجمالي الحالات</div>
         </button>
-        <button type="button" class="stat-box" data-stat-filter="active">
+        <button type="button" class="stat-box active-stat" data-stat-filter="active">
           <div class="num" id="statActive">0</div>
           <div class="lbl" id="lblStatActive">الحالات الجارية</div>
         </button>
@@ -532,7 +532,7 @@
         <div class="designers-grid" id="designersGrid"></div>
       </div>
 
-      <!-- إضافة حالة جديدة (متاحة للأدمن، الموظف، والمصمم) -->
+      <!-- إضافة حالة جديدة -->
       <div class="card" id="addCaseSection">
         <div class="section-title">
           <span class="accent" id="addCaseTitle">إضافة حالة جديدة</span>
@@ -569,7 +569,7 @@
                 <option value="MO">MO</option>
               </select>
             </div>
-            <div class="field">
+            <div class="field" id="blockWrap">
               <label for="blockType" id="lblBlockType">نوع البلوك</label>
               <select id="blockType">
                 <option value="3D">3D</option>
@@ -653,8 +653,8 @@
         </div>
 
         <div class="filter-row" id="casesFilterRow">
-          <button type="button" class="btn-outline btn-sm filter-btn active" data-filter="all" id="fltAll">الكل</button>
-          <button type="button" class="btn-outline btn-sm filter-btn" data-filter="active" id="fltActive">الحالات الجارية</button>
+          <button type="button" class="btn-outline btn-sm filter-btn" data-filter="all" id="fltAll">الكل</button>
+          <button type="button" class="btn-outline btn-sm filter-btn active" data-filter="active" id="fltActive">الحالات الجارية</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="delivered" id="fltDelivered">المُسلَّمة</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="urgent" id="fltUrgent">مستعجل</button>
           <button type="button" class="btn-outline btn-sm filter-btn" data-filter="due" id="fltDue">مستحق / متأخر</button>
@@ -745,10 +745,12 @@
       { id: "ccm", ar: "CCM", en: "CCM" },
       { id: "overlay", ar: "أوفرلاي", en: "Overlay" },
       { id: "inlay", ar: "إنلاي", en: "Inlay" },
-      { id: "pmma", ar: "PMMA", en: "PMMA" }
+      { id: "pmma", ar: "PMMA", en: "PMMA" },
+      { id: "wax_up", ar: "واكس أب", en: "Wax-up" }
     ];
 
     const ORDERED_SHADES = [
+      "ما في لون",
       "B1", "A1", "A2", "A3", "A3.5", "A4",
       "BL1", "BL2", "BL3", "BL4",
       "B2", "B3", "B4",
@@ -765,6 +767,7 @@
       { id: "print_model", ar: "طبع موديل", en: "Print Model" },
       { id: "proof_resin", ar: "تجربة ريزين", en: "Proof Resin" },
       { id: "milling", ar: "الحفر", en: "Milling" },
+      { id: "proof_core", ar: "تجربة كور", en: "Proof Core" },
       { id: "ceramic", ar: "السيراميك", en: "Ceramic" },
       { id: "delivery", ar: "التسليم", en: "Delivery" }
     ];
@@ -856,7 +859,7 @@
         lblPatientName: "اسم المريض",
         lblWorkType: "نوع الشغل",
         lblIngotType: "نوع الإنغوت (E.max / Overlay)",
-        lblBlockType: "نوع البلوك",
+        lblBlockType: "نوع البلوك (زيركونيا فقط)",
         lblShadeColor: "اللون (قائمة أو مخصص)",
         shadePlaceholder: "أو اكتب لوناً مخصصاً...",
         customShadeOption: "لون مخصص / كتابة يدوية",
@@ -995,7 +998,7 @@
         lblPatientName: "Patient Name",
         lblWorkType: "Work Type",
         lblIngotType: "Ingot Type (E.max / Overlay)",
-        lblBlockType: "Block Type",
+        lblBlockType: "Block Type (Zirconia only)",
         lblShadeColor: "Shade (Dropdown or Custom)",
         shadePlaceholder: "Or type custom shade...",
         customShadeOption: "Custom / Manual entry",
@@ -1182,7 +1185,7 @@
 
     window.state = {
       ...DataStore.load(),
-      statusFilter: "all",
+      statusFilter: "active",
       stageFilter: "all",
       blockFilter: "all",
       designerFilter: "",
@@ -1279,6 +1282,10 @@
       const showIngot = workVal === "emax" || workVal === "overlay";
       ingotWrap.classList.toggle("hidden", !showIngot);
       if (!showIngot) document.getElementById("ingotType").value = "";
+
+      const blockWrap = document.getElementById("blockWrap");
+      const showBlock = workVal === "zircon" || workVal === "full_zircon";
+      if (blockWrap) blockWrap.classList.toggle("hidden", !showBlock);
     }
 
     function refreshShadeSelect() {
@@ -1414,6 +1421,7 @@
     function renderEditFormForCase(c) {
       const teethArr = Array.isArray(state.editTeethMap[c.id]) ? state.editTeethMap[c.id] : (c.teeth || []);
       const isDesignerLocked = state.session?.role === "designer";
+      const showBlockInEdit = c.work === "zircon" || c.work === "full_zircon";
       return `
         <div class="edit-box">
           <div class="error-msg hidden" id="editErr-${c.id}"></div>
@@ -1423,7 +1431,7 @@
             <div class="field"><label>${t("lblPatientName")}</label><input type="text" id="editPatient-${c.id}" value="${escapeHtml(c.patient || "")}" /></div>
             <div class="field"><label>${t("lblWorkType")}</label><select id="editWork-${c.id}">${WORK_TYPES.map((w) => `<option value="${w.id}" ${c.work === w.id ? "selected" : ""}>${w[state.lang]}</option>`).join("")}</select></div>
             <div class="field"><label>${t("lblIngotType")}</label><select id="editIngot-${c.id}"><option value="">—</option>${["LT","MT","MO"].map((g) => `<option value="${g}" ${c.ingotType === g ? "selected" : ""}>${g}</option>`).join("")}</select></div>
-            <div class="field"><label>${t("lblBlockType")}</label><select id="editBlock-${c.id}">${["3D","SHT","Germany"].map((b) => `<option value="${b}" ${(c.blockType || "3D") === b ? "selected" : ""}>${b}</option>`).join("")}</select></div>
+            <div class="field ${showBlockInEdit ? "" : "hidden"}"><label>${t("lblBlockType")}</label><select id="editBlock-${c.id}">${["3D","SHT","Germany"].map((b) => `<option value="${b}" ${(c.blockType || "3D") === b ? "selected" : ""}>${b}</option>`).join("")}</select></div>
             <div class="field"><label>${t("lblShadeColor")}</label><input type="text" id="editColor-${c.id}" value="${escapeHtml(c.color || "")}" /></div>
             <div class="field"><label>${t("lblDesignerAssign")}</label><select id="editDesigner-${c.id}" ${isDesignerLocked ? "disabled" : ""}>${DESIGNERS.map((d, i) => `<option value="${d.name}" ${(c.designer || "").toLowerCase() === d.name.toLowerCase() ? "selected" : ""}>${i + 1}. ${d.name}</option>`).join("")}</select></div>
             <div class="field"><label>${t("lblStage")}</label><select id="editStage-${c.id}">${BASE_STAGES.map((s) => `<option value="${s.id}" ${s.id === c.stage ? "selected" : ""}>${s[state.lang]}</option>`).join("")}</select></div>
@@ -1462,6 +1470,7 @@
         const designHrs = getDesignHours(c);
         const designAlert = c.stage === "design" && designHrs >= (isDesigner ? 24 : 48);
         const teethText = (c.teeth || []).length ? c.teeth.join(", ") : "—";
+        const isZirconCase = c.work === "zircon" || c.work === "full_zircon";
 
         const stagesHtml = BASE_STAGES.map((st, idx) => {
           const cls = idx === activeIdx ? "stage-step active" : idx < activeIdx ? "stage-step done" : "stage-step";
@@ -1500,7 +1509,7 @@
               <div>
                 ${designAlert ? `<span class="badge badge-urgent">${isDesigner ? t("designOver24h") : t("designOver48h")}</span>` : ""}
                 ${due ? `<span class="badge badge-urgent">${escapeHtml(due.label)}</span>` : ""}
-                <span class="badge badge-normal">${escapeHtml(c.blockType || "3D")}</span>
+                ${isZirconCase ? `<span class="badge badge-normal">${escapeHtml(c.blockType || "3D")}</span>` : ""}
                 ${c.ingotType ? `<span class="badge badge-normal">${escapeHtml(c.ingotType)}</span>` : ""}
                 <span class="badge ${c.priority === "urgent" ? "badge-urgent" : "badge-normal"}">${c.priority === "urgent" ? t("urgent") : t("normal")}</span>
                 ${topBtns}
@@ -1560,12 +1569,14 @@
       if (!doctor) return;
       const stage = document.getElementById(`editStage-${id}`).value;
       if (c.stage !== stage) c.stageEnteredAt = Date.now();
+      const work = document.getElementById(`editWork-${id}`).value;
+      const editBlockEl = document.getElementById(`editBlock-${id}`);
       c.code = document.getElementById(`editCode-${id}`).value.trim();
       c.doctor = doctor;
       c.patient = document.getElementById(`editPatient-${id}`).value.trim();
-      c.work = document.getElementById(`editWork-${id}`).value;
-      c.ingotType = (c.work === "emax" || c.work === "overlay") ? document.getElementById(`editIngot-${id}`).value : "";
-      c.blockType = document.getElementById(`editBlock-${id}`).value;
+      c.work = work;
+      c.ingotType = (work === "emax" || work === "overlay") ? document.getElementById(`editIngot-${id}`).value : "";
+      c.blockType = (work === "zircon" || work === "full_zircon") ? (editBlockEl?.value || "3D") : "";
       c.color = document.getElementById(`editColor-${id}`).value.trim();
       c.designer = document.getElementById(`editDesigner-${id}`).value;
       c.stage = stage;
@@ -1677,7 +1688,14 @@
       accSel.innerHTML = ACCOUNTS.map((a) => `<option value="${a.key}">${a[state.lang]}</option>`).join("");
       if (prevAcc) accSel.value = prevAcc;
 
-      document.getElementById("designerAssign").innerHTML = DESIGNERS.map((d, i) => `<option value="${d.name}">${i + 1}. ${d.name}</option>`).join("");
+      const dAssignSel = document.getElementById("designerAssign");
+      const prevDesigner = dAssignSel.value;
+      dAssignSel.innerHTML = DESIGNERS.map((d, i) => `<option value="${d.name}">${i + 1}. ${d.name}</option>`).join("");
+      if (state.session?.role === "designer") {
+        dAssignSel.value = state.session.designerName;
+      } else if (prevDesigner) {
+        dAssignSel.value = prevDesigner;
+      }
 
       const wSel = document.getElementById("workType");
       const prevW = wSel.value || "zircon";
@@ -1774,6 +1792,7 @@
       const stObj = BASE_STAGES.find((s) => s.id === stage) || BASE_STAGES[0];
       const assignedDesigner = isDesigner ? state.session.designerName : document.getElementById("designerAssign").value;
       const nowMs = Date.now();
+      const isZircon = work === "zircon" || work === "full_zircon";
 
       state.cases.unshift({
         id: generateUniqueId("case"),
@@ -1782,7 +1801,7 @@
         patient: document.getElementById("patientName").value.trim(),
         work,
         ingotType: (work === "emax" || work === "overlay") ? document.getElementById("ingotType").value : "",
-        blockType: document.getElementById("blockType").value || "3D",
+        blockType: isZircon ? (document.getElementById("blockType").value || "3D") : "",
         color: document.getElementById("shadeColor").value.trim() || ORDERED_SHADES[0],
         designer: assignedDesigner,
         impressionType: document.getElementById("impressionType").value,
@@ -1805,6 +1824,19 @@
       document.getElementById("patientName").value = "";
       document.getElementById("caseNotes").value = "";
       renderCreateFdiChart();
+
+      const saveBtn = document.getElementById("saveCaseBtn");
+      if (saveBtn) {
+        const origText = t("saveCaseBtn");
+        saveBtn.style.background = "#10b981";
+        saveBtn.style.borderColor = "#10b981";
+        saveBtn.textContent = state.lang === "ar" ? "✓ تم الحفظ بنجاح" : "✓ Saved Successfully";
+        setTimeout(() => {
+          saveBtn.style.background = "";
+          saveBtn.style.borderColor = "";
+          saveBtn.textContent = origText;
+        }, 2000);
+      }
     });
 
     document.getElementById("errorForm").addEventListener("submit", (e) => {
